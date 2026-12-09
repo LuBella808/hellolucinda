@@ -1,1 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chosen & Paid · Lucinda Rae</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/wealth-funnel/wf-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Seriously Nostalgic';src:url('/wealth-funnel/seriously-nostalgic-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Seriously Nostalgic';src:url('/wealth-funnel/seriously-nostalgic-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0A09;color:#F3EBDD;font-family:'Inter',sans-serif}
+a{color:inherit}
+h1,h2,.hd{font-family:'Seriously Nostalgic',serif;font-weight:400;letter-spacing:-0.01em;margin:0}
+.acc{font-family:'Seriously Nostalgic',serif;font-style:italic;font-weight:400;color:#E2C27E}
+.num{font-family:'Seriously Nostalgic',serif;font-weight:400}
+.wide{font-family:'Montserrat',sans-serif;font-weight:600;text-transform:uppercase}
+.lbl{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin:0}
+.btn{display:inline-block;background:#FF1F8E;color:#fff;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.14em;padding:18px 30px;text-align:center}
+.btn:hover{background:#E0006F}
+.wm{position:absolute;pointer-events:none;opacity:.07}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 48px;border-bottom:1px solid #2E2A22}
+.topbar img{width:56px;height:auto}
+.wrap{max-width:1200px;margin:0 auto}
+.sec{padding:96px 40px;position:relative;overflow:hidden}
+footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+@media (max-width:640px){.sec{padding:64px 20px}.topbar{padding:14px 20px}.topbar img{width:44px}footer{padding:28px 20px}.btn{display:block}}
+
+.gold{background:linear-gradient(175deg,#FFF3C9 0%,#E9C877 22%,#B88A35 44%,#F5DC94 58%,#9A7029 78%,#E2C27E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cream{background:#F3EBDD;color:#1A1714}
+.cream .acc{color:#8C6A2E}
+.burg{background:radial-gradient(ellipse at 50% 45%,#7A1A2C 0%,#4A0C18 55%,#22060C 100%)}
+.ctdn{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 16px;background:#120F0C;border-bottom:1px solid #3A3328;font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#E2C27E}
+.ctdn b{color:#fff;font-size:13px;letter-spacing:.06em}
+.ctdn a{background:#FF1F8E;color:#fff;text-decoration:none;padding:8px 16px;letter-spacing:.16em}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;justify-content:center;text-align:center;background:#0B0A09;padding:120px 24px 64px;overflow:hidden}
+.hero .ph{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(1280px,150vw);aspect-ratio:2/1;background:url('/wealth-funnel/hero-wide.jpg') center top/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 46% 62% at 50% 30%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 46% 62% at 50% 30%,#000 45%,transparent 100%)}
+.hero>div{position:relative}
+@media (max-width:820px){.hero{min-height:auto;padding-top:280px}.hero .ph{width:180vw}}
+.big{font-family:'Seriously Nostalgic',serif;font-size:clamp(64px,11vw,168px);line-height:.88;margin:0;letter-spacing:-.02em}
+.pricechip{display:inline-flex;align-items:baseline;gap:10px;font-size:15px;color:#D6CDBC}
+.pricechip s{color:#8F877A}
+.vid{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/9;background:#000 url('/wealth-funnel/glow.jpg') center 30%/cover;border:1px solid #3A3328;display:flex;align-items:center;justify-content:center}
+.vid:before{content:"";position:absolute;inset:0;background:rgba(11,10,9,.45)}
+.vid .play{position:relative;width:86px;height:86px;border-radius:50%;background:#FF1F8E;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,31,142,.18)}
+.vid .play:after{content:"";margin-left:6px;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.vid p{position:absolute;bottom:16px;left:0;right:0;margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#E2C27E;font-family:'Montserrat',sans-serif;font-weight:600}
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid rgba(226,194,126,.35);border-bottom:1px solid rgba(226,194,126,.35)}
+.roi div{padding:34px 24px;text-align:center;border-right:1px solid rgba(226,194,126,.2)}
+.roi div:last-child{border-right:0}
+.roi .n{font-family:'Seriously Nostalgic',serif;font-size:clamp(48px,6vw,80px);line-height:1}
+.roi .t{margin:10px 0 0;font-size:15px;color:#E9DCC5;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;align-items:stretch}
+.card{position:relative;background:#120F0C;border:1px solid #3A3328;padding:44px 36px 36px;display:flex;flex-direction:column;gap:18px}
+.card.vip{border:1px solid #C9A15A;box-shadow:0 0 0 1px rgba(201,161,90,.35),0 30px 80px rgba(201,161,90,.12);background:linear-gradient(180deg,#1A1510 0%,#120F0C 60%)}
+.ribbon{position:absolute;top:-14px;left:36px;background:#FF1F8E;color:#fff;font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px}
+.stack{margin:0;padding:0;list-style:none;border-top:1px solid #2E2A22}
+.stack li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #2E2A22;font-size:15px;line-height:1.45;color:#E9DCC5}
+.stack li span:last-child{white-space:nowrap;color:#B8AE9C;font-size:14px}
+.stack li.tot{font-weight:600;color:#F3EBDD}
+.stack li.tot span:last-child{color:#E2C27E;font-weight:600}
+.slash{display:flex;flex-direction:column;gap:6px}
+.slash .was{font-size:15px;color:#8F877A}
+.slash .was s{color:#B8AE9C}
+.slash .now{font-family:'Seriously Nostalgic',serif;font-size:76px;line-height:.95}
+.slash .pp{font-size:14px;color:#B8AE9C}
+.save{display:inline-block;align-self:flex-start;background:#2A1F12;border:1px solid #C9A15A;color:#F5DC94;font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px}
+.addon{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.addon img{width:100%;display:block;border:1px solid #CDBFA6}
+.bon{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.bon div{border:1px solid #CDBFA6;padding:28px 24px;background:#FBF6EC}
+.bon h3{font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:28px;margin:6px 0 10px;line-height:1.1}
+.bon p{margin:0;font-size:15px;line-height:1.6;color:#4E463C}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid #C9A15A}
+.tl div{padding:26px 22px 0 0}
+.tl .d{font-family:'Seriously Nostalgic',serif;font-size:40px;line-height:1}
+.tl p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#B8AE9C}
+.faq details{border-bottom:1px solid #CDBFA6;padding:20px 0}
+.faq summary{cursor:pointer;font-family:'Seriously Nostalgic',serif;font-size:26px;line-height:1.2;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";float:right;color:#8C6A2E}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin:12px 0 0;font-size:16px;line-height:1.65;color:#4E463C;max-width:760px}
+@media (max-width:820px){.addon{grid-template-columns:1fr}.roi div{border-right:0;border-bottom:1px solid rgba(226,194,126,.2)}.card{padding:40px 22px 28px}.slash .now{font-size:64px}.ctdn{gap:10px;font-size:10px}}
+
+</style>
+</head>
+<body>
+
+
+<div class="ctdn"><span>✦ Founding prices end in</span><b id="cd">22d 00h 00m</b><a href="#doors">Choose your door</a></div>
+<main>
+<section class="hero"><div class="ph"></div>
+<div style="max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:22px">
+<p class="lbl" style="color:#E2C27E;letter-spacing:.26em">Founding enrollment · Closes December 31</p>
+<h1 class="big"><span class="gold">Chosen</span> <span style="font-style:italic;color:#F3EBDD">&amp;</span> <span class="gold">Paid</span></h1>
+<p style="margin:0;max-width:720px;font-size:clamp(18px,2vw,22px);line-height:1.55;color:#EDE3D2">Get chosen by your dream clients and paid beautifully for your gifts in 2027. Coaching with Lucinda, built around one golden goal: <span class="acc" style="font-size:1.15em">2 premium clients in your first 30 days.</span></p>
+<div class="pricechip"><span>From</span><span class="num gold" style="font-size:34px">$2,500</span><span>· founding prices · <s>$7,500</s></span></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#doors">SEE THE TWO DOORS</a><a class="btn" href="/wf-apply?path=chosen-and-paid" style="background:transparent;border:1px solid #C9A15A;color:#E2C27E">BOOK A CLARITY CALL</a></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+<!-- ===== VIDEO: replace this box with your video embed (YouTube, Vimeo or Loom) ===== -->
+<div class="vid"><div class="play"></div><p>Watch: a message from Lucinda</p></div>
+<!-- ===== END VIDEO ===== -->
+</section>
+
+<section class="sec cream">
+<img class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="right:-160px;top:-40px;width:560px">
+<div class="wrap" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:start;max-width:1100px">
+<div style="display:flex;flex-direction:column;gap:18px">
+<p class="lbl" style="color:#8C6A2E">For coaches, healers and creatives</p>
+<h2 style="font-size:clamp(36px,4.4vw,60px);line-height:1.08">You've been the best kept secret <span class="acc">long enough.</span></h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7;color:#3A332B">
+<p style="margin:0">Your clients rave about you. Your gifts change lives. And still, your income hasn't caught up with your magic.</p>
+<p style="margin:0">Maybe your offer lives in your head and a dozen DMs. Maybe you're undercharging and overgiving. Maybe you know you're meant for 10K months, and you're ready to stop waiting for permission.</p>
+<p style="margin:0">Chosen &amp; Paid is where your premium offer gets named, priced, branded and <b>sold</b>, with me beside you.</p>
+</div>
+</div>
+</section>
+
+<section class="sec burg">
+<div class="wrap" style="max-width:1100px;display:flex;flex-direction:column;gap:40px;text-align:center">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+<p class="lbl" style="color:#F5DC94">The wealth math</p>
+<h2 style="font-size:clamp(36px,4.6vw,64px);line-height:1.05;color:#FBF3E4">It pays for itself. <span class="acc">Then it pays you.</span></h2>
+</div>
+<div class="roi">
+<div><div class="n gold">1</div><p class="t">premium client at $5,000 pays for your Private coaching in full</p></div>
+<div><div class="n gold">2</div><p class="t">premium clients is $10,000, twice what you invest</p></div>
+<div><div class="n gold">$15K</div><p class="t">is what my client made the week her new site launched</p></div>
+</div>
+<p style="margin:0;font-size:13px;color:#D9B9A0">Client results shared with permission. Results vary.</p>
+</div>
+</section>
+
+<section class="sec" id="doors">
+<div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center">
+<p class="lbl" style="color:#C9A15A">Two doors · founding prices until Dec 31</p>
+<h2 style="font-size:clamp(38px,5vw,72px);line-height:1.02">Choose how you want <span class="acc">to be chosen.</span></h2>
+<p style="margin:0;max-width:640px;font-size:17px;line-height:1.65;color:#B8AE9C">Both doors include all 3 bonus trainings and payment plans. Private includes your seat in the Mastermind too.</p>
+</div>
+<div class="cards"><div class="card">
+<p class="lbl" style="color:#C9A15A">Group · 60 days · Begins January</p>
+<h3 class="hd" style="font-size:44px;line-height:1;margin:0">Chosen &amp; Paid Mastermind</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#D6CDBC">A circle of women getting chosen and paid together. Weekly coaching with me while you shape, price and sell your premium offer.</p>
+<ul class="stack"><li><span>8 weekly live group coaching calls with Lucinda</span><span>$3,000</span></li><li><span>Your 2027 wealth strategy session</span><span>$1,000</span></li><li><span>3 bonus trainings (below)</span><span>$1,200</span></li><li class="tot"><span>Total value</span><span>$5,200</span></li></ul>
+<div class="slash"><span class="was">After Dec 31 <s>$3,500</s> · Founding price</span><span class="now gold">$2,500</span><span class="pp">or 3 payments of $900</span></div>
+<span class="save">You save $2,700</span>
+<a class="btn" href="/wf-apply?path=mastermind" style="margin-top:auto">YES, I WANT CHOSEN &AMP; PAID MASTERMIND</a>
+</div><div class="card vip"><span class="ribbon">Most chosen</span>
+<p class="lbl" style="color:#C9A15A">Private 1:1 · 30 days · Begins January</p>
+<h3 class="hd" style="font-size:44px;line-height:1;margin:0">Chosen &amp; Paid Private</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#D6CDBC">Me, by your side. A private VIP day, then 30 days of 1:1 coaching while you invite, get on calls and sign. The goal: 2 premium clients.</p>
+<ul class="stack"><li><span>Your private VIP day with Lucinda</span><span>$3,500</span></li><li><span>30 days of 1:1 coaching and voice support</span><span>$3,000</span></li><li><span>Your 2027 wealth strategy</span><span>$1,000</span></li><li><span>Your seat in the Mastermind</span><span>$3,500</span></li><li><span>3 bonus trainings (below)</span><span>$1,200</span></li><li class="tot"><span>Total value</span><span>$12,200</span></li></ul>
+<div class="slash"><span class="was">After Dec 31 <s>$7,500</s> · Founding price</span><span class="now gold">$5,000</span><span class="pp">or 3 payments of $1,750</span></div>
+<span class="save">You save $7,200</span>
+<a class="btn" href="/wf-apply?path=private" style="margin-top:auto">YES, I WANT CHOSEN &AMP; PAID PRIVATE</a>
+</div></div>
+</div>
+</section>
+
+<section class="sec cream">
+<div class="wrap addon" style="max-width:1150px">
+<img src="/wealth-funnel/website-mockup.jpg" alt="A laptop and phone showing a one-page website in the Empress archetype">
+<div style="display:flex;flex-direction:column;gap:18px">
+<p class="lbl" style="color:#8C6A2E">Add to either door · Only 2 spots</p>
+<h2 style="font-size:clamp(34px,4vw,54px);line-height:1.08">Your Wealth Funnel, <span class="acc">done for you.</span></h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#3A332B">Your premium offer page, application and brand, designed in your brand archetype and live by January 15. You coach, I build, and you launch with a brand that looks like the premium experience you are.</p>
+<div class="slash" style="gap:4px"><span class="was" style="color:#7A7062">January price <s style="color:#7A7062">$5,000</s> · On its own <s style="color:#7A7062">$3,500</s></span><span class="now" style="color:#8C6A2E;font-size:64px">+$2,500</span><span class="pp" style="color:#5E554A">when you add it to Mastermind or Private</span></div>
+<p style="margin:0;font-size:15px;font-weight:600;color:#6E1423">Add-on spots close Friday, December 18 at midnight. <span id="cd2"></span></p>
+<a class="btn" href="/wf-apply?path=chosen-and-paid-funnel" style="align-self:flex-start">ADD MY WEALTH FUNNEL</a>
+</div>
+</div>
+</section>
+
+<section class="sec cream" style="padding-top:0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px;max-width:1150px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="lbl" style="color:#8C6A2E">Included with both doors · $1,200 value</p>
+<h2 style="font-size:clamp(32px,3.8vw,52px);line-height:1.1">Three trainings, <span class="acc">yours to keep.</span></h2>
+</div>
+<div class="bon">
+<div><p class="lbl" style="color:#8C6A2E">Bonus 1</p><h3>Branding with Claude Made Easy</h3><p>Create your brand words, visuals and content in a fraction of the time, with AI as your creative assistant.</p></div>
+<div><p class="lbl" style="color:#8C6A2E">Bonus 2</p><h3>Substack Launch Lab</h3><p>Launch your Substack with a name, pillars and welcome flow that turn readers into clients.</p></div>
+<div><p class="lbl" style="color:#8C6A2E">Bonus 3 · $497 value</p><h3>Substack Society Self-Study</h3><p>The full self-study course to grow a paid community around your work at your own pace.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap" style="max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:center">
+<img src="/wealth-funnel/founder.jpg" alt="Lucinda Rae with her laptop and a cup of coffee" style="width:100%;display:block;border:1px solid #3A3328">
+<div style="display:flex;flex-direction:column;gap:18px">
+<p class="lbl" style="color:#C9A15A">Your mentor</p>
+<h2 style="font-size:clamp(32px,3.8vw,52px);line-height:1.1">Hi, I'm Lucinda. <span class="acc">I help gifted women get paid like it.</span></h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#D6CDBC">For 24 years I've built more than 300 brands for coaches, healers, authors and creatives. I'm a bestselling author, an award-winning artist and a mom who believes money is a holy thing in the hands of a woman who's called.</p>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#D6CDBC">I've seen what happens when a woman's offer, price and brand finally match her magic. She stops hoping and starts getting chosen. That's what we'll do together.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="wrap" style="max-width:1100px;display:flex;flex-direction:column;gap:28px">
+<h2 style="font-size:clamp(32px,3.8vw,52px);line-height:1.1">Your <span class="acc">golden timeline</span></h2>
+<div class="tl">
+<div><div class="d gold">Dec 18</div><p>The 2 Wealth Funnel add-on spots close at midnight.</p></div>
+<div><div class="d gold">Dec 31</div><p>Founding prices close. In January, Mastermind is $3,500 and Private is $7,500.</p></div>
+<div><div class="d gold">January</div><p>We begin. Your VIP day, your strategy and your first invitations.</p></div>
+<div><div class="d gold">Jan 15</div><p>Wealth Funnels go live, ready for your yeses.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec cream">
+<div class="wrap faq" style="max-width:900px">
+<h2 style="font-size:clamp(32px,3.8vw,52px);line-height:1.1;margin-bottom:18px">Questions, <span class="acc">answered</span></h2>
+<details><summary>Which door is right for me?</summary><p>Choose Private if you want me focused on you, with a VIP day and 1:1 support while you sign clients. Choose the Mastermind if you love learning in a circle and want weekly coaching at a lighter investment. Not sure? Book a Clarity Call and we'll decide together.</p></details>
+<details><summary>When do we start?</summary><p>In January. Once you say yes, you get your bonus trainings right away so you can start before the new year.</p></details>
+<details><summary>Can I use a payment plan?</summary><p>Yes. Mastermind is 3 payments of $900. Private is 3 payments of $1,750.</p></details>
+<details><summary>What if I don't have my offer figured out yet?</summary><p>That's exactly where we start. We name it, price it and shape it into something your dream clients can't wait to say yes to.</p></details>
+<details><summary>Can I add the Wealth Funnel later?</summary><p>The add-on price of $2,500 is only for the 2 women who add it by December 18. After that, the Wealth Funnel is $3,500 on its own, then $5,000 in January.</p></details>
+<details><summary>Is the $10,000 guaranteed?</summary><p>Your results depend on your work and your market. What I promise is a clear offer, a premium price, a plan to sign 2 clients and me beside you while you do it.</p></details>
+</div>
+</section>
+
+<section class="sec" style="text-align:center">
+<img class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="left:50%;top:50%;transform:translate(-50%,-50%);width:620px">
+<div class="wrap" style="position:relative;max-width:860px;display:flex;flex-direction:column;gap:24px;align-items:center">
+<h2 style="font-size:clamp(42px,6vw,86px);line-height:1.02">You were made to be <span class="gold" style="font-style:italic">chosen.</span><br>And <span class="gold" style="font-style:italic">paid.</span></h2>
+<p style="margin:0;font-size:18px;line-height:1.65;color:#D6CDBC">Founding prices end December 31. Wealth Funnel add-on spots close December 18.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#doors">CHOOSE MY DOOR</a><a class="btn" href="/wf-apply?path=chosen-and-paid" style="background:transparent;border:1px solid #C9A15A;color:#E2C27E">BOOK A CLARITY CALL</a></div>
+</div>
+</section>
+</main>
+<footer>
+<div style="display:flex;align-items:center;gap:14px"><img src="/wealth-funnel/wf-monogram.png" alt="WF monogram" style="width:64px;height:auto"><span class="wide" style="font-size:11px;letter-spacing:.3em;color:#C9A15A">Chosen &amp; Paid</span></div>
+<p style="margin:0;font-size:13px;color:#8F877A">Questions? <a href="mailto:lucinda@hellolucinda.com" style="color:#E2C27E">lucinda@hellolucinda.com</a> · © 2026 Lucinda Rae Studio</p>
+</footer>
+<script>
+(function(){
+var end=new Date('2026-12-31T23:59:59-08:00').getTime(),fd=new Date('2026-12-18T23:59:59-08:00').getTime();
+function f(ms){var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d+'d '+(h<10?'0':'')+h+'h '+(m<10?'0':'')+m+'m';}
+function t(){var n=Date.now(),a=document.getElementById('cd'),b=document.getElementById('cd2');
+if(a)a.textContent=end>n?f(end-n):'Founding enrollment has closed';
+if(b)b.textContent=fd>n?'('+f(fd-n)+' left)':'';}
+t();setInterval(t,30000);
+})();
+</script>
+</body>
+</html>
 
