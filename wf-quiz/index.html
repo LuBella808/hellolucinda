@@ -83,9 +83,9 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 </div>
 
 <div id="gate" class="scr" style="flex-direction:column;gap:24px">
-<p class="lbl" style="color:#C9A15A">Your result is ready</p>
-<h2 style="font-size:clamp(34px,4.6vw,58px);line-height:1.08">Where should I send <span class="acc">your result</span>?</h2>
-<p style="margin:0;font-size:17px;line-height:1.65;color:#B8AE9C">I'll email your Wealth Funnel personality with a few ideas for bringing it to life.</p>
+<p class="lbl" style="color:#C9A15A">Your result is ready ✨</p>
+<h2 style="font-size:clamp(34px,4.6vw,58px);line-height:1.08">Unlock your <span class="acc">Wealth Funnel personality</span></h2>
+<p style="margin:0;font-size:17px;line-height:1.65;color:#B8AE9C">Add your name and email to reveal your archetype, your 2027 power palette and your brand mood board, right here on the next screen.</p>
 <div id="kq" style="display:none">
 <!-- ===== KARTRA QUIZ FORM (Kartra form FOg3KbZnSH9c). In Kartra, set it to redirect after submit to https://hellolucinda.com/wf-quiz?done=1 ===== -->
 <script>
@@ -373,11 +373,15 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
     window.setProfileCookie = setProfileCookie;
 }(window));
 
-var formScript = document.createElement('script');
-formScript.type = 'text/javascript';
-formScript.src = 'https://app.kartra.com/form/FOg3KbZnSH9c?kuid=' + window.kuuid;
-formScript.className = 'js_dynamic-script-from-optin-form-generator';
-(document.getElementById('kq')||document.body).appendChild(formScript);
+window.loadKartraQuiz = function(){
+  if (window.__kqLoaded) return; window.__kqLoaded = true;
+  var formScript = document.createElement('script');
+  formScript.type = 'text/javascript';
+  formScript.src = 'https://app.kartra.com/form/FOg3KbZnSH9c?kuid=' + window.kuuid;
+  formScript.className = 'js_dynamic-script-from-optin-form-generator';
+  (document.getElementById('kq')||document.body).appendChild(formScript);
+};
+
 </script>
 </div>
 <!-- Built-in form: used until the Kartra box above has a form in it -->
@@ -385,7 +389,7 @@ formScript.className = 'js_dynamic-script-from-optin-form-generator';
 <input type="text" name="first_name" id="gname" placeholder="First name" autocomplete="given-name" required>
 <input type="email" name="email" id="gemail" placeholder="Email" autocomplete="email" required>
 <input type="hidden" name="edition" id="gedition">
-<button class="btn" type="submit" style="align-self:flex-start">REVEAL MY PERSONALITY</button>
+<button class="btn" type="submit" style="align-self:flex-start">REVEAL MY RESULTS</button>
 <p style="margin:0;font-size:13px;color:#8F877A">You'll also get my letters on selling your offer beautifully. Unsubscribe anytime.</p>
 </form>
 </div>
@@ -454,9 +458,12 @@ function winner(){
 var result;
 function finish(){ result=winner(); $('gedition').value=R[result].name;
   try{localStorage.setItem('wfq',result)}catch(e){}
-  var has=$('kq').querySelector('*');
-  if(has){$('kq').style.display='block'; $('gf').style.display='none';} else {$('kq').style.display='none'; $('gf').style.display='flex';}
-  show('gate'); }
+  if(window.loadKartraQuiz){
+    $('kq').style.display='block'; $('gf').style.display='none'; show('gate'); window.loadKartraQuiz();
+    // If the Kartra form hasn't appeared after 6 seconds, show the simple form so she can still get her result
+    setTimeout(function(){ if(!$('kq').querySelector('form,iframe,input')){ $('kq').style.display='none'; $('gf').style.display='flex'; } },6000);
+  } else { $('kq').style.display='none'; $('gf').style.display='flex'; show('gate'); }
+}
 function reveal(name){
   var r=R[result];
   $('rimg').src=r.img; $('rimg').style.transform=''; $('rimg').alt=r.name+' edition'; $('rname').textContent=r.name; $('rarch').textContent=r.arch;
