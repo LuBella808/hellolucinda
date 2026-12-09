@@ -84,8 +84,8 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 
 <div id="gate" class="scr" style="flex-direction:column;gap:24px">
 <p class="lbl" style="color:#C9A15A">Your result is ready ✨</p>
-<h2 style="font-size:clamp(34px,4.6vw,58px);line-height:1.08">Unlock your <span class="acc">Wealth Funnel personality</span></h2>
-<p style="margin:0;font-size:17px;line-height:1.65;color:#B8AE9C">Add your name and email to reveal your archetype, your 2027 power palette and your brand mood board, right here on the next screen.</p>
+<h2 style="font-size:clamp(34px,4.6vw,58px);line-height:1.08">Get your <span class="acc">results</span>!</h2>
+<p style="margin:0;font-size:17px;line-height:1.65;color:#B8AE9C">Add your name and email to see your archetype, your 2027 power palette and your brand mood board.</p>
 <div id="kq" style="display:none">
 <!-- ===== KARTRA QUIZ FORM (Kartra form FOg3KbZnSH9c). In Kartra, set it to redirect after submit to https://hellolucinda.com/wf-quiz?done=1 ===== -->
 <script>
@@ -389,7 +389,7 @@ window.loadKartraQuiz = function(){
 <input type="text" name="first_name" id="gname" placeholder="First name" autocomplete="given-name" required>
 <input type="email" name="email" id="gemail" placeholder="Email" autocomplete="email" required>
 <input type="hidden" name="edition" id="gedition">
-<button class="btn" type="submit" style="align-self:flex-start">REVEAL MY RESULTS</button>
+<button class="btn" type="submit" style="align-self:flex-start">GET MY RESULTS</button>
 <p style="margin:0;font-size:13px;color:#8F877A">You'll also get my letters on selling your offer beautifully. Unsubscribe anytime.</p>
 </form>
 </div>
@@ -461,7 +461,7 @@ function finish(){ result=winner(); $('gedition').value=R[result].name;
   if(window.loadKartraQuiz){
     $('kq').style.display='block'; $('gf').style.display='none'; show('gate'); window.loadKartraQuiz();
     // If the Kartra form hasn't appeared after 6 seconds, show the simple form so she can still get her result
-    setTimeout(function(){ if(!$('kq').querySelector('form,iframe,input')){ $('kq').style.display='none'; $('gf').style.display='flex'; } },6000);
+    setTimeout(function(){ if(!$('kq').querySelector('form,iframe,input')){ $('kq').style.display='none'; $('gf').style.display='flex'; } },4000);
   } else { $('kq').style.display='none'; $('gf').style.display='flex'; show('gate'); }
 }
 function reveal(name){
