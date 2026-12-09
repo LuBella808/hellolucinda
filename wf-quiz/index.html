@@ -169,7 +169,7 @@ function finish(){ result=winner(); $('gedition').value=R[result].name;
 }
 function reveal(name){
   var r=R[result];
-  $('rimg').src=r.img; $('rimg').style.transform=''; $('rimg').alt=r.name+' edition'; $('rname').textContent=r.name; $('rarch').textContent=r.arch;
+  $('rimg').src=r.img; $('rimg').style.transform=''; $('rimg').alt=r.name+' archetype'; $('rname').textContent=r.name; $('rarch').textContent=r.arch;
   $('rfor').textContent=name?(name+', your Wealth Funnel personality is'):'Your Wealth Funnel personality is';
   $('rtag').textContent=r.tag; $('rread').textContent=r.read; $('rwho').textContent=r.who.replace('Choose her if','She is for you if');
   $('rfeel').innerHTML=r.feel.map(function(f){return '<p style="margin:0">✦ '+f+'</p>'}).join('');
