@@ -43,9 +43,30 @@ footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wra
 @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(255,31,142,.25)}}
 @media (max-width:560px){.pbar .lbl2{display:none}.pbar .in{gap:12px}}
 @media (prefers-reduced-motion:reduce){.pbar .fill{animation:none;width:75%}.pbar .fill:after,.pbar .dot.now{animation:none}}
-.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px;border-top:1px solid #C9A15A}
-.inc p{margin:0;padding:16px 0;border-bottom:1px solid #2E2A22;font-size:16px;line-height:1.5}
-.slot{border:1px dashed #C9A15A;background:#120F0C;padding:28px 24px;text-align:center;color:#B8AE9C;font-size:15px;line-height:1.6}
+body{background:#F3EBDD!important;color:#1A1714!important}
+.up{max-width:760px;margin:0 auto;padding:34px 20px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.wait{display:inline-block;background:#6E1423;color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px}
+.up h1{font-size:clamp(38px,5.4vw,64px);line-height:1;color:#2A1A14}
+.up h1 .acc{color:#A9802F}
+.up .sub{margin:0;max-width:600px;font-size:17px;line-height:1.6;color:#4E3F34}
+.mock{width:100%;max-height:360px;object-fit:cover;object-position:center 40%;display:block;border:1px solid #D9C7A6;box-shadow:0 20px 50px rgba(94,15,31,.14)}
+.offer{width:100%;background:#fff;border:2px dashed #C9A15A;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;text-align:left;box-shadow:0 10px 30px rgba(42,26,20,.08)}
+.offer .row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.offer .nm{font-family:'Seriously Nostalgic',serif;font-size:26px;line-height:1.1;color:#2A1A14}
+.offer .pr{font-family:'Seriously Nostalgic',serif;font-size:44px;line-height:1;color:#6E1423;white-space:nowrap}
+.offer .pr small{display:block;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8C6A2E;text-align:right;margin-top:4px}
+.offer ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.offer li{font-size:14px;line-height:1.45;color:#3A2E25;padding-left:20px;position:relative}
+.offer li:before{content:"✓";position:absolute;left:0;color:#2E8B57;font-weight:700}
+.buy{display:block;width:100%;box-sizing:border-box;text-align:center;background:#FF1F8E;color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.06em;padding:22px 20px;border-radius:6px;box-shadow:0 8px 0 #C40066,0 14px 30px rgba(255,31,142,.35);transition:transform .1s}
+.buy:hover{transform:translateY(2px);box-shadow:0 6px 0 #C40066,0 10px 24px rgba(255,31,142,.3)}
+.buy span{display:block;font-size:12px;font-weight:500;letter-spacing:.04em;opacity:.92;margin-top:4px}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:#6E5E4E}
+.no{font-size:14px;color:#7A6A58;text-decoration:underline}
+.more{max-width:760px;margin:0 auto;padding:30px 20px 70px;display:flex;flex-direction:column;gap:18px;text-align:center}
+.more h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;color:#2A1A14}
+.more p{margin:0;font-size:16px;line-height:1.65;color:#4E3F34}
+@media (max-width:600px){.offer ul{grid-template-columns:1fr}.offer .row{flex-direction:column;align-items:flex-start}.offer .pr small{text-align:left}.mock{max-height:220px}}
 
 </style>
 </head>
@@ -53,42 +74,29 @@ footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wra
 
 
 <div class="pbar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Your order is 75% complete"><div class="in">
-<span>✦ Almost there<span class="lbl2">, one last upgrade</span></span>
+<span>✦ Almost there<span class="lbl2">, one last step</span></span>
 <div class="track"><div class="fill"></div><span class="dot ok" style="left:0%">✓</span><span class="dot ok" style="left:25%">✓</span><span class="dot ok" style="left:50%">✓</span><span class="dot now" style="left:75%">★</span><span class="dot" style="left:100%"></span></div>
 <b>75%</b>
 </div></div>
 <main>
-<section class="sec" style="padding-bottom:40px">
-<img class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="right:-180px;top:-60px;width:640px">
-<div class="wrap" style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;max-width:900px">
-<p class="lbl" style="color:#C9A15A">For Wealth Funnel clients only</p>
-<h1 style="font-size:clamp(50px,7vw,100px);line-height:.98">Give your edition <span class="acc">a home</span>.</h1>
-<p style="margin:0;max-width:680px;font-size:19px;line-height:1.65;color:#D6CDBC">Your funnel sells your offer. Your matching one-page website tells the world who you are, in the same edition, so every page she lands on feels unmistakably like you.</p>
+<section class="up">
+<span class="wait">Wait! Your order isn't complete yet</span>
+<h1>Add your matching <span class="acc">one-page website</span></h1>
+<p class="sub">Your funnel sells your offer. Your matching website tells the world who you are, designed alongside your funnel so everything launches together in January.</p>
+<img class="mock" src="/wealth-funnel/website-mockup.jpg" alt="A laptop and phone showing a one-page website in the Empress archetype">
+<div class="offer">
+<div class="row"><span class="nm">One-Page Matching Website</span><span class="pr">$997<small>one-time · only on this page</small></span></div>
+<ul><li>Hero, about, offer, client love and contact</li><li>Written in your voice from your intake</li><li>Designed in your brand archetype</li><li>Linked to your offer page and application</li><li>Beautiful on every phone</li><li>Connected to your own domain</li></ul>
+<a class="buy" href="https://yourcreativelife.kartra.com/checkout/9a573283c863e53efb87c0cb535e247e">YES! ADD IT TO MY ORDER<span>Tap once to add your website for $997</span></a><img src="https://app.kartra.com/button/tc/9a573283c863e53efb87c0cb535e247e" alt="" style="border:0px;width:0px;height:0px">
+<div class="trust"><span>🔒 Secure checkout</span><span>✦ Designed with your funnel</span><span>✦ Launches with your funnel</span></div>
 </div>
+<a class="no" href="/wf-welcome">No thanks, I'll skip my matching website</a>
 </section>
-<section style="padding:0 40px">
-<div class="wrap" style="max-width:1100px"><img src="/wealth-funnel/website-mockup.jpg" alt="A laptop and phone showing a one-page website in the Empress edition" style="display:block;width:100%;height:auto;border:1px solid #2E2A22"></div>
-</section>
-<section class="sec">
-<div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
-<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
-<p class="lbl" style="color:#C9A15A">Your one-page matching website</p>
-<h2 style="font-size:clamp(32px,3.8vw,50px);line-height:1.1">Built alongside your funnel, <span class="acc">launched together</span>.</h2>
-<p style="margin:0;font-size:17px;line-height:1.65;color:#B8AE9C">Add it now and I design it at the same time as your funnel, from the same strategy call and the same edition. In January, you launch with a brand that looks finished everywhere.</p>
-<div class="inc"><p>✦ A full one-page site: hero, about, your offer, client love and contact</p><p>✦ Written in your voice from your intake, so you never stare at a blank page</p><p>✦ Designed in your edition: the same fonts, colors and photo style as your funnel</p><p>✦ Linked straight to your offer page and application</p><p>✦ Beautiful on every phone</p><p>✦ Connected to your own domain, ready to share</p></div>
-</div>
-<aside style="flex:1 1 340px;min-width:0;background:#F3EBDD;color:#1A1714;padding:38px 32px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
-<p class="lbl" style="color:#8C6A2E">Add to my order</p>
-<p class="hd" style="font-size:34px;line-height:1.1">One-page matching website</p>
-<p class="num" style="margin:0;font-size:72px;line-height:1;color:#8C6A2E">$997</p>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#4E463C">One click adds it to your order. No need to enter your card again.</p>
-<!-- ===== KARTRA ONE-CLICK UPSELL BUTTON: replace this block with the Kartra upsell button code ===== -->
-<div class="slot" style="width:100%;box-sizing:border-box;background:#EDE3D2;color:#4E463C"><p class="lbl" style="color:#8C6A2E;margin-bottom:8px">Kartra "Yes" button goes here</p>Paste the one-click upsell button code in place of this box.</div>
-<!-- ===== END KARTRA UPSELL BUTTON ===== -->
-<!-- Kartra may give you its own "No thanks" link code. If it does, paste it in place of this link. -->
-<a href="/wf-welcome" style="font-size:14px;color:#7A7062">No thanks, just my Wealth Funnel</a>
-</aside>
-</div>
+<section class="more">
+<h2>Why add it now?</h2>
+<p>When a woman clicks through from your post, your email or your podcast, she wants to know who you are. A matching website means every page she lands on feels unmistakably like you, and she says yes faster. Adding it now means I build it from the same strategy call, in the same archetype, so you launch with a brand that looks finished everywhere.</p>
+<a class="buy" href="https://yourcreativelife.kartra.com/checkout/9a573283c863e53efb87c0cb535e247e" style="max-width:520px;margin:6px auto 0">YES! ADD MY WEBSITE · $997</a>
+<a class="no" href="/wf-welcome">No thanks, I'll skip my matching website</a>
 </section>
 </main>
 <footer>
