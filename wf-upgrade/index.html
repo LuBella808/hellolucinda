@@ -3,145 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Welcome · The Wealth Funnel</title>
+<title>One more thing · The Wealth Funnel</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/wealth-funnel/wf-monogram.png">
-<style>html{scroll-behavior:smooth}*{-webkit-font-smoothing:antialiased}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&amp;family=Archivo:wdth,wght@125,900&amp;family=Inter:wght@400;500;600&amp;family=Cormorant+Garamond:wght@500&amp;family=Fraunces:opsz,wght@9..144,500&amp;family=Cinzel:wght@500&amp;family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&amp;family=Gilda+Display&amp;family=Libre+Caslon+Display&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Seriously Nostalgic';src:url('/wealth-funnel/seriously-nostalgic-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Seriously Nostalgic';src:url('/wealth-funnel/seriously-nostalgic-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
-body{margin:0;background:#0B0A09}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0A09;color:#F3EBDD;font-family:'Inter',sans-serif}
 a{color:inherit}
-.btn:hover{background:#E0006F !important}
-.acc{font-family:'Seriously Nostalgic',serif;font-style:italic;font-weight:400;letter-spacing:0}
-h2,h3,.hd{font-family:'Seriously Nostalgic',serif !important;font-weight:400 !important;letter-spacing:-0.01em !important}
+h1,h2,.hd{font-family:'Seriously Nostalgic',serif;font-weight:400;letter-spacing:-0.01em;margin:0}
+.acc{font-family:'Seriously Nostalgic',serif;font-style:italic;font-weight:400;color:#E2C27E}
 .num{font-family:'Seriously Nostalgic',serif;font-weight:400}
-.gold{background:linear-gradient(175deg,#FFF3C9 0%,#E9C877 22%,#B88A35 44%,#F5DC94 58%,#9A7029 78%,#E2C27E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ext{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
 .wide{font-family:'Montserrat',sans-serif;font-weight:600;text-transform:uppercase}
+.lbl{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin:0}
+.btn{display:inline-block;background:#FF1F8E;color:#fff;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.14em;padding:18px 30px;text-align:center}
+.btn:hover{background:#E0006F}
 .wm{position:absolute;pointer-events:none;opacity:.07}
-.lbl{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
-.float{animation:float 3.2s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.side{display:none}
-@media (min-width:900px){.side{display:block}}
-@media (max-width:640px){
-.sec{padding-left:20px !important;padding-right:20px !important;padding-top:88px !important;padding-bottom:88px !important}
-.topbar{padding:16px 20px !important}
-.topbar img{width:48px !important}
-.closeimg{min-height:420px !important}
-.wm{width:420px !important}
-h2{font-size:clamp(30px,8.4vw,44px) !important}
-.btn{display:block;text-align:center}
-.vid{min-height:0 !important}
-h2.youre{font-size:24vw !important}
-.lockup{font-size:29.5vw !important}
-}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 48px;border-bottom:1px solid #2E2A22}
+.topbar img{width:56px;height:auto}
+.wrap{max-width:1200px;margin:0 auto}
+.sec{padding:96px 40px;position:relative;overflow:hidden}
+footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+@media (max-width:640px){.sec{padding:64px 20px}.topbar{padding:14px 20px}.topbar img{width:44px}footer{padding:28px 20px}.btn{display:block}}
+
+.prog{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid #2E2A22;font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6E6658}
+.prog .on{color:#E2C27E}.prog .done{color:#B8AE9C}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px;border-top:1px solid #C9A15A}
+.inc p{margin:0;padding:16px 0;border-bottom:1px solid #2E2A22;font-size:16px;line-height:1.5}
+.slot{border:1px dashed #C9A15A;background:#120F0C;padding:28px 24px;text-align:center;color:#B8AE9C;font-size:15px;line-height:1.6}
+
 </style>
 </head>
 <body>
-<div style="font-family: 'Inter', sans-serif; color: #F3EBDD; background: #0B0A09; width: 100%; overflow: hidden">
+<header class="topbar">
+<a href="/wealth-funnel" style="display:flex;align-items:center;gap:14px;text-decoration:none"><img src="/wealth-funnel/wf-monogram.png" alt="WF monogram"><span class="wide" style="font-size:11px;letter-spacing:.28em;color:#C9A15A">Lucinda Rae</span></a>
 
-<!-- TOP BAR -->
-<div class="topbar" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 48px; border-bottom: 1px solid #2E2A22">
-<div style="display: flex; align-items: center; gap: 14px"><img src="/wealth-funnel/wf-monogram.png" alt="WF monogram" style="width: 56px; height: auto"><span class="wide" style="font-size: 11px; letter-spacing: .28em; color: #C9A15A">Lucinda Rae</span></div>
-<p class="wide" style="margin: 0; font-size: 10px; letter-spacing: .24em; color: #8F877A">The Wealth Funnel</p>
-</div>
+</header>
 
-<!-- HERO -->
-<section style="position: relative; display: flex; flex-wrap: wrap; align-items: stretch; border-bottom: 1px solid #2E2A22">
-<div class="sec" style="flex: 1 1 540px; min-width: 0; padding: 120px 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 28px">
-<h2 class="youre" style="margin: 0; font-size: clamp(72px, 10vw, 150px); line-height: 0.9">You're <span class="acc" style="color: #E2C27E">in</span>.</h2>
-<p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.65; color: #D6CDBC">Your spot is held. I'm so glad you said yes to your offer. Let's give it the stage it deserves.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #8F877A">Your welcome packet arrives in the next 24 to 48 hours.</p>
-</div>
-<img src="/wealth-funnel/glow.jpg" alt="Lucinda in a gold blazer and hat, eyes closed, face lifted to the light" class="closeimg" style="flex: 1 1 440px; min-width: 0; min-height: 620px; object-fit: cover; object-position: 30% 30%">
-</section>
-
-<!-- VIDEO -->
-<section class="sec" style="position: relative; overflow: hidden; padding: 120px 40px">
-<img loading="lazy" decoding="async" class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="right: -160px; top: -40px; width: 680px">
-<div style="position: relative; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
-<p class="lbl" style="margin: 0; color: #C9A15A">A note from Lucinda</p>
-<h2 style="margin: 0; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08">Welcome to <span class="acc" style="color: #E2C27E">your Wealth Funnel</span></h2>
-<!-- Replace this frame with your welcome video embed (YouTube, Vimeo or Loom) -->
-<div class="vid" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #3A3328; background: #14110E">
-<img loading="lazy" decoding="async" src="/wealth-funnel/hero-wide.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; opacity: .55">
-<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11,10,9,0.1) 0%, rgba(11,10,9,0.75) 100%)"></div>
-<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 92px; height: 92px; border-radius: 50%; border: 1px solid #E2C27E; background: rgba(11,10,9,0.55); display: flex; align-items: center; justify-content: center"><div style="width: 0; height: 0; border-left: 26px solid #E2C27E; border-top: 16px solid transparent; border-bottom: 16px solid transparent; margin-left: 8px"></div></div>
-<p class="lbl" style="position: absolute; left: 0; right: 0; bottom: 22px; margin: 0; font-size: 11px; color: #D6CDBC">[Your 60-second welcome video]</p>
-</div>
+<div class="prog"><span class="done">✓ Order confirmed</span><span class="on">One more thing</span><span>Welcome</span></div>
+<main>
+<section class="sec" style="padding-bottom:40px">
+<img class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="right:-180px;top:-60px;width:640px">
+<div class="wrap" style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;max-width:900px">
+<p class="lbl" style="color:#C9A15A">For Wealth Funnel clients only</p>
+<h1 style="font-size:clamp(50px,7vw,100px);line-height:.98">Give your edition <span class="acc">a home</span>.</h1>
+<p style="margin:0;max-width:680px;font-size:19px;line-height:1.65;color:#D6CDBC">Your funnel sells your offer. Your matching one-page website tells the world who you are, in the same edition, so every page she lands on feels unmistakably like you.</p>
 </div>
 </section>
-
-<!-- TIMELINE -->
-<section class="sec" style="background: #14110E; border-top: 1px solid #2E2A22; border-bottom: 1px solid #2E2A22; padding: 120px 40px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #C9A15A">What happens next</p><h2 style="margin: 0; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08">Your path to <span class="acc" style="color: #E2C27E">launch</span></h2></div>
-<div style="display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 1 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #3A3328"><p class="lbl" style="font-size: 11px; color: #C9A15A">Right now</p><p class="hd" style="margin: 0; font-size: 26px; line-height: 1.15">Your receipt</p><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B8AE9C">A confirmation of your payment lands in your inbox.</p></div>
-<div style="flex: 1 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #C9A15A"><p class="lbl" style="font-size: 11px; color: #FF1F8E">Within 24 to 48 hours</p><p class="hd" style="margin: 0; font-size: 26px; line-height: 1.15">Your welcome packet</p><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B8AE9C">Your intake form, what to gather and the link to book our strategy call.</p></div>
-<div style="flex: 1 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #3A3328"><p class="lbl" style="font-size: 11px; color: #C9A15A">Our strategy call</p><p class="hd" style="margin: 0; font-size: 26px; line-height: 1.15">We map it together</p><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B8AE9C">Your offer, your archetype and the shape of your funnel. I confirm your edition.</p></div>
-<div style="flex: 1 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #3A3328"><p class="lbl" style="font-size: 11px; color: #C9A15A">January</p><p class="hd" style="margin: 0; font-size: 26px; line-height: 1.15">I write, design and build</p><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B8AE9C">Your Wealth Funnel comes to life, ready for you to launch into the new year.</p></div>
+<section style="padding:0 40px">
+<div class="wrap" style="max-width:1100px"><img src="/wealth-funnel/website-mockup.jpg" alt="A laptop showing a one-page website in the Empress edition" style="display:block;width:100%;height:auto;border:1px solid #2E2A22"></div>
+</section>
+<section class="sec">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<p class="lbl" style="color:#C9A15A">Your one-page matching website</p>
+<h2 style="font-size:clamp(32px,3.8vw,50px);line-height:1.1">Built alongside your funnel, <span class="acc">launched together</span>.</h2>
+<p style="margin:0;font-size:17px;line-height:1.65;color:#B8AE9C">Add it now and I design it at the same time as your funnel, from the same strategy call and the same edition. In January, you launch with a brand that looks finished everywhere.</p>
+<div class="inc"><p>✦ A full one-page site: hero, about, your offer, client love and contact</p><p>✦ Written in your voice from your intake, so you never stare at a blank page</p><p>✦ Designed in your edition: the same fonts, colors and photo style as your funnel</p><p>✦ Linked straight to your offer page and application</p><p>✦ Beautiful on every phone</p><p>✦ Connected to your own domain, ready to share</p></div>
 </div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #8F877A">✦ Add <span style="color: #E2C27E">lucinda@hellolucinda.com</span> to your contacts so your packet lands safely in your inbox.</p>
+<aside style="flex:1 1 340px;min-width:0;background:#F3EBDD;color:#1A1714;padding:38px 32px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<p class="lbl" style="color:#8C6A2E">Add to my order</p>
+<p class="hd" style="font-size:34px;line-height:1.1">One-page matching website</p>
+<p class="num" style="margin:0;font-size:72px;line-height:1;color:#8C6A2E">$997</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#4E463C">One click adds it to your order. No need to enter your card again.</p>
+<!-- ===== KARTRA ONE-CLICK UPSELL BUTTON: replace this block with the Kartra upsell button code ===== -->
+<div class="slot" style="width:100%;box-sizing:border-box;background:#EDE3D2;color:#4E463C"><p class="lbl" style="color:#8C6A2E;margin-bottom:8px">Kartra "Yes" button goes here</p>Paste the one-click upsell button code in place of this box.</div>
+<!-- ===== END KARTRA UPSELL BUTTON ===== -->
+<!-- Kartra may give you its own "No thanks" link code. If it does, paste it in place of this link. -->
+<a href="/wf-welcome" style="font-size:14px;color:#7A7062">No thanks, just my Wealth Funnel</a>
+</aside>
 </div>
 </section>
-
-<!-- WHILE YOU WAIT -->
-<section class="sec" style="padding: 120px 40px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
-<div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #C9A15A">While you wait</p><h2 style="margin: 0; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08">Two lovely things <span class="acc" style="color: #E2C27E">to do now</span></h2></div>
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
-<div style="flex: 0 0 auto; display: flex; flex-direction: column"><p class="num" style="margin: 0; font-size: 64px; line-height: 1; color: #E2C27E">01</p></div>
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p class="hd" style="margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1">Find your muse</p>
-<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.65; color: #B8AE9C">Tap through the six editions and notice which one makes your heart beat faster. Torn between two? Bring both to our call, and I'll confirm the one that's yours.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
-<a href="/wealth-funnel?edition=empress" style="flex: 1 1 140px; min-width: 120px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><img loading="lazy" decoding="async" src="/wealth-funnel/ed-empress.jpg" alt="The Empress edition" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #3A3328"><span class="acc" style="font-size: 22px; color: #E2C27E">The Empress</span><span class="lbl" style="font-size: 10px; color: #8F877A">Ruler</span></a>
-<a href="/wealth-funnel?edition=muse" style="flex: 1 1 140px; min-width: 120px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><img loading="lazy" decoding="async" src="/wealth-funnel/ed-muse.jpg" alt="The Muse edition" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #3A3328"><span class="acc" style="font-size: 22px; color: #E2C27E">The Muse</span><span class="lbl" style="font-size: 10px; color: #8F877A">Creator</span></a>
-<a href="/wealth-funnel?edition=oracle" style="flex: 1 1 140px; min-width: 120px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><img loading="lazy" decoding="async" src="/wealth-funnel/ed-oracle.jpg" alt="The Oracle edition" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #3A3328"><span class="acc" style="font-size: 22px; color: #E2C27E">The Oracle</span><span class="lbl" style="font-size: 10px; color: #8F877A">Alchemist</span></a>
-<a href="/wealth-funnel?edition=siren" style="flex: 1 1 140px; min-width: 120px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><img loading="lazy" decoding="async" src="/wealth-funnel/ed-siren.jpg" alt="The Siren edition" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #3A3328"><span class="acc" style="font-size: 22px; color: #E2C27E">The Siren</span><span class="lbl" style="font-size: 10px; color: #8F877A">Lover</span></a>
-<a href="/wealth-funnel?edition=lumiere" style="flex: 1 1 140px; min-width: 120px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><img loading="lazy" decoding="async" src="/wealth-funnel/ed-lumiere.jpg" alt="The Lumière edition" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #3A3328"><span class="acc" style="font-size: 22px; color: #E2C27E">The Lumière</span><span class="lbl" style="font-size: 10px; color: #8F877A">Innocent</span></a>
-<a href="/wealth-funnel?edition=curator" style="flex: 1 1 140px; min-width: 120px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><img loading="lazy" decoding="async" src="/wealth-funnel/ed-curator.jpg" alt="The Curator edition" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #3A3328"><span class="acc" style="font-size: 22px; color: #E2C27E">The Curator</span><span class="lbl" style="font-size: 10px; color: #8F877A">Sage</span></a>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start; padding-top: 56px; border-top: 1px solid #3A3328">
-<div style="flex: 0 0 auto"><p class="num" style="margin: 0; font-size: 64px; line-height: 1; color: #E2C27E">02</p></div>
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p class="hd" style="margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1">Gather your pieces</p>
-<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.65; color: #B8AE9C">Start a folder now so we can move fast once your packet arrives.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; border-top: 1px solid #C9A15A; margin-top: 6px">
-<p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2E2A22; font-size: 16px">✦ Your logo and brand colors</p>
-<p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2E2A22; font-size: 16px">✦ Photos of you that you love</p>
-<p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2E2A22; font-size: 16px">✦ Three to five client wins</p>
-<p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2E2A22; font-size: 16px">✦ Your offer: name, price, promise</p>
-<p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2E2A22; font-size: 16px">✦ Logins for your domain and email platform</p>
-<p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2E2A22; font-size: 16px">✦ Your calendar and Stripe accounts</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- CLOSE -->
-<section class="sec" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 130px 40px; text-align: center">
-<img loading="lazy" decoding="async" class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="left: -200px; bottom: -160px; width: 700px">
-<div style="position: relative; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
-<img loading="lazy" decoding="async" src="/wealth-funnel/wf-monogram.png" alt="WF monogram" style="width: 150px; height: auto">
-<h2 style="margin: 0; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.05">Let's build your <span class="acc" style="color: #8C6A2E">premium offer funnel</span>.</h2>
-<p style="margin: 0; max-width: 540px; font-size: 18px; line-height: 1.65; color: #4E463C">I can't wait to build it with you. Questions before your packet arrives? Email me at <a href="mailto:lucinda@hellolucinda.com" style="color: #8C6A2E">lucinda@hellolucinda.com</a>.</p>
-<p class="acc" style="margin: 4px 0 0; font-size: 38px; color: #1A1714">Lucinda</p>
-</div>
-</section>
-
-<footer style="padding: 36px 40px; border-top: 1px solid #2E2A22; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<div style="display: flex; align-items: center; gap: 14px"><img loading="lazy" decoding="async" src="/wealth-funnel/wf-monogram.png" alt="WF monogram" style="width: 64px; height: auto"><span class="wide" style="font-size: 11px; letter-spacing: .3em; color: #C9A15A">The Wealth Funnel</span></div>
-<p style="margin: 0; font-size: 12px; color: #7A7062">© 2026 Lucinda Rae Studio</p>
+</main>
+<footer>
+<div style="display:flex;align-items:center;gap:14px"><img src="/wealth-funnel/wf-monogram.png" alt="WF monogram" style="width:64px;height:auto"><span class="wide" style="font-size:11px;letter-spacing:.3em;color:#C9A15A">The Wealth Funnel</span></div>
+<p style="margin:0;font-size:13px;color:#8F877A">Questions? <a href="mailto:lucinda@hellolucinda.com" style="color:#E2C27E">lucinda@hellolucinda.com</a> · © 2026 Lucinda Rae Studio</p>
 </footer>
-</div>
+
 </body>
 </html>
