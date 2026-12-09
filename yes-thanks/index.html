@@ -1,1 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in · The $15K YES Lab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/wealth-funnel/wf-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Seriously Nostalgic';src:url('/wealth-funnel/seriously-nostalgic-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Seriously Nostalgic';src:url('/wealth-funnel/seriously-nostalgic-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0A09;color:#F3EBDD;font-family:'Inter',sans-serif}
+a{color:inherit}
+h1,h2,.hd{font-family:'Seriously Nostalgic',serif;font-weight:400;letter-spacing:-0.01em;margin:0}
+.acc{font-family:'Seriously Nostalgic',serif;font-style:italic;font-weight:400;color:#E2C27E}
+.num{font-family:'Seriously Nostalgic',serif;font-weight:400}
+.wide{font-family:'Montserrat',sans-serif;font-weight:600;text-transform:uppercase}
+.lbl{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin:0}
+.btn{display:inline-block;background:#FF1F8E;color:#fff;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.14em;padding:18px 30px;text-align:center}
+.btn:hover{background:#E0006F}
+.wm{position:absolute;pointer-events:none;opacity:.07}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 48px;border-bottom:1px solid #2E2A22}
+.topbar img{width:56px;height:auto}
+.wrap{max-width:1200px;margin:0 auto}
+.sec{padding:96px 40px;position:relative;overflow:hidden}
+footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+@media (max-width:640px){.sec{padding:64px 20px}.topbar{padding:14px 20px}.topbar img{width:44px}footer{padding:28px 20px}.btn{display:block}}
 
+.gold{background:linear-gradient(175deg,#FFF3C9 0%,#E9C877 22%,#B88A35 44%,#F5DC94 58%,#9A7029 78%,#E2C27E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pbar{padding:12px 20px;border-bottom:1px solid #2E2A22;background:#0E0C0A}
+.pbar .in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:16px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#E2C27E;white-space:nowrap}
+.pbar .in b{color:#FF1F8E;font-size:12px;letter-spacing:.08em}
+.pbar .track{flex:1;height:8px;border-radius:99px;background:#221E1A;border:1px solid #3A3328;overflow:hidden}
+.pbar .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#C9A15A,#F5DC94 45%,#FF1F8E);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) .2s forwards;box-shadow:0 0 12px rgba(255,31,142,.45)}
+@keyframes grow{to{width:50%}}
+.hero{text-align:center;padding:80px 24px 60px;background:radial-gradient(ellipse at 50% 40%,#2A1F14 0%,#0B0A09 70%)}
+.cream{background:#F6EEE1;color:#2A211B}
+.cream .acc{color:#8C6A2E}
+.step{display:grid;grid-template-columns:90px 1fr;gap:28px;padding:44px 0;border-bottom:1px solid #D9C7A6;align-items:start}
+.step:last-child{border-bottom:0}
+.step .no{font-family:'Seriously Nostalgic',serif;font-size:64px;line-height:.9;color:#A9802F}
+.step h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;color:#5E0F1F;margin-bottom:10px}
+.step p{margin:0 0 18px;font-size:16px;line-height:1.65;color:#4E3F34;max-width:620px}
+.date{display:flex;flex-wrap:wrap;align-items:stretch;border:1px solid #C9A15A;background:#FBF6EC;max-width:640px;margin-bottom:18px}
+.date .cal{background:#5E0F1F;color:#F6EEE1;text-align:center;padding:16px 26px;display:flex;flex-direction:column;justify-content:center}
+.date .cal span{font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#F5DC94}
+.date .cal b{font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:58px;line-height:1}
+.date .info{padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.date .info .t{font-family:'Seriously Nostalgic',serif;font-size:28px;line-height:1.1;color:#2A211B}
+.date .info .s{font-size:14px;color:#6E5E4E}
+.date .info .cd{font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6E1423;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn2{display:inline-block;border:1px solid #A9802F;color:#6E5326;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.14em;padding:17px 24px}
+.wb{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.wb img{width:190px;border:1px solid #C9A15A;box-shadow:0 18px 40px rgba(94,15,31,.18);transform:rotate(-2deg)}
+@media (max-width:640px){.step{grid-template-columns:1fr;gap:6px}.step .no{font-size:48px}.date .cal{width:100%}.wb img{width:150px}}
+
+</style>
+</head>
+<body>
+
+
+<div class="pbar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><div class="in"><span>✦ Almost there: join the group</span><div class="track"><div class="fill"></div></div><b>50%</b></div></div>
+<main>
+<section class="hero">
+<div style="max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px">
+<p class="lbl" style="color:#E2C27E;letter-spacing:.26em">The $15K YES Lab · Dec 10 to 15</p>
+<h1 style="font-size:clamp(60px,9vw,120px);line-height:.92"><span class="gold">You're in!!</span></h1>
+<p style="margin:0;max-width:600px;font-size:19px;line-height:1.6;color:#EDE3D2">I'm so happy you said YES to yourself. Do these 3 quick things so you don't miss a single step.</p>
+</div>
+</section>
+<section class="sec cream" style="padding-top:20px;padding-bottom:40px">
+<div class="wrap" style="max-width:900px">
+
+<div class="step"><span class="no">01</span><div>
+<h2>Join the <span class="acc">Messenger group</span></h2>
+<p>This is where everything happens. Your daily audio drops here each morning, and it's where we cheer each other on.</p>
+<a class="btn" data-group href="#">JOIN THE $15K YES LAB</a>
+</div></div>
+
+<div class="step"><span class="no">02</span><div>
+<h2>Save the <span class="acc">date</span></h2>
+<p>Our live Zoom is where I coach you on your offer and we send your invitations together. Put it in your calendar right now.</p>
+<div class="date"><div class="cal"><span>Tue · Dec</span><b>15</b></div><div class="info"><span class="t">Live on Zoom with Lucinda</span><span class="s">11 AM Pacific · 2 PM Eastern · 60 minutes</span><span class="cd" id="cd"></span></div></div>
+<div class="btns"><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+%2415K+YES+Lab%3A+Live+Zoom+with+Lucinda&dates=20261215T190000Z/20261215T200000Z&details=Bring+your+YES+Workbook%21+Your+Zoom+link+is+in+the+Messenger+group.&location=Zoom" target="_blank" rel="noopener">ADD TO GOOGLE CALENDAR</a><a class="btn2" href="/wealth-funnel/yes-lab-zoom.ics">APPLE OR OUTLOOK</a></div>
+</div></div>
+
+<div class="step"><span class="no">03</span><div>
+<h2>Print your <span class="acc">$15K YES Workbook</span></h2>
+<div class="wb"><img src="/wealth-funnel/yes-lab-worksheet-cover.jpg" alt="The first page of the $15K YES Workbook">
+<div style="flex:1;min-width:240px"><p>Three pretty pages to fill in as you listen each day: your offer, your price, your first 10 and your invitation. Bring it to the Zoom!</p>
+<a class="btn" href="/wealth-funnel/yes-lab-worksheet.pdf" target="_blank" rel="noopener" download>DOWNLOAD MY WORKBOOK</a></div></div>
+</div></div>
+
+</div>
+</section>
+<section class="sec" style="text-align:center;padding:70px 24px">
+<div style="max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center">
+<h2 style="font-size:clamp(34px,4.6vw,58px);line-height:1.05">Your daily audio drops <span class="acc">each morning.</span></h2>
+<p style="margin:0;font-size:17px;line-height:1.65;color:#D6CDBC">Thursday: Your Offer · Friday: Your Price · The weekend: Your First 10 · Monday: Your Invitation · Tuesday: Your YES, live</p>
+<p style="margin:0;font-size:17px;color:#E2C27E;font-family:'Seriously Nostalgic',serif;font-style:italic">See you inside, love. ♥ Lucinda</p>
+</div>
+</section>
+</main>
+<footer>
+<div style="display:flex;align-items:center;gap:14px"><img src="/wealth-funnel/wf-monogram.png" alt="WF monogram" style="width:64px;height:auto"><span class="wide" style="font-size:11px;letter-spacing:.3em;color:#C9A15A">The $15K YES Lab</span></div>
+<p style="margin:0;font-size:13px;color:#8F877A">Questions? <a href="mailto:lucinda@hellolucinda.com" style="color:#E2C27E">lucinda@hellolucinda.com</a> · © 2026 Lucinda Rae Studio</p>
+</footer>
+<script>
+/* ===== SETTINGS: paste your Messenger group invite link between the quotes ===== */
+var GROUP_LINK = "";
+/* ============================================================================== */
+document.querySelectorAll('[data-group]').forEach(function(a){ if(GROUP_LINK){ a.href=GROUP_LINK; a.target="_blank"; a.rel="noopener"; } });
+(function(){var z=new Date('2026-12-15T11:00:00-08:00').getTime(),e=document.getElementById('cd');
+function t(){var ms=z-Date.now();if(!e)return;if(ms<=0){e.textContent='We are live!';return;}
+var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);e.textContent='Starts in '+d+'d '+h+'h '+m+'m';}
+t();setInterval(t,30000);})();
+</script>
+</body>
+</html>
