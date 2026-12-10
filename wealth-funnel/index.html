@@ -80,6 +80,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 @media (max-width:700px){.pin{width:46%;margin:0 -3px}.pin .nm{font-size:16px}.seal{width:96px;height:96px;right:-14px;top:-26px}.pricecard{padding:16px 28px 12px 18px}}
 @media (prefers-reduced-motion:reduce){.pin{transition:none}}
 </style>
+<style id="wfpolish">
+.topbar{position:absolute !important;top:0;left:0;right:0;z-index:6 !important;background:linear-gradient(180deg,rgba(11,10,9,.7) 0%,rgba(11,10,9,.45) 60%,rgba(11,10,9,0) 100%);padding-bottom:40px !important}
+.wfhero{margin-top:0 !important}
+.vwrap{position:relative}
+.vplay{position:absolute;left:28px;bottom:28px;width:104px;height:66px;border:none;border-radius:10px;background:#FF1F8E;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(255,31,142,.45);transition:transform .2s ease,background .2s ease;z-index:2}
+.vplay:hover{transform:scale(1.07);background:#FF3A9C}
+.vplay svg{width:30px;height:30px;margin-left:4px}
+.vwrap.playing .vplay{display:none}
+@media (max-width:600px){.vplay{width:76px;height:48px;left:14px;bottom:14px}.vplay svg{width:24px;height:24px}}
+</style>
 </head>
 <body>
 <style>@media (max-width:700px){#qmCard{flex-direction:column !important}#qmImg{max-height:300px !important;flex:none !important;width:100%}}</style><div id="qmodal" role="dialog" aria-modal="true" aria-labelledby="qmName" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(6,5,4,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;box-sizing:border-box;overflow-y:auto">
@@ -127,10 +137,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 </section>
 
 <!-- SALES VIDEO -->
-<section style="background: #0B0A09; padding: 8px 24px 96px">
+<section style="background: #0B0A09; padding: 0 24px 88px; margin-top: -40px; position: relative; z-index: 3">
 <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: center">
-<p class="wide" style="margin: 0; font-size: 11px; letter-spacing: .3em; color: #C9A15A">Watch: a 30-second hello from Lucinda</p>
-<video controls playsinline preload="metadata" poster="/wealth-funnel/wf-sales-poster.jpg" aria-label="The Wealth Funnel, a 30-second hello from Lucinda" style="display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #3A3328"><source src="/wealth-funnel/wf-sales.mp4" type="video/mp4"></video>
+<div class="vwrap"><video playsinline preload="metadata" poster="/wealth-funnel/wf-sales-poster-v2.jpg" aria-label="The Wealth Funnel, a 30-second hello from Lucinda" style="display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #3A3328"><source src="/wealth-funnel/wf-sales.mp4" type="video/mp4"></video><button class="vplay" aria-label="Play video"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></button></div>
 </div>
 </section>
 
@@ -756,5 +765,6 @@ document.querySelectorAll('.pin[data-ed]').forEach(function(p){p.addEventListene
   var r=document.querySelector('.edrow[data-ed="'+p.getAttribute('data-ed')+'"]'); if(r){r.click(); r.scrollIntoView({behavior:'smooth',block:'center'});}
 });});
 </script>
+<script>document.querySelectorAll('.vwrap').forEach(function(w){var v=w.querySelector('video'),b=w.querySelector('.vplay');b.addEventListener('click',function(){v.setAttribute('controls','');w.classList.add('playing');v.play();});v.addEventListener('play',function(){v.setAttribute('controls','');w.classList.add('playing');});});</script>
 </body>
 </html>
