@@ -92,14 +92,12 @@ footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wra
 <body>
 
 
-<div class="ctdn"><span>✦ Founding prices end in</span><b id="cd">22d 00h 00m</b><a href="#doors">Choose your door</a></div>
+<div class="ctdn"><span>✦ Founding prices end in</span><b id="cd" style="font-variant-numeric:tabular-nums;min-width:15ch;text-align:left">22d 00h 00m 00s</b><a href="#doors">Choose your door</a></div>
 <main>
 <section class="hero"><div class="ph"></div>
 <div style="max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:22px">
-<p class="lbl" style="color:#E2C27E;letter-spacing:.26em">Founding enrollment · Closes December 31</p>
 <h1 class="big"><span class="gold">Chosen</span> <span style="font-style:italic;color:#F3EBDD">&amp;</span> <span class="gold">Paid</span></h1>
 <p style="margin:0;max-width:720px;font-size:clamp(18px,2vw,22px);line-height:1.55;color:#EDE3D2">Get chosen by your dream clients and paid beautifully for your gifts in 2027. Coaching with Lucinda, built around one golden goal: <span class="acc" style="font-size:1.15em">2 premium clients in your first 30 days.</span></p>
-<div class="pricechip"><span>From</span><span class="num gold" style="font-size:34px">$2,500</span><span>· founding prices · <s>$7,500</s></span></div>
 <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#doors">SEE THE TWO DOORS</a><a class="btn" href="/wf-apply?path=chosen-and-paid" style="background:transparent;border:1px solid #C9A15A;color:#E2C27E">BOOK A CLARITY CALL</a></div>
 </div>
 </section>
@@ -247,13 +245,12 @@ footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wra
 <script>
 (function(){
 var end=new Date('2026-12-31T23:59:59-08:00').getTime(),fd=new Date('2026-12-18T23:59:59-08:00').getTime();
-function f(ms){var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d+'d '+(h<10?'0':'')+h+'h '+(m<10?'0':'')+m+'m';}
+function p(n){return (n<10?'0':'')+n}function f(ms){var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return d+'d '+p(h)+'h '+p(m)+'m '+p(s)+'s';}
 function t(){var n=Date.now(),a=document.getElementById('cd'),b=document.getElementById('cd2');
 if(a)a.textContent=end>n?f(end-n):'Founding enrollment has closed';
 if(b)b.textContent=fd>n?'('+f(fd-n)+' left)':'';}
-t();setInterval(t,30000);
+t();setInterval(t,1000);
 })();
 </script>
 </body>
 </html>
-
