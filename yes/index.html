@@ -120,11 +120,11 @@ html{scroll-behavior:smooth}
 @media (max-width:959px){.yphoto{margin:-52px auto -84px;aspect-ratio:16/9.5}.title{margin-top:6px;margin-bottom:12px;font-size:clamp(84px,25vw,150px);line-height:.86}h1{font-size:22px}}
 
 /* handmade, playful sections below the hero */
-@font-face{font-family:'Marker';src:url('/wealth-funnel/marker.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Marker';src:url('/wealth-funnel/handwriting.woff2') format('woff2');font-display:swap}
 .create,.train,.foryou,.about{background:#F3EBDD url('/wealth-funnel/paper.jpg') 0 0/600px 600px repeat;position:relative;overflow:hidden}
 .create .wrap,.train .wrap,.foryou .wrap,.about .wrap{max-width:1120px}
-.note{font-family:'Marker',cursive;font-weight:400;color:#E0127A;display:inline-block;transform:rotate(-3deg);line-height:1.2}
-h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
+.note{font-family:'Marker',cursive;font-weight:400;color:#E0127A;display:inline-block;line-height:1.2}
+h2 .note{font-size:.4em;margin-left:16px;vertical-align:baseline}
 .doodle{position:absolute;pointer-events:none;opacity:.9}
 .days{counter-reset:d;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:34px;align-items:stretch}
 .days li{counter-increment:d;display:block;position:relative;background:#FFFDF8;border:none;border-radius:3px;padding:40px 20px 24px;box-shadow:0 14px 28px rgba(60,40,10,.16),0 2px 4px rgba(60,40,10,.12);transform:rotate(-1.6deg);transition:transform .3s ease}
@@ -136,7 +136,7 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 .days li:nth-child(4):before{background:#C9A15A url('/wealth-funnel/goldleaf.jpg') center/cover;transform:rotate(3deg)}
 .days li.zoom:before{background:rgba(255,31,142,.85)}
 .days .when{display:block;padding:0;margin-bottom:10px}
-.days .when:before{content:"Day " counter(d);display:block;font-family:'Marker',cursive;font-size:30px;letter-spacing:0;text-transform:none;color:#E0127A;margin-bottom:4px;transform:rotate(-3deg)}
+.days .when:before{content:"Day " counter(d);display:block;font-family:'Seriously Nostalgic',Georgia,serif;font-style:italic;font-size:32px;letter-spacing:0;text-transform:none;color:#C40E6A;margin-bottom:2px}
 .days li.zoom .when:before{content:"YES Day";color:#FF6FB0}
 .days .what b{font-size:25px;margin-bottom:6px}
 .days .what span{font-size:15.5px;line-height:1.5;display:block}
@@ -146,15 +146,15 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 .train .learn li:before{content:counter(l);left:20px;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Seriously Nostalgic',Georgia,serif;font-style:italic;font-size:30px;color:#1A1714;text-shadow:0 0 8px rgba(255,244,214,.95);background:#C9A15A url('/wealth-funnel/goldleaf.jpg') 85% 12%/420% auto;box-shadow:0 3px 8px rgba(60,40,10,.3),inset 0 0 0 2px rgba(255,240,200,.5)}
 .foryou p{font-size:20px;max-width:880px}
 .foryou p.tick{position:relative;padding-left:50px}
-.foryou p.tick:before{content:"\2713";position:absolute;left:4px;top:-6px;font-family:'Marker',cursive;font-size:34px;color:#E0127A;transform:rotate(-8deg)}
+.foryou p.tick:before{content:"\2713";position:absolute;left:6px;top:0;font-family:Inter,sans-serif;font-weight:700;font-size:24px;color:#E0127A}
 .foryou p:last-child{font-size:30px}
 .about .grid{grid-template-columns:minmax(0,1fr) 380px;gap:64px}
 .about p{font-size:18.5px}
 .about .pol{position:relative;background:#FFFDF8;padding:14px 14px 58px;box-shadow:0 22px 44px rgba(11,10,9,.22);transform:rotate(3deg)}
 .about .pol img{order:0;border-radius:0;box-shadow:none;aspect-ratio:4/5}
 .about .pol:before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:#C9A15A url('/wealth-funnel/goldleaf.jpg') center/cover;transform:rotate(-5deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.about .pol .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:'Marker',cursive;font-size:26px;color:#1A1714;transform:rotate(-2deg)}
-.about .sign{font-family:'Marker',cursive;font-style:normal;font-size:34px;color:#E0127A;transform:rotate(-3deg);display:inline-block}
+.about .pol .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:'Marker',cursive;font-size:20px;color:#1A1714}
+.about .sign{font-family:'Marker',cursive;font-style:normal;font-size:28px;color:#E0127A;display:inline-block}
 .close{position:relative;overflow:hidden}
 .close .wrap{position:relative}
 .yseal{display:block;width:120px;height:120px;margin:0 auto 10px;transform:rotate(-10deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
@@ -172,8 +172,9 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 .dd{position:absolute;pointer-events:none;opacity:.6;height:auto}
 .create h2 em,.train h2 em,.foryou h2 em{background:url('/wealth-funnel/brush-pink.webp') no-repeat 50% 96%/104% .42em;padding:0 .08em .1em}
 .about .sign{position:relative}
-.kiss{position:absolute;width:58px;right:-70px;top:-4px;opacity:.75;transform:rotate(-14deg)}
-.about img.kiss{width:58px !important;aspect-ratio:auto !important;border-radius:0 !important;box-shadow:none !important;order:0}
+.kiss{position:relative;display:inline-block;width:52px;margin-left:12px;vertical-align:middle;opacity:.8;transform:rotate(-10deg)}
+.about img.kiss{width:52px !important;margin-left:16px !important;aspect-ratio:auto !important;border-radius:0 !important;box-shadow:none !important;order:0}
+@media (max-width:959px){.about img.kiss{width:40px !important}}
 .about img.gp{aspect-ratio:auto !important;border-radius:0 !important;box-shadow:none !important;order:0;height:auto}
 
 .about .polwrap{position:relative}
@@ -181,7 +182,7 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 .about .pol{z-index:1}
 .close .gm{position:absolute;width:min(380px,48vw);right:-40px;top:-30px;opacity:.5}
 .create .gm{position:absolute;width:300px;right:-30px;top:-40px;opacity:.32}
-@media (max-width:959px){.close .gm{opacity:.35}.create .gm{width:200px}.kiss{width:48px;right:-56px}}
+@media (max-width:959px){.close .gm{opacity:.35}.create .gm{width:200px}.kiss{width:42px}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="/wealth-funnel/wf-favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/wealth-funnel/wf-favicon-32.png"><link rel="apple-touch-icon" href="/wealth-funnel/wf-apple-touch.png">
 </head>
@@ -233,7 +234,7 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 <section class="train">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--gold-d);margin-bottom:10px">Tuesday, December 15 · 11 AM PT · Live on Zoom</p>
-    <h2>On the <em>live training</em> <span class="note">bring your offer + a coffee ♥</span></h2>
+    <h2>On the <em>live training</em></h2>
     <ul class="learn">
       <li>What made my client's $15K yes so easy, and how to create that same pull in your offer</li>
       <li>Why your first premium clients are usually people who already know you, and how to find your ten</li>
@@ -263,7 +264,7 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
       <p class="method">The Chosen Method · Seen · Trusted · Chosen</p>
       <p>Get seen for your gifts. Build a brand that makes you trusted. Become the one they choose. It's how my clients sign premium clients, and it's what we'll practice together in the Lab.</p>
       <p>Your gifts are ready. Let's get them chosen before the year ends.</p>
-      <p class="sign">♥ Lucinda<img class="kiss" src="/wealth-funnel/kiss.webp" alt="" aria-hidden="true"></p>
+      <p class="sign">Lucinda<img class="kiss" src="/wealth-funnel/kiss.webp" alt="" aria-hidden="true"></p>
     </div>
     <div class="polwrap"><img class="gp" src="/wealth-funnel/glitter-pink.webp" alt="" aria-hidden="true"><div class="pol"><img src="/wealth-funnel/smile.jpg" alt="Lucinda Rae smiling" loading="lazy"><span class="cap">that's me! ✦</span></div></div>
   </div>

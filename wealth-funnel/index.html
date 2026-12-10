@@ -45,7 +45,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 </style>
 <style>@media (max-width: 700px){.wfhero{min-height:270px !important}.wfhero img{object-position:32% 0% !important}}</style>
 <style>
-@font-face{font-family:'Marker';src:url('/wealth-funnel/marker.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Marker';src:url('/wealth-funnel/handwriting.woff2') format('woff2');font-display:swap}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:url('/wealth-funnel/grain.png');opacity:.55;mix-blend-mode:overlay}
 .paper{background-color:#F3EBDD !important;background-image:url('/wealth-funnel/paper.jpg') !important;background-repeat:repeat !important;background-size:600px 600px !important}
 .paper.torn{background-image:url('/wealth-funnel/torn-top.svg'),url('/wealth-funnel/paper.jpg') !important;background-repeat:no-repeat,repeat !important;background-size:100% 22px,600px 600px !important;background-position:top center,0 0 !important}
@@ -66,14 +66,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
  #apply .sec img{width:clamp(150px,13vw,210px) !important}
  #apply .sec p{font-size:22px !important;max-width:640px !important}
 }
-.note{font-family:'Marker',cursive;font-weight:400;letter-spacing:.01em;display:inline-block;transform:rotate(-4deg);line-height:1.15;text-transform:none}
+.note{font-family:'Marker',cursive;font-weight:400;letter-spacing:0;display:inline-block;line-height:1.5;text-transform:none;zoom:.82}
 .gl{background:#C9A15A url('/wealth-funnel/goldleaf.jpg') center/cover}
 .collage{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;padding:10px 0 8px}
 .pin{position:relative;width:200px;margin:0 -6px;background:#F7F1E6;padding:10px 10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);transition:transform .35s ease;cursor:pointer;border:none;font:inherit;text-align:center}
 .pin:hover,.pin:focus-visible{transform:rotate(0deg) translateY(-8px) scale(1.04) !important;z-index:3;outline:none}
 .pin img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .pin .sw{display:flex;height:14px;margin-top:8px}.pin .sw i{flex:1}
-.pin .nm{display:block;margin-top:8px;font-family:'Marker',cursive;font-size:19px;color:#2A211A;transform:rotate(-2deg)}
+.pin .nm{display:block;margin-top:8px;font-family:'Seriously Nostalgic',serif;font-style:italic;font-size:22px;color:#2A211A}
 .pin .tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;opacity:.92;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .seal{position:absolute;width:132px;height:132px;right:-34px;top:-30px;transform:rotate(12deg);filter:drop-shadow(0 6px 10px rgba(60,10,20,.45))}
 .pricecard{position:relative;display:inline-block;align-self:flex-start;padding:22px 40px 16px 28px;transform:rotate(-1.5deg);box-shadow:0 18px 36px rgba(60,40,10,.28)}
@@ -119,7 +119,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 <p class="wide" style="margin: 12px 0 0; padding: 0 20px; font-size: clamp(9px, 1.1vw, 12px); line-height: 2; letter-spacing: .2em; color: #B8AE9C">Offer page → Application → Booked call → <span style="color: #E2C27E">New client</span></p>
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; margin-top: 28px">
-<p style="margin: 0; font-size: 15px; color: #B8AE9C"><span style="text-decoration: line-through">$5,000</span>&nbsp;&nbsp;<span class="num" style="font-size: 30px; color: #E2C27E">$3,500</span><span class="note" style="margin-left:12px;font-size:21px;color:#FF6FB0">save $1,500!</span></p>
+<p style="margin: 0; font-size: 15px; color: #B8AE9C"><span style="text-decoration: line-through">$5,000</span>&nbsp;&nbsp;<span class="num" style="font-size: 30px; color: #E2C27E">$3,500</span></p>
 <a class="btn" href="#invest" style="background: #FF1F8E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 12px; letter-spacing: .14em; padding: 18px 30px">CLAIM YOUR FOUNDING SPOT</a>
 <p class="wide" style="margin: 0; font-size: 11px; letter-spacing: .2em; color: #B8AE9C">5 spots · Closes Dec 31</p>
 </div>
@@ -459,7 +459,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #C9A15A">Who's building it</p><div style="width: 40px; height: 1px; background: #C9A15A"></div></div>
 <h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.12; letter-spacing: -0.03em">Hi, I'm Lucinda. I build brands for women who carry something <span class="acc" style="color: #E2C27E; font-size: 1em">sacred</span>.</h2>
-<p style="margin:-8px 0 0"><span class="note" style="font-size:22px;color:#FF6FB0">24 years of this, and I still get chills ♥</span></p>
 <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #B8AE9C">After building more than 300 brands, I kept seeing the same heartbreak. A woman would have work that changes lives, a brand that felt flat and generic, and no simple way for her dream client to say yes. So I started designing the whole path for her, from the first glimpse of her offer to the booked call. That path became the Wealth Funnel.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #B8AE9C">For 24 years I've designed brands, more than 300 of them. I'm an international bestselling author and an award-winning artist, and today I pair AI speed with a designer's eye.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; border-top: 1px solid #2E2A22; padding-top: 24px">
