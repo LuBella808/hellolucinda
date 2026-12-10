@@ -44,6 +44,24 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 }
 </style>
 <style>@media (max-width: 700px){.wfhero{min-height:270px !important}.wfhero img{object-position:32% 0% !important}}</style>
+<style>
+@font-face{font-family:'Marker';src:url('/wealth-funnel/marker.woff2') format('woff2');font-display:swap}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:url('/wealth-funnel/grain.png');opacity:.55;mix-blend-mode:overlay}
+.paper{background-color:#F3EBDD !important;background-image:url('/wealth-funnel/torn-top.svg'),url('/wealth-funnel/torn-bottom.svg'),url('/wealth-funnel/paper.jpg') !important;background-repeat:no-repeat,no-repeat,repeat !important;background-size:100% 22px,100% 22px,600px 600px !important;background-position:top center,bottom center,0 0 !important}
+.note{font-family:'Marker',cursive;font-weight:400;letter-spacing:.01em;display:inline-block;transform:rotate(-4deg);line-height:1.15;text-transform:none}
+.gl{background:#C9A15A url('/wealth-funnel/goldleaf.jpg') center/cover}
+.collage{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;padding:10px 0 8px}
+.pin{position:relative;width:200px;margin:0 -6px;background:#F7F1E6;padding:10px 10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);transition:transform .35s ease;cursor:pointer;border:none;font:inherit;text-align:center}
+.pin:hover,.pin:focus-visible{transform:rotate(0deg) translateY(-8px) scale(1.04) !important;z-index:3;outline:none}
+.pin img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pin .sw{display:flex;height:14px;margin-top:8px}.pin .sw i{flex:1}
+.pin .nm{display:block;margin-top:8px;font-family:'Marker',cursive;font-size:19px;color:#2A211A;transform:rotate(-2deg)}
+.pin .tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;opacity:.92;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.seal{position:absolute;width:132px;height:132px;right:-34px;top:-30px;transform:rotate(12deg);filter:drop-shadow(0 6px 10px rgba(60,10,20,.45))}
+.pricecard{position:relative;display:inline-block;align-self:flex-start;padding:22px 40px 16px 28px;transform:rotate(-1.5deg);box-shadow:0 18px 36px rgba(60,40,10,.28)}
+@media (max-width:700px){.pin{width:46%;margin:0 -3px}.pin .nm{font-size:16px}.seal{width:96px;height:96px;right:-14px;top:-26px}.pricecard{padding:16px 28px 12px 18px}}
+@media (prefers-reduced-motion:reduce){.pin{transition:none}}
+</style>
 </head>
 <body>
 <style>@media (max-width:700px){#qmCard{flex-direction:column !important}#qmImg{max-height:300px !important;flex:none !important;width:100%}}</style><div id="qmodal" role="dialog" aria-modal="true" aria-labelledby="qmName" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(6,5,4,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;box-sizing:border-box;overflow-y:auto">
@@ -83,7 +101,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 <p class="wide" style="margin: 12px 0 0; padding: 0 20px; font-size: clamp(9px, 1.1vw, 12px); line-height: 2; letter-spacing: .2em; color: #B8AE9C">Offer page → Application → Booked call → <span style="color: #E2C27E">New client</span></p>
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; margin-top: 28px">
-<p style="margin: 0; font-size: 15px; color: #B8AE9C"><span style="text-decoration: line-through">$5,000</span>&nbsp;&nbsp;<span class="num" style="font-size: 30px; color: #E2C27E">$3,500</span></p>
+<p style="margin: 0; font-size: 15px; color: #B8AE9C"><span style="text-decoration: line-through">$5,000</span>&nbsp;&nbsp;<span class="num" style="font-size: 30px; color: #E2C27E">$3,500</span><span class="note" style="margin-left:12px;font-size:21px;color:#FF6FB0">save $1,500!</span></p>
 <a class="btn" href="#invest" style="background: #FF1F8E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 12px; letter-spacing: .14em; padding: 18px 30px">CLAIM YOUR FOUNDING SPOT</a>
 <p class="wide" style="margin: 0; font-size: 11px; letter-spacing: .2em; color: #B8AE9C">5 spots · Closes Dec 31</p>
 </div>
@@ -99,7 +117,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 </section>
 
 <!-- STATEMENT -->
-<section class="sec" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 160px 40px">
+<section class="sec paper" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 160px 40px">
 <img loading="lazy" decoding="async" class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="right: -120px; top: 60px; width: 720px">
 <div style="position: relative; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #8C6A2E">The problem</p><div style="width: 40px; height: 1px; background: #1A1714"></div></div>
@@ -136,7 +154,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 </section>
 
 <!-- FRAMEWORK -->
-<section class="sec" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
+<section class="sec paper" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <h2 style="margin: 0; max-width: 760px; font-weight: 500; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.12; letter-spacing: -0.03em">Every sale happens in <span class="acc" style="color: #8C6A2E; font-size: 1em">three movements</span>.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; border-top: 1px solid #1A1714; padding-top: 36px">
@@ -156,10 +174,12 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 <div style="display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #C9A15A">The Wealth Funnel Collection</p><div style="width: 40px; height: 1px; background: #C9A15A"></div></div>
 <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.03em">Six archetypes. <span class="acc" style="color: #E2C27E; font-size: 1em">One is yours.</span></h2>
+<p style="margin:0"><span class="note" style="font-size:24px;color:#FF6FB0">which one makes your heart skip? ✦</span></p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 440px"><p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.65; color: #D6CDBC">Each one is born from my Soul Brand Archetype method. Choose the one that makes your heart beat faster, and I make it unmistakably yours.</p>
 <a href="/wf-quiz" class="wide" style="font-size: 11px; letter-spacing: .22em; color: #E2C27E; text-decoration: none; border-bottom: 1px solid #C9A15A; padding-bottom: 4px; align-self: flex-start">Not sure? Take the 1-minute quiz →</a></div>
 </div>
+<div class="collage" aria-label="The six archetypes"><button type="button" class="pin" data-ed="empress" style="transform:rotate(-3deg)"><span class="tape gl" style=";transform:rotate(4.800000000000001deg)"></span><img src="/wealth-funnel/ed-empress.jpg" alt="The Empress archetype" loading="lazy"><span class="sw"><i style="background:#111014"></i><i style="background:#C9A227"></i><i style="background:#1E4D3A"></i><i style="background:#A3214E"></i><i style="background:#EAD9B6"></i></span><span class="nm">The Empress</span></button><button type="button" class="pin" data-ed="muse" style="transform:rotate(2.5deg)"><span class="tape " style="background:rgba(243,235,221,.82);transform:rotate(-4.0deg)"></span><img src="/wealth-funnel/ed-muse.jpg" alt="The Muse archetype" loading="lazy"><span class="sw"><i style="background:#8B5CF6"></i><i style="background:#B8D432"></i><i style="background:#2B3FD6"></i><i style="background:#F2C14E"></i><i style="background:#F6EDDD"></i></span><span class="nm">The Muse</span></button><button type="button" class="pin" data-ed="oracle" style="transform:rotate(-1.5deg)"><span class="tape gl" style=";transform:rotate(2.4000000000000004deg)"></span><img src="/wealth-funnel/ed-oracle.jpg" alt="The Oracle archetype" loading="lazy"><span class="sw"><i style="background:#3B1E4A"></i><i style="background:#5CC8C0"></i><i style="background:#9F84D6"></i><i style="background:#C9A227"></i><i style="background:#1C1A2E"></i></span><span class="nm">The Oracle</span></button><button type="button" class="pin" data-ed="siren" style="transform:rotate(3deg)"><span class="tape " style="background:rgba(243,235,221,.82);transform:rotate(-4.800000000000001deg)"></span><img src="/wealth-funnel/ed-siren.jpg" alt="The Siren archetype" loading="lazy"><span class="sw"><i style="background:#FF1F8E"></i><i style="background:#D7263D"></i><i style="background:#5E0F1F"></i><i style="background:#EAD7B0"></i><i style="background:#120A0C"></i></span><span class="nm">The Siren</span></button><button type="button" class="pin" data-ed="lumiere" style="transform:rotate(-2.5deg)"><span class="tape gl" style=";transform:rotate(4.0deg)"></span><img src="/wealth-funnel/ed-lumiere.jpg" alt="The Lumière archetype" loading="lazy"><span class="sw"><i style="background:#5CC8C0"></i><i style="background:#F7DD72"></i><i style="background:#E8D5B5"></i><i style="background:#FAF7F0"></i><i style="background:#F08A83"></i></span><span class="nm">The Lumière</span></button><button type="button" class="pin" data-ed="curator" style="transform:rotate(1.5deg)"><span class="tape " style="background:rgba(243,235,221,.82);transform:rotate(-2.4000000000000004deg)"></span><img src="/wealth-funnel/ed-curator.jpg" alt="The Curator archetype" loading="lazy"><span class="sw"><i style="background:#1E2A44"></i><i style="background:#8A9A7B"></i><i style="background:#E7B743"></i><i style="background:#F3EBDD"></i><i style="background:#FF6A1F"></i></span><span class="nm">The Curator</span></button></div>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #C9A15A">
 
@@ -222,7 +242,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 </section>
 
 <!-- WHAT YOU GET -->
-<section class="sec" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
+<section class="sec paper" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #8C6A2E">What you get</p><div style="width: 40px; height: 1px; background: #1A1714"></div></div>
 <h2 style="margin: 0; max-width: 820px; font-weight: 500; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.12; letter-spacing: -0.03em">Your premium offer funnel, <span class="acc" style="color: #8C6A2E; font-size: 1em">written, designed and built</span> for you.</h2>
@@ -354,7 +374,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 </section>
 
 <!-- PROCESS -->
-<section class="sec" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
+<section class="sec paper" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
 <h2 style="margin: 0; max-width: 760px; font-weight: 500; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.12; letter-spacing: -0.03em">Eight steps from <span class="acc" style="color: #8C6A2E; font-size: 1em">yes</span> to launch.</h2>
@@ -421,6 +441,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #C9A15A">Who's building it</p><div style="width: 40px; height: 1px; background: #C9A15A"></div></div>
 <h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.12; letter-spacing: -0.03em">Hi, I'm Lucinda. I build brands for women who carry something <span class="acc" style="color: #E2C27E; font-size: 1em">sacred</span>.</h2>
+<p style="margin:-8px 0 0"><span class="note" style="font-size:22px;color:#FF6FB0">24 years of this, and I still get chills ♥</span></p>
 <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #B8AE9C">[Your turning-point story: two or three sentences about the moment you realized beautiful, sacred work deserved a better way to sell.]</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #B8AE9C">For 25 years I've designed brands, more than 300 of them. I'm an international bestselling author and an award-winning artist, and today I pair AI speed with a designer's eye.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; border-top: 1px solid #2E2A22; padding-top: 24px">
@@ -433,7 +454,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 </section>
 
 <!-- PROOF -->
-<section class="sec" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
+<section class="sec paper" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <img loading="lazy" decoding="async" src="/wealth-funnel/smile.jpg" alt="Lucinda smiling in golden light" style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #8C6A2E">In their words</p><div style="width: 40px; height: 1px; background: #1A1714"></div></div>
@@ -522,12 +543,22 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 </section>
 
 <!-- INVEST -->
-<section class="sec" id="invest" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 150px 40px">
+<section class="sec paper" id="invest" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 150px 40px">
 <img loading="lazy" decoding="async" class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="right: -140px; top: -40px; width: 760px">
 <div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #8C6A2E">Only 5 spots · Closes December 31</p><div style="width: 40px; height: 1px; background: #1A1714"></div></div>
-<p class="acc" style="margin: 0; font-size: clamp(96px, 12vw, 172px); line-height: 0.85; color: #1A1714">$3,500</p>
+<div class="pricecard gl"><svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Founding 2027 wax seal"><defs>
+<filter id="wax" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+<radialGradient id="waxg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#B0203F"/><stop offset=".6" stop-color="#7A1630"/><stop offset="1" stop-color="#4A0B1C"/></radialGradient>
+<path id="arc" d="M100 100 m-58 0 a58 58 0 1 1 116 0"/></defs>
+<circle cx="100" cy="100" r="86" fill="url(#waxg)" filter="url(#wax)"/>
+<circle cx="100" cy="100" r="66" fill="none" stroke="#5A0E22" stroke-width="4" opacity=".7"/>
+<circle cx="100" cy="100" r="66" fill="none" stroke="#D9667E" stroke-width="1.2" opacity=".55" transform="translate(-1.5 -1.5)"/>
+<text font-family="Montserrat, sans-serif" font-weight="700" font-size="15" letter-spacing="5" fill="#F2B8C4" opacity=".9"><textPath href="#arc" startOffset="50%" text-anchor="middle">FOUNDING</textPath></text>
+<text x="100" y="124" text-anchor="middle" font-family="'Seriously Nostalgic', serif" font-style="italic" font-size="50" fill="#F7C9D3" opacity=".95">2027</text>
+</svg><p class="acc" style="position:relative;margin: 0; font-size: clamp(96px, 12vw, 172px); line-height: 0.85; color: #1A1714">$3,500</p></div>
+<p style="margin:2px 0 0"><span class="note" style="font-size:24px;color:#B8125E">+ $1,600 in founding bonuses ✦</span></p>
 <p style="margin: 0; font-size: 17px; color: #4E463C">Founding Client rate. Rising to $5,000 in January. Want a payment plan? Email <a href="mailto:lucinda@hellolucinda.com?subject=Payment%20plan" style="color: #8C6A2E">lucinda@hellolucinda.com</a>.</p>
 <a class="btn" href="/checkout" style="align-self: flex-start; margin-top: 8px; background: #FF1F8E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 13px; letter-spacing: .14em; padding: 20px 34px">CLAIM YOUR FOUNDING SPOT</a>
 </div>
@@ -585,7 +616,7 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 </section>
 
 <!-- FAQ -->
-<section class="sec" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
+<section class="sec paper" style="background: #F3EBDD; color: #1A1714; padding: 140px 40px">
 <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.03em">Questions you <span class="acc" style="color: #8C6A2E; font-size: 1em">might have</span>.</h2>
 <div style="border-top: 1px solid #1A1714">
@@ -702,6 +733,11 @@ if(E[q]){ pick(q, !fromQuiz);
       md.addEventListener('click',function(e){if(e.target===md) close();}); document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
     } } }
 })();
+</script>
+<script>
+document.querySelectorAll('.pin[data-ed]').forEach(function(p){p.addEventListener('click',function(){
+  var r=document.querySelector('.edrow[data-ed="'+p.getAttribute('data-ed')+'"]'); if(r){r.click(); r.scrollIntoView({behavior:'smooth',block:'center'});}
+});});
 </script>
 </body>
 </html>
