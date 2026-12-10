@@ -94,6 +94,14 @@ footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wra
 @media (max-width:820px){.addon{grid-template-columns:1fr}.roi div{border-right:0;border-bottom:1px solid rgba(226,194,126,.2)}.card{padding:40px 22px 28px}.slash .now{font-size:64px}.ctdn{gap:10px;font-size:10px}}
 
 </style>
+<style id="cppolish">
+.vwrap{position:relative}
+.vplay{position:absolute;left:28px;bottom:28px;width:104px;height:66px;border:none;border-radius:10px;background:#FF1F8E;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(255,31,142,.45);transition:transform .2s ease,background .2s ease;z-index:2}
+.vplay:hover{transform:scale(1.07);background:#FF3A9C}
+.vplay svg{width:30px;height:30px;margin-left:4px}
+.vwrap.playing .vplay{display:none}
+@media (max-width:600px){.vplay{width:76px;height:48px;left:14px;bottom:14px}.vplay svg{width:24px;height:24px}}
+</style>
 </head>
 <body>
 
@@ -112,7 +120,7 @@ footer{padding:36px 40px;border-top:1px solid #2E2A22;display:flex;flex-wrap:wra
 
 <section class="sec" style="padding-top:40px">
 <!-- ===== VIDEO: replace this box with your video embed (YouTube, Vimeo or Loom) ===== -->
-<div style="max-width: 620px; margin: 0 auto"><video controls playsinline preload="metadata" poster="/wealth-funnel/chosen-paid-poster-v2.jpg" aria-label="Chosen and Paid, a message from Lucinda" style="display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #3A3328"><source src="/wealth-funnel/chosen-paid-v2.mp4" type="video/mp4"></video></div>
+<div style="max-width: 620px; margin: 0 auto"><div class="vwrap"><video playsinline preload="metadata" poster="/wealth-funnel/chosen-paid-poster-v3.jpg" aria-label="Chosen and Paid, a message from Lucinda" style="display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #3A3328"><source src="/wealth-funnel/chosen-paid-v3.mp4" type="video/mp4"></video><button class="vplay" aria-label="Play video"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></button></div></div>
 <!-- ===== END VIDEO ===== -->
 </section>
 
@@ -261,5 +269,6 @@ if(b)b.textContent=fd>n?'('+f(fd-n)+' left)':'';}
 t();setInterval(t,1000);
 })();
 </script>
+<script>document.querySelectorAll('.vwrap').forEach(function(w){var v=w.querySelector('video'),b=w.querySelector('.vplay');b.addEventListener('click',function(){v.setAttribute('controls','');w.classList.add('playing');v.play();});v.addEventListener('play',function(){v.setAttribute('controls','');w.classList.add('playing');});});</script>
 </body>
 </html>
