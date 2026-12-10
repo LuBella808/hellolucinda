@@ -90,12 +90,22 @@ footer{background:var(--ink);color:#8F8370;font-size:12.5px;text-align:center;pa
   .about img{order:-1;max-width:320px;margin:0 auto}
 }
 html{scroll-behavior:smooth}
+
+/* golden hero photo + falling gold */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.yphoto{position:relative;z-index:0;max-width:1120px;margin:-72px auto -170px;aspect-ratio:16/10}
+.yphoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}
+#goldfall{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@media (max-width:700px){.yphoto{margin:-52px auto -90px;aspect-ratio:1/1}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="/wealth-funnel/wf-favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/wealth-funnel/wf-favicon-32.png"><link rel="apple-touch-icon" href="/wealth-funnel/wf-apple-touch.png">
 </head>
 <body>
 
 <header class="hero">
+  <canvas id="goldfall" aria-hidden="true"></canvas>
+  <div class="yphoto"><img src="/wealth-funnel/yes-golden.jpg" alt="Lucinda Rae laughing in golden sunlight"></div>
   <div class="wrap">
     <p class="eyebrow">Free 5-Day Lab · Dec 10 to 15 · Live Zoom Training Tuesday, Dec 15 · 11 AM PT</p>
     <div class="title foil">The $15K<br><em>YES</em> Lab</div>
@@ -217,6 +227,27 @@ document.querySelectorAll('form[data-optin]').forEach(function(f){
     } else { joined(); }
   });
 });
+</script>
+<script>
+(function(){
+  var c=document.getElementById('goldfall'); if(!c||!c.getContext) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2),F=[],cols=['#F5DC94','#E9C877','#C9A227','#FFF3C9','#B88A35'];
+  function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+  function mk(top){return {x:Math.random()*W,y:top?Math.random()*H:-20,s:4+Math.random()*7,vy:.35+Math.random()*.75,ph:Math.random()*6.28,sw:.4+Math.random()*.9,r:Math.random()*6.28,vr:(Math.random()-.5)*.04,c:cols[(Math.random()*cols.length)|0],a:.55+Math.random()*.4}}
+  size(); var n=W<700?28:55; for(var i=0;i<n;i++)F.push(mk(true));
+  window.addEventListener('resize',size);
+  var vis=true; if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c)}
+  function tick(){
+    if(vis){x.clearRect(0,0,W,H);
+      for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.vy;f.ph+=.015;f.r+=f.vr;var px=f.x+Math.sin(f.ph)*f.sw*12;
+        x.save();x.translate(px,f.y);x.rotate(f.r);x.scale(1,Math.abs(Math.cos(f.ph*1.7))*.8+.2);x.globalAlpha=f.a;x.fillStyle=f.c;x.fillRect(-f.s/2,-f.s*.35,f.s,f.s*.7);x.restore();
+        if(f.y>H+20)F[i]=mk(false);}
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
 </script>
 </body>
 </html>
