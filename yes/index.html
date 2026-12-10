@@ -168,6 +168,20 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 }
 @media (max-width:520px){.days{grid-template-columns:1fr}.days li{padding:34px 20px 20px}.foryou p:last-child{font-size:25px}}
 @media (prefers-reduced-motion:reduce){.days li{transition:none}}
+
+.dd{position:absolute;pointer-events:none;opacity:.6;height:auto}
+.create h2 em,.train h2 em,.foryou h2 em{background:url('/wealth-funnel/brush-pink.webp') no-repeat 50% 96%/104% .42em;padding:0 .08em .1em}
+.about .sign{position:relative}
+.kiss{position:absolute;width:58px;right:-70px;top:-4px;opacity:.75;transform:rotate(-14deg)}
+.about img.kiss{width:58px !important;aspect-ratio:auto !important;border-radius:0 !important;box-shadow:none !important;order:0}
+.about img.gp{aspect-ratio:auto !important;border-radius:0 !important;box-shadow:none !important;order:0;height:auto}
+
+.about .polwrap{position:relative}
+.about .polwrap .gp{position:absolute;width:118%;left:-14%;top:16%;transform:rotate(-8deg);opacity:.85;z-index:0}
+.about .pol{z-index:1}
+.close .gm{position:absolute;width:min(380px,48vw);right:-40px;top:-30px;opacity:.5}
+.create .gm{position:absolute;width:300px;right:-30px;top:-40px;opacity:.32}
+@media (max-width:959px){.close .gm{opacity:.35}.create .gm{width:200px}.kiss{width:48px;right:-56px}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="/wealth-funnel/wf-favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/wealth-funnel/wf-favicon-32.png"><link rel="apple-touch-icon" href="/wealth-funnel/wf-apple-touch.png">
 </head>
@@ -201,7 +215,8 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 </header>
 
 <section class="create">
-  <svg class="doodle" aria-hidden="true" viewBox="0 0 40 40" style="right:6%;top:46px;width:46px;transform:rotate(12deg)"><path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3 Z" fill="none" stroke="#E0127A" stroke-width="2.2" stroke-linejoin="round"/></svg><svg class="doodle" aria-hidden="true" viewBox="0 0 40 40" style="left:4%;bottom:40px;width:30px"><path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3 Z" fill="none" stroke="#C9A15A" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  <img class="gm" src="/wealth-funnel/glitter-moon.webp" alt="" aria-hidden="true"><img class="dd" src="/wealth-funnel/doodle-stars.webp" alt="" aria-hidden="true" style="width:74px;left:3%;bottom:36px;transform:rotate(-8deg)">
+  
   <div class="wrap">
     <p class="eyebrow" style="color:var(--gold-d);margin-bottom:10px">One small step a day</p>
     <h2>What you'll <em>create</em> <span class="note">5 days, 5 brave little steps ✦</span></h2>
@@ -229,7 +244,8 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 </section>
 
 <section class="foryou">
-  <svg class="doodle" aria-hidden="true" viewBox="0 0 40 40" style="right:8%;top:60px;width:38px;transform:rotate(-10deg)"><path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3 Z" fill="none" stroke="#C9A15A" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  <img class="dd" src="/wealth-funnel/doodle-stars.webp" alt="" aria-hidden="true" style="width:84px;right:7%;top:56px;transform:rotate(10deg)">
+  
   <div class="wrap">
     <h2>This is <em>for you</em> if</h2>
     <p class="tick">You're a coach, healer, mentor or creative with real gifts, and you're ready to be paid well for them.</p>
@@ -239,7 +255,7 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
 </section>
 
 <section class="about">
-  <svg class="doodle" aria-hidden="true" viewBox="0 0 40 40" style="left:5%;top:70px;width:34px"><path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3 Z" fill="none" stroke="#E0127A" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  
   <div class="wrap grid">
     <div>
       <h2>Hi, I'm <em>Lucinda</em></h2>
@@ -247,13 +263,14 @@ h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
       <p class="method">The Chosen Method · Seen · Trusted · Chosen</p>
       <p>Get seen for your gifts. Build a brand that makes you trusted. Become the one they choose. It's how my clients sign premium clients, and it's what we'll practice together in the Lab.</p>
       <p>Your gifts are ready. Let's get them chosen before the year ends.</p>
-      <p class="sign"><span>♥</span> Lucinda</p>
+      <p class="sign">♥ Lucinda<img class="kiss" src="/wealth-funnel/kiss.webp" alt="" aria-hidden="true"></p>
     </div>
-    <div class="pol"><img src="/wealth-funnel/smile.jpg" alt="Lucinda Rae smiling" loading="lazy"><span class="cap">that's me! ✦</span></div>
+    <div class="polwrap"><img class="gp" src="/wealth-funnel/glitter-pink.webp" alt="" aria-hidden="true"><div class="pol"><img src="/wealth-funnel/smile.jpg" alt="Lucinda Rae smiling" loading="lazy"><span class="cap">that's me! ✦</span></div></div>
   </div>
 </section>
 
 <section class="close">
+  <img class="gm" src="/wealth-funnel/glitter-moon.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--gold-l);margin-bottom:14px">Free · 5 days · Live Zoom Training Tue Dec 15</p>
     <svg class="yseal" viewBox="0 0 200 200" role="img" aria-label="YES wax seal"><defs>
