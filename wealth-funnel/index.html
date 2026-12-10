@@ -47,7 +47,25 @@ h2{font-size:clamp(30px,8.4vw,44px) !important}
 <style>
 @font-face{font-family:'Marker';src:url('/wealth-funnel/marker.woff2') format('woff2');font-display:swap}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:url('/wealth-funnel/grain.png');opacity:.55;mix-blend-mode:overlay}
-.paper{background-color:#F3EBDD !important;background-image:url('/wealth-funnel/torn-top.svg'),url('/wealth-funnel/torn-bottom.svg'),url('/wealth-funnel/paper.jpg') !important;background-repeat:no-repeat,no-repeat,repeat !important;background-size:100% 22px,100% 22px,600px 600px !important;background-position:top center,bottom center,0 0 !important}
+.paper{background-color:#F3EBDD !important;background-image:url('/wealth-funnel/paper.jpg') !important;background-repeat:repeat !important;background-size:600px 600px !important}
+.paper.torn{background-image:url('/wealth-funnel/torn-top.svg'),url('/wealth-funnel/paper.jpg') !important;background-repeat:no-repeat,repeat !important;background-size:100% 22px,600px 600px !important;background-position:top center,0 0 !important}
+@media (min-width:1024px){
+ .sec p[style*="font-size: 16px"],.sec p[style*="font-size: 17px"],.sec div[style*="font-size: 17px"],.sec div[style*="font-size: 16px"]{font-size:19px !important}
+ .sec p[style*="font-size: 15px"],.sec div[style*="font-size: 15px"]{font-size:17px !important}
+ .sec p[style*="font-size: 18px"],.sec p[style*="font-size: 19px"]{font-size:21px !important}
+ .sec p[style*="font-size: 22px"]{font-size:25px !important}
+ .sec p[style*="font-size: 26px"]{font-size:30px !important}
+ .sec h2{font-size:clamp(42px,4.9vw,74px) !important}
+ .sec [style*="max-width: 420px"],.sec [style*="max-width: 440px"],.sec [style*="max-width: 460px"]{max-width:600px !important}
+ .sec [style*="max-width: 520px"]{max-width:660px !important}
+ .sec [style*="max-width: 760px"]{max-width:960px !important}
+ .sec [style*="max-width: 820px"]{max-width:1000px !important}
+ .sec[style*="padding: 140px 40px"],.sec[style*="padding: 150px 40px"],.sec[style*="padding: 160px 40px"]{padding-top:100px !important;padding-bottom:100px !important}
+ .sec .lbl{font-size:13px !important}
+ #apply .sec{padding:96px 64px !important;gap:26px !important}
+ #apply .sec img{width:clamp(150px,13vw,210px) !important}
+ #apply .sec p{font-size:22px !important;max-width:640px !important}
+}
 .note{font-family:'Marker',cursive;font-weight:400;letter-spacing:.01em;display:inline-block;transform:rotate(-4deg);line-height:1.15;text-transform:none}
 .gl{background:#C9A15A url('/wealth-funnel/goldleaf.jpg') center/cover}
 .collage{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;padding:10px 0 8px}
@@ -117,7 +135,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 </section>
 
 <!-- STATEMENT -->
-<section class="sec paper" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 160px 40px">
+<section class="sec paper torn" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 160px 40px">
 <img loading="lazy" decoding="async" class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="right: -120px; top: 60px; width: 720px">
 <div style="position: relative; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #8C6A2E">The problem</p><div style="width: 40px; height: 1px; background: #1A1714"></div></div>
@@ -445,7 +463,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #B8AE9C">After building more than 300 brands, I kept seeing the same heartbreak. A woman would have work that changes lives, a brand that felt flat and generic, and no simple way for her dream client to say yes. So I started designing the whole path for her, from the first glimpse of her offer to the booked call. That path became the Wealth Funnel.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #B8AE9C">For 24 years I've designed brands, more than 300 of them. I'm an international bestselling author and an award-winning artist, and today I pair AI speed with a designer's eye.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; border-top: 1px solid #2E2A22; padding-top: 24px">
-<div><p class="acc" style="margin: 0; font-size: 48px; color: #E2C27E">25</p><p class="lbl" style="margin: 0; font-size: 11px; color: #B8AE9C">Years designing</p></div>
+<div><p class="acc" style="margin: 0; font-size: 48px; color: #E2C27E">24</p><p class="lbl" style="margin: 0; font-size: 11px; color: #B8AE9C">Years designing</p></div>
 <div><p class="acc" style="margin: 0; font-size: 48px; color: #E2C27E">300+</p><p class="lbl" style="margin: 0; font-size: 11px; color: #B8AE9C">Brands built</p></div>
 <div><p class="acc" style="margin: 0; font-size: 48px; color: #E2C27E">#1</p><p class="lbl" style="margin: 0; font-size: 11px; color: #B8AE9C">In 8 Amazon categories</p></div>
 </div>
@@ -543,7 +561,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 </section>
 
 <!-- INVEST -->
-<section class="sec paper" id="invest" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 150px 40px">
+<section class="sec paper torn" id="invest" style="position: relative; overflow: hidden; background: #F3EBDD; color: #1A1714; padding: 150px 40px">
 <img loading="lazy" decoding="async" class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="right: -140px; top: -40px; width: 760px">
 <div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
