@@ -135,5 +135,14 @@ h2.youre{font-size:24vw !important}
 <p style="margin: 0; font-size: 12px; color: #7A7062">© 2026 Lucinda Rae Studio</p>
 </footer>
 </div>
+<canvas id="conf" style="position:fixed;inset:0;pointer-events:none;z-index:30"></canvas><script>
+(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('conf'),x=c.getContext('2d'),W,H,P=[],cols=['#F5DC94','#C9A15A','#FF1F8E','#FBF3E4','#E2C27E'];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<140;i++)P.push({x:Math.random()*W,y:-Math.random()*H,s:4+Math.random()*6,v:1.5+Math.random()*3,r:Math.random()*6,w:Math.random()*2-1,c:cols[i%cols.length]});
+var t0=Date.now();(function d(){x.clearRect(0,0,W,H);var a=Math.max(0,1-(Date.now()-t0-3500)/1500);x.globalAlpha=a;
+P.forEach(function(p){p.y+=p.v;p.x+=p.w;p.r+=.05;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});
+if(a>0)requestAnimationFrame(d);else c.remove();})();})();
+</script>
 </body>
 </html>
