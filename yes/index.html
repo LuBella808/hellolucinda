@@ -118,6 +118,56 @@ html{scroll-behavior:smooth}
  .form,.kartra-slot,.done{margin-left:0 !important}
 }
 @media (max-width:959px){.yphoto{margin:-52px auto -84px;aspect-ratio:16/9.5}.title{margin-top:6px;margin-bottom:12px;font-size:clamp(84px,25vw,150px);line-height:.86}h1{font-size:22px}}
+
+/* handmade, playful sections below the hero */
+@font-face{font-family:'Marker';src:url('/wealth-funnel/marker.woff2') format('woff2');font-display:swap}
+.create,.train,.foryou,.about{background:#F3EBDD url('/wealth-funnel/paper.jpg') 0 0/600px 600px repeat;position:relative;overflow:hidden}
+.create .wrap,.train .wrap,.foryou .wrap,.about .wrap{max-width:1120px}
+.note{font-family:'Marker',cursive;font-weight:400;color:#E0127A;display:inline-block;transform:rotate(-3deg);line-height:1.2}
+h2 .note{font-size:.5em;margin-left:14px;vertical-align:middle}
+.doodle{position:absolute;pointer-events:none;opacity:.9}
+.days{counter-reset:d;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:34px;align-items:stretch}
+.days li{counter-increment:d;display:block;position:relative;background:#FFFDF8;border:none;border-radius:3px;padding:40px 20px 24px;box-shadow:0 14px 28px rgba(60,40,10,.16),0 2px 4px rgba(60,40,10,.12);transform:rotate(-1.6deg);transition:transform .3s ease}
+.days li:nth-child(even){transform:rotate(1.4deg)}
+.days li:hover{transform:rotate(0) translateY(-6px)}
+.days li:before{content:"";position:absolute;top:-11px;left:50%;width:86px;height:24px;margin-left:-43px;background:rgba(255,31,142,.55);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.days li:nth-child(2):before{background:#C9A15A url('/wealth-funnel/goldleaf.jpg') center/cover}
+.days li:nth-child(3):before{background:rgba(138,154,123,.7)}
+.days li:nth-child(4):before{background:#C9A15A url('/wealth-funnel/goldleaf.jpg') center/cover;transform:rotate(3deg)}
+.days li.zoom:before{background:rgba(255,31,142,.85)}
+.days .when{display:block;padding:0;margin-bottom:10px}
+.days .when:before{content:"Day " counter(d);display:block;font-family:'Marker',cursive;font-size:30px;letter-spacing:0;text-transform:none;color:#E0127A;margin-bottom:4px;transform:rotate(-3deg)}
+.days li.zoom .when:before{content:"YES Day";color:#FF6FB0}
+.days .what b{font-size:25px;margin-bottom:6px}
+.days .what span{font-size:15.5px;line-height:1.5;display:block}
+.days li.zoom{background:#0B0A09;background:radial-gradient(ellipse at 50% 30%,#3a2c1c,#0B0A09 80%)}
+.train .learn{counter-reset:l;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+.train .learn li{counter-increment:l;background:#FFFDF8;border-radius:4px;padding:22px 22px 22px 84px;font-size:18px;line-height:1.5;box-shadow:0 10px 22px rgba(60,40,10,.12);min-height:64px}
+.train .learn li:before{content:counter(l);left:20px;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Seriously Nostalgic',Georgia,serif;font-style:italic;font-size:30px;color:#1A1714;text-shadow:0 0 8px rgba(255,244,214,.95);background:#C9A15A url('/wealth-funnel/goldleaf.jpg') 85% 12%/420% auto;box-shadow:0 3px 8px rgba(60,40,10,.3),inset 0 0 0 2px rgba(255,240,200,.5)}
+.foryou p{font-size:20px;max-width:880px}
+.foryou p.tick{position:relative;padding-left:50px}
+.foryou p.tick:before{content:"\2713";position:absolute;left:4px;top:-6px;font-family:'Marker',cursive;font-size:34px;color:#E0127A;transform:rotate(-8deg)}
+.foryou p:last-child{font-size:30px}
+.about .grid{grid-template-columns:minmax(0,1fr) 380px;gap:64px}
+.about p{font-size:18.5px}
+.about .pol{position:relative;background:#FFFDF8;padding:14px 14px 58px;box-shadow:0 22px 44px rgba(11,10,9,.22);transform:rotate(3deg)}
+.about .pol img{order:0;border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.about .pol:before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:#C9A15A url('/wealth-funnel/goldleaf.jpg') center/cover;transform:rotate(-5deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.about .pol .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:'Marker',cursive;font-size:26px;color:#1A1714;transform:rotate(-2deg)}
+.about .sign{font-family:'Marker',cursive;font-style:normal;font-size:34px;color:#E0127A;transform:rotate(-3deg);display:inline-block}
+.close{position:relative;overflow:hidden}
+.close .wrap{position:relative}
+.yseal{display:block;width:120px;height:120px;margin:0 auto 10px;transform:rotate(-10deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+@media (max-width:959px){
+ .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+ .days li.zoom{grid-column:1/-1}
+ .train .learn{grid-template-columns:1fr}
+ .about .grid{grid-template-columns:1fr;gap:40px}
+ .about .pol{max-width:300px;margin:10px auto 0}
+ h2 .note{display:block;margin:8px 0 0;font-size:.55em}
+}
+@media (max-width:520px){.days{grid-template-columns:1fr}.days li{padding:34px 20px 20px}.foryou p:last-child{font-size:25px}}
+@media (prefers-reduced-motion:reduce){.days li{transition:none}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="/wealth-funnel/wf-favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/wealth-funnel/wf-favicon-32.png"><link rel="apple-touch-icon" href="/wealth-funnel/wf-apple-touch.png">
 </head>
@@ -151,9 +201,10 @@ html{scroll-behavior:smooth}
 </header>
 
 <section class="create">
+  <svg class="doodle" aria-hidden="true" viewBox="0 0 40 40" style="right:6%;top:46px;width:46px;transform:rotate(12deg)"><path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3 Z" fill="none" stroke="#E0127A" stroke-width="2.2" stroke-linejoin="round"/></svg><svg class="doodle" aria-hidden="true" viewBox="0 0 40 40" style="left:4%;bottom:40px;width:30px"><path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3 Z" fill="none" stroke="#C9A15A" stroke-width="2.2" stroke-linejoin="round"/></svg>
   <div class="wrap">
     <p class="eyebrow" style="color:var(--gold-d);margin-bottom:10px">One small step a day</p>
-    <h2>What you'll <em>create</em></h2>
+    <h2>What you'll <em>create</em> <span class="note">5 days, 5 brave little steps ✦</span></h2>
     <ul class="days">
       <li><div class="when">Thu · Dec 10</div><div class="what"><b>Your Offer</b><span>Name the one change only you create, and shape it into a premium offer.</span></div></li>
       <li><div class="when">Fri · Dec 11</div><div class="what"><b>Your Price</b><span>Price it at $2,000 or more, with the 3 parts that make it worth every dollar.</span></div></li>
@@ -167,7 +218,7 @@ html{scroll-behavior:smooth}
 <section class="train">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--gold-d);margin-bottom:10px">Tuesday, December 15 · 11 AM PT · Live on Zoom</p>
-    <h2>On the <em>live training</em></h2>
+    <h2>On the <em>live training</em> <span class="note">bring your offer + a coffee ♥</span></h2>
     <ul class="learn">
       <li>What made my client's $15K yes so easy, and how to create that same pull in your offer</li>
       <li>Why your first premium clients are usually people who already know you, and how to find your ten</li>
@@ -178,15 +229,17 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="foryou">
+  <svg class="doodle" aria-hidden="true" viewBox="0 0 40 40" style="right:8%;top:60px;width:38px;transform:rotate(-10deg)"><path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3 Z" fill="none" stroke="#C9A15A" stroke-width="2.2" stroke-linejoin="round"/></svg>
   <div class="wrap">
     <h2>This is <em>for you</em> if</h2>
-    <p>You're a coach, healer, mentor or creative with real gifts, and you're ready to be paid well for them.</p>
-    <p>You've been undercharging, overgiving, or waiting until everything feels perfect. You'd love to walk into 2027 with an offer you're proud to sell, and your first invitations already out in the world.</p>
+    <p class="tick">You're a coach, healer, mentor or creative with real gifts, and you're ready to be paid well for them.</p>
+    <p class="tick">You've been undercharging, overgiving, or waiting until everything feels perfect. You'd love to walk into 2027 with an offer you're proud to sell, and your first invitations already out in the world.</p>
     <p>If you're ready to be seen and chosen, come.</p>
   </div>
 </section>
 
 <section class="about">
+  <svg class="doodle" aria-hidden="true" viewBox="0 0 40 40" style="left:5%;top:70px;width:34px"><path d="M20 3 C21 15 25 19 37 20 C25 21 21 25 20 37 C19 25 15 21 3 20 C15 19 19 15 20 3 Z" fill="none" stroke="#E0127A" stroke-width="2.2" stroke-linejoin="round"/></svg>
   <div class="wrap grid">
     <div>
       <h2>Hi, I'm <em>Lucinda</em></h2>
@@ -196,13 +249,22 @@ html{scroll-behavior:smooth}
       <p>Your gifts are ready. Let's get them chosen before the year ends.</p>
       <p class="sign"><span>♥</span> Lucinda</p>
     </div>
-    <img src="/wealth-funnel/smile.jpg" alt="Lucinda Rae smiling" loading="lazy">
+    <div class="pol"><img src="/wealth-funnel/smile.jpg" alt="Lucinda Rae smiling" loading="lazy"><span class="cap">that's me! ✦</span></div>
   </div>
 </section>
 
 <section class="close">
   <div class="wrap">
-    <p class="eyebrow" style="color:var(--gold-l);margin-bottom:14px">Starts Thursday, December 10 · Free · Live Zoom Training Dec 15</p>
+    <p class="eyebrow" style="color:var(--gold-l);margin-bottom:14px">Free · 5 days · Live Zoom Training Tue Dec 15</p>
+    <svg class="yseal" viewBox="0 0 200 200" role="img" aria-label="YES wax seal"><defs>
+<filter id="ywax" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+<radialGradient id="ywaxg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FF4FA6"/><stop offset=".6" stop-color="#C40E6A"/><stop offset="1" stop-color="#7A0840"/></radialGradient>
+<path id="yarc" d="M100 100 m-58 0 a58 58 0 1 1 116 0"/></defs>
+<circle cx="100" cy="100" r="86" fill="url(#ywaxg)" filter="url(#ywax)"/>
+<circle cx="100" cy="100" r="66" fill="none" stroke="#8A0A4A" stroke-width="4" opacity=".7"/>
+<text font-family="Montserrat, sans-serif" font-weight="700" font-size="14" letter-spacing="5" fill="#FFD3E6"><textPath href="#yarc" startOffset="50%" text-anchor="middle">THE $15K</textPath></text>
+<text x="100" y="128" text-anchor="middle" font-family="'Seriously Nostalgic', serif" font-style="italic" font-size="58" fill="#FFE6F1">YES</text>
+</svg>
     <h2>Your yes is closer than you think.</h2>
     <p class="lede">Five days. One small step a day. A premium offer, a price you're proud of and your first invitations sent before New Year's.</p>
     <a class="btn" href="#join" style="display:inline-block;text-decoration:none">Save My Spot</a>
