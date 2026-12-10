@@ -235,7 +235,9 @@ document.querySelectorAll('form[data-optin]').forEach(function(f){
   var x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2),F=[],cols=['#F5DC94','#E9C877','#C9A227','#FFF3C9','#B88A35'];
   function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
   function mk(top){return {x:Math.random()*W,y:top?Math.random()*H:-20,s:4+Math.random()*7,vy:.35+Math.random()*.75,ph:Math.random()*6.28,sw:.4+Math.random()*.9,r:Math.random()*6.28,vr:(Math.random()-.5)*.04,c:cols[(Math.random()*cols.length)|0],a:.55+Math.random()*.4}}
-  size(); var n=W<700?28:55; for(var i=0;i<n;i++)F.push(mk(true));
+  size(); var n=W<700?30:60; for(var i=0;i<n;i++)F.push(mk(true));
+  var S=[]; function sk(){return {x:Math.random()*W,y:Math.random()*H*.85,s:5+Math.random()*9,t:Math.random()*6.28,v:.02+Math.random()*.03}} for(var j=0;j<(W<700?10:20);j++)S.push(sk());
+  function star(px,py,r,al){x.save();x.globalAlpha=al;x.translate(px,py);x.fillStyle='#FFF6DA';x.beginPath();x.moveTo(0,-r);x.quadraticCurveTo(r*.12,-r*.12,r,0);x.quadraticCurveTo(r*.12,r*.12,0,r);x.quadraticCurveTo(-r*.12,r*.12,-r,0);x.quadraticCurveTo(-r*.12,-r*.12,0,-r);x.fill();x.globalAlpha=al*.35;x.beginPath();x.arc(0,0,r*.55,0,6.28);x.fill();x.restore()}
   window.addEventListener('resize',size);
   var vis=true; if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c)}
   function tick(){
@@ -243,6 +245,7 @@ document.querySelectorAll('form[data-optin]').forEach(function(f){
       for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.vy;f.ph+=.015;f.r+=f.vr;var px=f.x+Math.sin(f.ph)*f.sw*12;
         x.save();x.translate(px,f.y);x.rotate(f.r);x.scale(1,Math.abs(Math.cos(f.ph*1.7))*.8+.2);x.globalAlpha=f.a;x.fillStyle=f.c;x.fillRect(-f.s/2,-f.s*.35,f.s,f.s*.7);x.restore();
         if(f.y>H+20)F[i]=mk(false);}
+      for(var k=0;k<S.length;k++){var q=S[k];q.t+=q.v;var al=Math.max(0,Math.sin(q.t));if(q.t>6.28){S[k]=sk();S[k].t=0}else star(q.x,q.y,q.s*al,al*.9)}
     }
     requestAnimationFrame(tick);
   }
