@@ -141,3 +141,51 @@ footer.lr .wordmark{color:#FFF6EC}
 .quote .who span{color:var(--ink-mid)}
 .lumen .btn.ghost{color:#FFF6EC;border-color:var(--gold-pale)}
 .lumen .btn.ghost:hover{background:var(--gold-pale);color:var(--burg-deep)}
+
+/* ===== Photo & texture moods (from Lucinda's original site art) ===== */
+.mood{position:relative;background-size:cover;background-position:center;color:#FFF6EC}
+.mood h1,.mood h2,.mood h3{color:#FFF6EC}
+.mood .lead{color:rgba(255,246,236,.88)}
+.mood .kicker{color:#FFD27A}
+.mood .check li::before{color:#FFD27A}
+.mood .btn.ghost{color:#FFF6EC;border-color:rgba(255,246,236,.7)}
+.mood .btn.ghost:hover{background:#FFF6EC;color:var(--ink)}
+.mood.light{color:var(--ink)}
+.mood.light h1,.mood.light h2,.mood.light h3{color:var(--burg-deep)}
+.mood.light .lead{color:var(--ink-mid)}
+.mood.light .kicker{color:var(--pink)}
+.mood.light .check li::before{color:var(--pink)}
+.mood.light .btn.ghost{color:var(--burg);border-color:var(--burg)}
+/* dark edges, luminous centers */
+.m-violet{background-image:radial-gradient(ellipse at 50% 45%,rgba(120,60,200,.15),rgba(10,0,30,.7) 85%),url(/assets/bg/violet-palm.webp)}
+.m-royal{background-image:radial-gradient(ellipse at 50% 40%,rgba(150,130,255,.2),rgba(8,4,50,.65) 85%),url(/assets/bg/cheetah-royal.webp)}
+.m-cheetah{background-image:url(/assets/bg/cheetah-light.webp)}
+.m-roses{background-image:radial-gradient(ellipse at 50% 45%,rgba(30,0,20,.35),rgba(20,0,12,.8) 85%),url(/assets/bg/roses.webp)}
+.m-gold{background-image:radial-gradient(ellipse at 50% 45%,rgba(255,240,200,.25),rgba(120,80,20,.3) 90%),url(/assets/bg/gold-foil.webp)}
+.m-bokeh{background-image:radial-gradient(ellipse at 50% 45%,rgba(40,20,0,.35),rgba(20,8,0,.82) 85%),url(/assets/bg/bokeh.webp)}
+.m-palm{background-image:url(/assets/bg/palm-cream.webp)}
+.m-magic{background-image:url(/assets/bg/light-magic.webp)}
+.m-magic2{background-image:url(/assets/bg/light-magic-2.webp)}
+.m-yay{background-image:radial-gradient(ellipse at 50% 40%,rgba(30,0,60,.15),rgba(5,0,15,.65) 85%),url(/assets/bg/yay.webp)}
+.m-oracle{background-image:radial-gradient(ellipse at 50% 45%,rgba(20,10,40,.2),rgba(5,3,15,.7) 85%),url(/assets/bg/oracle-night.webp)}
+.m-blush{background-image:url(/assets/bg/oracle-blush.webp)}
+.m-polka{background-image:url(/assets/bg/polka.webp);background-size:auto 260px;background-repeat:repeat-x;background-position:top center;background-color:#fff}
+.m-desk{background-image:radial-gradient(ellipse at 50% 50%,rgba(40,20,10,.3),rgba(20,10,5,.75) 90%),url(/assets/bg/book-desk.webp)}
+.m-swash{background-image:url(/assets/bg/gold-swash.webp);background-repeat:no-repeat;background-size:380px auto;background-position:left top;background-color:var(--cream)}
+/* full-bleed banner heroes: photo sits on one side, text on the other */
+.banner{min-height:640px;display:flex;align-items:center;background-size:cover;background-position:right center}
+.banner .wrap{width:100%}
+.banner .copy{max-width:560px}
+.banner.right .copy{margin-left:auto}
+.banner.left{background-position:left center}
+@media(max-width:900px){
+  .banner{min-height:0;padding-top:min(78vw,520px) !important;background-size:auto min(78vw,520px);background-repeat:no-repeat;background-position:right top;background-color:#140612}
+  .banner.left{background-position:left top}
+  .banner .copy{max-width:none}
+}
+.float-rose{position:absolute;width:220px;opacity:.9;pointer-events:none;z-index:0}
+.mood>.wrap,.mood>.narrow{position:relative;z-index:1}
+.mood .formbox h3,.mood .card h3,.mood .quote h3{color:var(--burg)}
+.mood .card,.mood .formbox{color:var(--ink)}
+.mood .card .check li::before{color:var(--pink)}
+.m-roses{background-image:radial-gradient(ellipse at 50% 45%,rgba(30,0,20,.05),rgba(20,0,12,.6) 90%),url(/assets/bg/roses.webp)}
