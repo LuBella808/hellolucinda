@@ -17,17 +17,21 @@
 <main>
 <style>
 body{background:#07031A}
-.bigfoot{position:relative;background:#05020F;color:rgba(255,246,236,.72);padding:70px 0 30px;border-top:1px solid rgba(155,92,255,.25);font-size:.93rem}
+.bigfoot{position:relative;background:#05020F;color:rgba(255,246,236,.72);padding:44px 0 26px;border-top:1px solid rgba(155,92,255,.25);font-size:.93rem}
 .bigfoot::before{content:'';position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#FF2EA6,#9B5CFF,#2F6BFF,transparent)}
-.bf-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:34px}
+.bf-simple{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.bf-simple .wordmark{color:#FFF3DF;font-size:2rem}
+.bf-links{display:flex;flex-wrap:wrap;gap:8px 28px}
+.bf-links a{color:rgba(255,246,236,.8);text-decoration:none;font-family:var(--sans);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+.bf-links a:hover{color:#FF5FBF}
 .bf-brand .wordmark{color:#FFF3DF;font-size:2rem}.bf-brand p{margin:14px 0 18px;max-width:300px}
 .bf-btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,210,122,.6);color:#FFD27A;text-decoration:none;font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
 .bf-btn:hover{background:rgba(255,210,122,.12)}
 .bigfoot h4{font-family:var(--sans);font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:#FFD27A;margin-bottom:14px}
 .bigfoot .bf-grid>div>a:not(.bf-btn):not(.wordmark){display:block;color:rgba(255,246,236,.75);text-decoration:none;padding:5px 0}
 .bigfoot .bf-grid>div>a:not(.bf-btn):not(.wordmark):hover{color:#FF5FBF}
-.bf-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:50px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:rgba(255,246,236,.5)}
-@media(max-width:900px){.bf-grid{grid-template-columns:1fr 1fr}.bf-brand{grid-column:1/-1}}
+.bf-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:rgba(255,246,236,.5)}
+@media(max-width:700px){.bf-simple{flex-direction:column;text-align:center}.bf-links{justify-content:center}.bf-base{justify-content:center;text-align:center}}
 .topbar{background:rgba(7,3,26,.55);border-bottom:1px solid rgba(255,255,255,.08)}
 .topbar .wordmark{color:#FFF3DF}
 footer.lr{background:#05020F}
@@ -46,7 +50,7 @@ footer.lr{background:#05020F}
 .sp-hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:44px 20px 70px;text-align:center}
 .sp-kicker{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#FFD27A}
 .sp-logo{width:min(470px,86vw);height:auto;order:0;filter:drop-shadow(0 0 26px rgba(155,92,255,.55)) drop-shadow(0 0 8px rgba(255,46,166,.35))}
-.sp-title{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.02;margin-top:14px;
+.sp-title{font-family:var(--display);font-weight:400;white-space:nowrap;font-size:clamp(1.2rem,6.8vw,3.8rem);line-height:1.02;margin-top:14px;
   background:linear-gradient(100deg,#FFE7A8 0%,#FF2EA6 25%,#9B5CFF 45%,#2F6BFF 62%,#FF7A1A 80%,#FFE7A8 100%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite;filter:drop-shadow(0 0 30px rgba(255,46,166,.25))}
 .sp-title em{font-style:italic;font-family:var(--serif);font-weight:400}
@@ -208,13 +212,9 @@ footer.lr{background:#05020F}
 <canvas id="trail" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300"></canvas>
 
 </main>
-<footer class="bigfoot"><div class="wrap bf-grid">
- <div class="bf-brand"><a class="wordmark" href="/">Lucinda Rae</a><p>Substack strategist, brand architect, bestselling author and artist. Helping women build the platform their calling deserves.</p>
-  <a class="bf-btn" href="https://lucindaraeofficial.substack.com">Read my Substack ✦</a></div>
- <div><h4>Free magic</h4><a href="/starpower">Starpower Quiz</a><a href="/brand-archetype-quiz">Brand Archetype Quiz</a><a href="/freegift">7 Gateways Guide</a><a href="/rose-meditation">Rose Meditation</a><a href="/visibility-blocks">Visibility Blocks</a><a href="https://secure.hellolucinda.com/substack-starter-kit">Substack Starter Kit</a></div>
- <div><h4>Work with me</h4><a href="/substack-day">Substack Day</a><a href="/substack-launch-lab">Substack Launch Lab</a><a href="/chosen-mentorship">Chosen Mentorship</a><a href="/wealth-funnel">The Wealth Funnel</a><a href="/packages">Brand & Website Packages</a></div>
- <div><h4>Studio & art</h4><a href="/book-covers">Book Covers</a><a href="/decks">Oracle Decks</a><a href="/photoshoots">Photoshoots</a><a href="/soul-portraits">Soul Essence Portraits</a><a href="/art-classes">Art Classes</a><a href="https://lucindaraeart.com">Shop My Art</a></div>
- <div><h4>Lucinda</h4><a href="/about">About</a><a href="/client-raves">Client Raves</a><a href="/press">Press & Podcasts</a><a href="/books">Books</a><a href="/speaking">Speaking</a><a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a></div>
+<footer class="bigfoot"><div class="wrap bf-simple">
+ <a class="wordmark" href="/">Lucinda Rae</a>
+ <nav class="bf-links"><a href="/about">About</a><a href="/packages">Work With Me</a><a href="/client-raves">Client Raves</a><a href="https://lucindaraeofficial.substack.com">Substack</a><a href="mailto:lucinda@hellolucinda.com">Contact</a></nav>
 </div><div class="wrap bf-base"><span>© 2027 Lucinda Rae Studio</span><span>Made with love and stardust in the Pacific Northwest</span></div></footer>
 <script>
 (function(){var cv=document.getElementById('stars');if(!cv)return;var cx=cv.getContext('2d'),S=[],W,H,D=Math.min(2,devicePixelRatio||1),my=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
