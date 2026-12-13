@@ -37,7 +37,7 @@
 /* result page */
 .rp-hero{position:relative;z-index:2;text-align:center;padding:80px 20px 60px}
 .rp-hero h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,7vw,5.6rem);color:#FFF3DF;line-height:1;text-shadow:0 0 24px rgba(255,210,122,.4),0 0 70px rgba(var(--g),.6)}
-.rp-hero h1 em{font-style:italic;color:var(--c);filter:brightness(1.35)}
+.rp-hero h1 em{font-style:italic;font-family:var(--serif);font-weight:400;color:var(--c);filter:brightness(1.35)}
 .rp-vid{max-width:900px;margin:40px auto 0;border-radius:24px;overflow:hidden;box-shadow:0 0 0 2px var(--c),0 0 90px rgba(var(--g),.6),0 40px 80px -30px rgba(0,0,0,.9)}
 .rp-vid video{width:100%;display:block}
 .rp-intro{max-width:680px;margin:34px auto 0;font-size:1.18rem;color:rgba(255,246,236,.88)}
@@ -79,9 +79,12 @@ footer.lr{background:#05020F}
 .sp-kicker{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#FFD27A}
 .sp-title{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,8.5vw,7rem);line-height:.95;margin-top:16px;color:#FFF3DF;
   text-shadow:0 0 24px rgba(255,210,122,.45),0 0 70px rgba(155,92,255,.55)}
-.sp-title em{font-style:italic;font-family:var(--display);color:#FFD27A}
+.sp-title em{font-style:italic;font-family:var(--serif);font-weight:400;color:#FFD27A}
 .sp-script{display:block;font-family:var(--script);font-size:clamp(1.05rem,2vw,1.4rem);color:#FF5FBF;margin-top:14px;text-shadow:0 0 18px rgba(255,46,166,.6)}
 @keyframes shimmer{to{background-position:-250% 0}}
+.sp-hero .sp-title{order:1}.sp-hero .sp-script{order:2}.sp-hero .sp-kicker{order:0}.sp-hero .sp-sub{order:3}.sp-hero .fan{order:4}.sp-hero #begin{order:5}.sp-hero .sp-note{order:6}
+@media(max-width:700px){.sp-hero .sp-kicker{order:2;margin-top:18px;font-size:1.05rem;letter-spacing:.22em;line-height:1.5;padding:10px 20px;border:1px solid rgba(255,210,122,.45);border-radius:999px;background:rgba(255,210,122,.08)}
+ .sp-hero .sp-script{order:3}}
 .sp-sub{max-width:620px;margin:22px auto 0;font-size:1.15rem;color:rgba(255,246,236,.82)}
 .fan{display:flex;justify-content:center;gap:clamp(10px,2vw,26px);margin:54px 0 46px;perspective:1400px;flex-wrap:wrap}
 .sc{--rx:0deg;--ry:0deg;width:clamp(150px,19vw,250px);aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;
