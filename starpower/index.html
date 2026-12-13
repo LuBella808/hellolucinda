@@ -79,7 +79,7 @@ body{background:#07031A}
 .topbar .wordmark{color:#FFF3DF}
 footer.lr{background:#05020F}
 .sp{position:relative;color:#FFF6EC;background:radial-gradient(ellipse 70% 55% at 50% 38%,#2A0F5E 0%,#14063A 45%,#07031A 85%);overflow:hidden}
-#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#stars{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
 .sp::before{content:'';position:absolute;inset:0;background:url(/assets/bg/cheetah-royal.webp) center top/1400px auto repeat-y;opacity:.38;mix-blend-mode:screen;
   -webkit-mask-image:radial-gradient(ellipse 55% 40% at 50% 30%,#000 0%,transparent 75%),radial-gradient(ellipse 50% 30% at 20% 75%,#000 0%,transparent 70%),radial-gradient(ellipse 45% 30% at 85% 55%,#000 0%,transparent 70%);
   mask-image:radial-gradient(ellipse 55% 40% at 50% 30%,#000 0%,transparent 75%),radial-gradient(ellipse 50% 30% at 20% 75%,#000 0%,transparent 70%),radial-gradient(ellipse 45% 30% at 85% 55%,#000 0%,transparent 70%)}
@@ -176,6 +176,7 @@ footer.lr{background:#05020F}
 .sp-sec .kicker{color:#FFD27A}
 .sp-sec .check li::before{color:#FFD27A}
 .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px;backdrop-filter:blur(8px)}
+.tgrid{columns:3 300px;column-gap:22px}.tgrid .glass{break-inside:avoid;margin:0 0 22px;display:block}
 .glass blockquote{font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.55}
 .glass .who{margin-top:16px;font-family:var(--sans);font-size:.9rem}.glass .who b{color:#FFE7A8;display:block}
 @media(prefers-reduced-motion:reduce){.sc,.sc-sheen,.sp-title,.begin,.reading{animation:none}}
@@ -223,11 +224,8 @@ footer.lr{background:#05020F}
  </section>
 
  <section class="sp-sec" style="padding-top:20px">
-  <div class="wrap g3">
-   <figure class="glass rv"><blockquote>“Lucinda listened me into awareness. I have been able to step more fully into visibility and articulate my offerings in a way that feels clear and good.”</blockquote><figcaption class="who"><b>Lynette McCormack</b>Transformational Facilitator</figcaption></figure>
-   <figure class="glass rv"><blockquote>“She helped me let go of long-standing visibility issues. I've learned how easy and fun it can be to let my inner light shine!”</blockquote><figcaption class="who"><b>Leah Denmark</b>Messenger & mentor</figcaption></figure>
-   <figure class="glass rv"><blockquote>“Lucinda is a person who lifts the veil, revealing the jewel within.”</blockquote><figcaption class="who"><b>Lori A. Andrus</b>Spiritual Facilitator</figcaption></figure>
-  </div>
+  <div class="wrap"><div class="center rv" style="margin-bottom:34px"><p class="kicker">Women who chose to be seen</p><h2>Their light, unveiled</h2></div>
+  <div class="tgrid"><figure class="glass rv"><blockquote>“Any female entrepreneur looking to build confidence, influence, impact and a robust online presence will love Lucinda's raw vulnerability and sage guidance.”</blockquote><figcaption class="who"><b>Crystal Andrus Morissette</b>Best-selling author of six books, featured on Oprah</figcaption></figure><figure class="glass rv"><blockquote>“Working with Lucinda has helped me see myself more clearly and let go of long-standing visibility issues. I've learned how easy and fun it can be to let my inner light shine!”</blockquote><figcaption class="who"><b>Leah Denmark</b>Internationally acclaimed messenger & mentor</figcaption></figure><figure class="glass rv"><blockquote>“Lucinda listened me into awareness. She heard and saw me in my wholeness. I have been able to step more fully into visibility and articulate my offerings in a way that feels clear and good.”</blockquote><figcaption class="who"><b>Lynette McCormack</b>Transformational Facilitator & Creativity Coach</figcaption></figure><figure class="glass rv"><blockquote>“Lucinda has an incredible gift of sweet, sensual playfulness that opened the portal for so much magic and radiance to come forth.”</blockquote><figcaption class="who"><b>Renee Jeffus</b>Former CoverGirl model, Revolutionary Radiance Mentor</figcaption></figure><figure class="glass rv"><blockquote>“It became crystal clear for me how to embody my brand. My mission became a magnet for my ideal clients and my mailing list is growing consistently.”</blockquote><figcaption class="who"><b>Sirena P., Ph.D.</b>Midlife Midwife</figcaption></figure><figure class="glass rv"><blockquote>“I am now attracting my ideal clients with ease and my business is growing steadily.”</blockquote><figcaption class="who"><b>Helen M.</b>CEO of Sovereign Minds</figcaption></figure></div></div>
  </section>
 </div>
 
@@ -253,7 +251,7 @@ document.querySelectorAll('[data-media]').forEach(function(el){var k=el.dataset.
 
 /* starfield */
 var cv=document.getElementById('stars'),cx=cv.getContext('2d'),S=[],W,H,DPR=Math.min(2,devicePixelRatio||1);
-function size(){var r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width*DPR;H=cv.height=r.height*DPR;S=[];var n=Math.min(420,Math.floor(r.width*r.height/5200));
+function size(){var r={width:innerWidth,height:innerHeight};W=cv.width=r.width*DPR;H=cv.height=r.height*DPR;S=[];var n=Math.min(420,Math.floor(r.width*r.height/5200));
  for(var i=0;i<n;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.4+.3)*DPR,p:Math.random()*6.28,s:.6+Math.random()*1.6,d:Math.random()*.25+.05})}
 var my=0;addEventListener('scroll',function(){my=scrollY},{passive:true});
 function sky(t){cx.clearRect(0,0,W,H);for(var i=0;i<S.length;i++){var s=S[i],a=.35+.65*Math.abs(Math.sin(s.p+t*.001*s.s));var y=(s.y-my*DPR*s.d)%H;if(y<0)y+=H;
