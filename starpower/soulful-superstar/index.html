@@ -13,10 +13,21 @@
 
 </head>
 <body>
-<header class="topbar"><div class="wrap"><a class="wordmark" href="/">Lucinda Rae</a></div></header>
+
 <main>
 <style>
 body{background:#07031A}
+.bigfoot{position:relative;background:#05020F;color:rgba(255,246,236,.72);padding:70px 0 30px;border-top:1px solid rgba(155,92,255,.25);font-size:.93rem}
+.bigfoot::before{content:'';position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#FF2EA6,#9B5CFF,#2F6BFF,transparent)}
+.bf-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:34px}
+.bf-brand .wordmark{color:#FFF3DF;font-size:2rem}.bf-brand p{margin:14px 0 18px;max-width:300px}
+.bf-btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,210,122,.6);color:#FFD27A;text-decoration:none;font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.bf-btn:hover{background:rgba(255,210,122,.12)}
+.bigfoot h4{font-family:var(--sans);font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:#FFD27A;margin-bottom:14px}
+.bigfoot .bf-grid>div>a:not(.bf-btn):not(.wordmark){display:block;color:rgba(255,246,236,.75);text-decoration:none;padding:5px 0}
+.bigfoot .bf-grid>div>a:not(.bf-btn):not(.wordmark):hover{color:#FF5FBF}
+.bf-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:50px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:rgba(255,246,236,.5)}
+@media(max-width:900px){.bf-grid{grid-template-columns:1fr 1fr}.bf-brand{grid-column:1/-1}}
 .topbar{background:rgba(7,3,26,.55);border-bottom:1px solid rgba(255,255,255,.08)}
 .topbar .wordmark{color:#FFF3DF}
 footer.lr{background:#05020F}
@@ -32,18 +43,20 @@ footer.lr{background:#05020F}
 .neb.d{width:520px;height:460px;right:5%;top:160vh;background:radial-gradient(circle,#2F6BFF 0%,rgba(47,107,255,0) 70%);animation-delay:-4s}
 @keyframes drift{to{transform:translate(60px,-40px) scale(1.12)}}
 #trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
-.sp-hero{position:relative;z-index:2;min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 90px;text-align:center}
+.sp-hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:44px 20px 70px;text-align:center}
 .sp-kicker{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#FFD27A}
-.sp-title{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,8.5vw,7rem);line-height:.95;margin-top:16px;color:#FFF3DF;
-  text-shadow:0 0 24px rgba(255,210,122,.45),0 0 70px rgba(155,92,255,.55)}
-.sp-title em{font-style:italic;font-family:var(--serif);font-weight:400;color:#FFD27A}
+.sp-logo{width:min(470px,86vw);height:auto;order:0;filter:drop-shadow(0 0 26px rgba(155,92,255,.55)) drop-shadow(0 0 8px rgba(255,46,166,.35))}
+.sp-title{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.02;margin-top:14px;
+  background:linear-gradient(100deg,#FFE7A8 0%,#FF2EA6 25%,#9B5CFF 45%,#2F6BFF 62%,#FF7A1A 80%,#FFE7A8 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite;filter:drop-shadow(0 0 30px rgba(255,46,166,.25))}
+.sp-title em{font-style:italic;font-family:var(--serif);font-weight:400}
 .sp-script{display:block;font-family:var(--script);font-size:clamp(1.05rem,2vw,1.4rem);color:#FF5FBF;margin-top:14px;text-shadow:0 0 18px rgba(255,46,166,.6)}
 @keyframes shimmer{to{background-position:-250% 0}}
-.sp-hero .sp-title{order:1}.sp-hero .sp-script{order:2}.sp-hero .sp-kicker{order:0}.sp-hero .sp-sub{order:3}.sp-hero .fan{order:4}.sp-hero #begin{order:5}.sp-hero .sp-note{order:6}
+.sp-hero .sp-logo{order:0}.sp-hero .sp-title{order:1}.sp-hero .sp-script{order:2}.sp-hero .sp-kicker{order:0}.sp-hero .sp-sub{order:3}.sp-hero .fan{order:4}.sp-hero #begin{order:5}.sp-hero .sp-note{order:6}
 @media(max-width:700px){.sp-hero .sp-kicker{order:2;margin-top:18px;font-size:1.05rem;letter-spacing:.22em;line-height:1.5;padding:10px 20px;border:1px solid rgba(255,210,122,.45);border-radius:999px;background:rgba(255,210,122,.08)}
  .sp-hero .sp-script{order:3}}
-.sp-sub{max-width:620px;margin:22px auto 0;font-size:1.15rem;color:rgba(255,246,236,.82)}
-.fan{display:flex;justify-content:center;gap:clamp(10px,2vw,26px);margin:54px 0 46px;perspective:1400px;flex-wrap:wrap}
+.sp-sub{max-width:620px;margin:16px auto 0;font-size:1.15rem;color:rgba(255,246,236,.82)}
+.fan{display:flex;justify-content:center;gap:clamp(10px,2vw,26px);margin:34px 0 34px;perspective:1400px;flex-wrap:wrap}
 .sc{--rx:0deg;--ry:0deg;width:clamp(150px,19vw,250px);aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;
   transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);transition:transform .25s ease-out;animation:float 6s ease-in-out infinite}
 .sc:nth-child(2){animation-delay:-1.5s}.sc:nth-child(3){animation-delay:-3s}.sc:nth-child(4){animation-delay:-4.5s}
@@ -143,7 +156,7 @@ footer.lr{background:#05020F}
 @keyframes kfloat{50%{translate:0 -10px}}
 @media(max-width:600px){.kitmock{height:330px}}
 /* result page */
-.rp-hero{position:relative;z-index:2;text-align:center;padding:80px 20px 60px}
+.rp-hero{position:relative;z-index:2;text-align:center;padding:50px 20px 60px}
 .rp-hero h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,7vw,5.6rem);color:#FFF3DF;line-height:1;text-shadow:0 0 24px rgba(255,210,122,.4),0 0 70px rgba(var(--g),.6)}
 .rp-hero h1 em{font-style:italic;font-family:var(--serif);font-weight:400;color:var(--c);filter:brightness(1.35)}
 .rp-vid{max-width:900px;margin:40px auto 0;border-radius:24px;overflow:hidden;box-shadow:0 0 0 2px var(--c),0 0 90px rgba(var(--g),.6),0 40px 80px -30px rgba(0,0,0,.9)}
@@ -195,7 +208,14 @@ footer.lr{background:#05020F}
 <canvas id="trail" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300"></canvas>
 
 </main>
-<footer class="lr"><div class="wrap"><a class="wordmark" href="/">Lucinda Rae</a><p>© 2027 Lucinda Rae Studio · <a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a></p></div></footer>
+<footer class="bigfoot"><div class="wrap bf-grid">
+ <div class="bf-brand"><a class="wordmark" href="/">Lucinda Rae</a><p>Substack strategist, brand architect, bestselling author and artist. Helping women build the platform their calling deserves.</p>
+  <a class="bf-btn" href="https://lucindaraeofficial.substack.com">Read my Substack ✦</a></div>
+ <div><h4>Free magic</h4><a href="/starpower">Starpower Quiz</a><a href="/brand-archetype-quiz">Brand Archetype Quiz</a><a href="/freegift">7 Gateways Guide</a><a href="/rose-meditation">Rose Meditation</a><a href="/visibility-blocks">Visibility Blocks</a><a href="https://secure.hellolucinda.com/substack-starter-kit">Substack Starter Kit</a></div>
+ <div><h4>Work with me</h4><a href="/substack-day">Substack Day</a><a href="/substack-launch-lab">Substack Launch Lab</a><a href="/chosen-mentorship">Chosen Mentorship</a><a href="/wealth-funnel">The Wealth Funnel</a><a href="/packages">Brand & Website Packages</a></div>
+ <div><h4>Studio & art</h4><a href="/book-covers">Book Covers</a><a href="/decks">Oracle Decks</a><a href="/photoshoots">Photoshoots</a><a href="/soul-portraits">Soul Essence Portraits</a><a href="/art-classes">Art Classes</a><a href="https://lucindaraeart.com">Shop My Art</a></div>
+ <div><h4>Lucinda</h4><a href="/about">About</a><a href="/client-raves">Client Raves</a><a href="/press">Press & Podcasts</a><a href="/books">Books</a><a href="/speaking">Speaking</a><a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a></div>
+</div><div class="wrap bf-base"><span>© 2027 Lucinda Rae Studio</span><span>Made with love and stardust in the Pacific Northwest</span></div></footer>
 <script>
 (function(){var cv=document.getElementById('stars');if(!cv)return;var cx=cv.getContext('2d'),S=[],W,H,D=Math.min(2,devicePixelRatio||1),my=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function size(){var r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width*D;H=cv.height=r.height*D;S=[];var n=Math.min(500,Math.floor(r.width*r.height/5200));for(var i=0;i<n;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.4+.3)*D,p:Math.random()*6.28,s:.6+Math.random()*1.6,d:Math.random()*.25+.05})}
