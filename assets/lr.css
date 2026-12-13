@@ -189,3 +189,7 @@ footer.lr .wordmark{color:#FFF6EC}
 .mood .card,.mood .formbox{color:var(--ink)}
 .mood .card .check li::before{color:var(--pink)}
 .m-roses{background-image:radial-gradient(ellipse at 50% 45%,rgba(30,0,20,.05),rgba(20,0,12,.6) 90%),url(/assets/bg/roses.webp)}
+@media(max-width:900px){.banner.light-bg{background-color:#FBF7F2}}
+.mood.light .formbox h3{color:var(--burg)}
+.m-gold .kicker{color:var(--burg-deep)}
+.m-gold .num{color:var(--burg)}
