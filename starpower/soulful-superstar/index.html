@@ -108,6 +108,14 @@ footer.lr{background:#05020F}
   font-family:var(--sans);font-size:.8rem;border:1px solid rgba(255,231,168,.6);color:#FFE7A8}
 .opt:hover,.opt:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,231,168,.7);box-shadow:0 0 30px rgba(255,231,168,.2);transform:translateY(-3px)}
 .opt.pick{background:rgba(255,231,168,.2);border-color:#FFE7A8;box-shadow:0 0 50px rgba(255,231,168,.45)}
+.qbox.wide{width:min(1040px,96vw)}
+.qa.pics{grid-template-columns:repeat(4,1fr);gap:16px}
+.opt.pic{padding:0;overflow:hidden;text-align:center;display:flex;flex-direction:column}
+.opt.pic img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .5s}
+.opt.pic:hover img{transform:scale(1.06)}
+.opt.pic span{display:block;padding:12px 12px 14px;font-size:.92rem;line-height:1.35}
+.opt.pic::before{left:10px;top:10px;translate:none;z-index:2;background:rgba(7,3,26,.6);backdrop-filter:blur(4px)}
+@media(max-width:820px){.qa.pics{grid-template-columns:1fr 1fr;gap:10px}.opt.pic span{font-size:.8rem;padding:8px 8px 10px}}
 .qbox.out{animation:fadeout .18s forwards}@keyframes fadeout{to{opacity:0;transform:translateY(-14px)}}
 .reading{position:relative;z-index:2;font-family:var(--display);font-size:clamp(2rem,5vw,3.4rem);text-align:center;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
