@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Which Star Are You? The Starpower Activation Quiz | Lucinda Rae</title>
+<title>Discover Your Star Magic: The Starpower Activation Quiz | Lucinda Rae</title>
 <meta name="description" content="Take Lucinda Rae’s free two-minute quiz to discover your Holy Hot Visibility type: Shy Star, Emerging Light, Radiant Star or Soulful Superstar.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
-<meta property="og:title" content="Which Star Are You? The Starpower Activation Quiz | Lucinda Rae"><meta property="og:description" content="Take Lucinda Rae’s free two-minute quiz to discover your Holy Hot Visibility type: Shy Star, Emerging Light, Radiant Star or Soulful Superstar."><meta property="og:url" content="https://hellolucinda.com/starpower"><meta property="og:image" content="https://hellolucinda.com/starpower/all-four-types.webp">
+<meta property="og:title" content="Discover Your Star Magic: The Starpower Activation Quiz | Lucinda Rae"><meta property="og:description" content="Take Lucinda Rae’s free two-minute quiz to discover your Holy Hot Visibility type: Shy Star, Emerging Light, Radiant Star or Soulful Superstar."><meta property="og:url" content="https://hellolucinda.com/starpower"><meta property="og:image" content="https://hellolucinda.com/starpower/all-four-types.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Homemade+Apple&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lr.css">
@@ -18,14 +18,23 @@
 <style>
 body{background:#07031A}
 .sp{position:relative;color:#FFF6EC;background:radial-gradient(ellipse 70% 55% at 50% 38%,#2A0F5E 0%,#14063A 45%,#07031A 85%);overflow:hidden}
-#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.sp::before{content:'';position:absolute;inset:0;background:url(/assets/bg/cheetah-royal.webp) center top/1400px auto repeat-y;opacity:.38;mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 55% 40% at 50% 30%,#000 0%,transparent 75%),radial-gradient(ellipse 50% 30% at 20% 75%,#000 0%,transparent 70%),radial-gradient(ellipse 45% 30% at 85% 55%,#000 0%,transparent 70%);
+  mask-image:radial-gradient(ellipse 55% 40% at 50% 30%,#000 0%,transparent 75%),radial-gradient(ellipse 50% 30% at 20% 75%,#000 0%,transparent 70%),radial-gradient(ellipse 45% 30% at 85% 55%,#000 0%,transparent 70%)}
+.neb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
+.neb.a{width:620px;height:520px;left:-120px;top:120px;background:radial-gradient(circle,#2F4BFF 0%,rgba(47,75,255,0) 70%)}
+.neb.b{width:700px;height:560px;right:-160px;top:-60px;background:radial-gradient(circle,#8A3BFF 0%,rgba(138,59,255,0) 70%);animation-delay:-8s}
+.neb.c{width:560px;height:480px;left:30%;top:58%;background:radial-gradient(circle,#5B2BFF 0%,rgba(91,43,255,0) 70%);animation-delay:-14s;opacity:.4}
+.neb.d{width:520px;height:460px;right:5%;top:160vh;background:radial-gradient(circle,#2F6BFF 0%,rgba(47,107,255,0) 70%);animation-delay:-4s}
+@keyframes drift{to{transform:translate(60px,-40px) scale(1.12)}}
 #trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
 .sp-hero{position:relative;z-index:2;min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 90px;text-align:center}
 .sp-kicker{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#FFD27A}
-.sp-title{font-family:var(--display);font-size:clamp(3rem,8vw,6.6rem);line-height:.98;margin-top:18px;
-  background:linear-gradient(100deg,#FFE7A8 0%,#FF2EA6 25%,#9B5CFF 45%,#2F6BFF 62%,#FF7A1A 80%,#FFE7A8 100%);background-size:250% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite;filter:drop-shadow(0 0 30px rgba(255,46,166,.25))}
-.sp-title em{font-family:var(--serif);font-style:italic}
+.sp-title{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,8.5vw,7rem);line-height:.95;margin-top:16px;color:#FFF3DF;
+  text-shadow:0 0 24px rgba(255,210,122,.45),0 0 70px rgba(155,92,255,.55)}
+.sp-title em{font-style:italic;font-family:var(--display);color:#FFD27A}
+.sp-script{display:block;font-family:var(--script);font-size:clamp(1.05rem,2vw,1.4rem);color:#FF5FBF;margin-top:14px;text-shadow:0 0 18px rgba(255,46,166,.6)}
 @keyframes shimmer{to{background-position:-250% 0}}
 .sp-sub{max-width:620px;margin:22px auto 0;font-size:1.15rem;color:rgba(255,246,236,.82)}
 .fan{display:flex;justify-content:center;gap:clamp(10px,2vw,26px);margin:54px 0 46px;perspective:1400px;flex-wrap:wrap}
@@ -84,7 +93,7 @@ body{background:#07031A}
 @keyframes zoomin{from{opacity:0;transform:scale(.6) rotate(-3deg)}to{opacity:1;transform:none}}
 .rv-media{position:relative;aspect-ratio:3/2;border-radius:24px;overflow:hidden;box-shadow:0 0 0 2px var(--c),0 0 90px rgba(var(--g),.8)}
 .rv-media img,.rv-media video{width:100%;height:100%;object-fit:cover}
-.rv-txt .qn{color:var(--c);filter:brightness(1.4)}
+.rv-txt .qn{color:#FFD27A}
 .rv-txt h2{font-family:var(--display);font-size:clamp(2.6rem,5vw,4.2rem);margin:10px 0 8px;color:#fff;text-shadow:0 0 30px var(--c)}
 .rv-txt .line{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#FFE7A8}
 .rv-txt p{margin-top:14px;color:rgba(255,246,236,.85)}
@@ -106,11 +115,13 @@ body{background:#07031A}
 @media(prefers-reduced-motion:reduce){.sc,.sc-sheen,.sp-title,.begin,.reading{animation:none}}
 </style>
 <div class="sp">
+ <div class="neb a"></div><div class="neb b"></div><div class="neb c"></div><div class="neb d"></div>
  <canvas id="stars"></canvas>
  <section class="sp-hero">
   <p class="sp-kicker">The Starpower Activation Quiz</p>
-  <h1 class="sp-title">Which star <em>are you?</em></h1>
-  <p class="sp-sub">Eight questions. Two minutes. Discover your Holy Hot Visibility type, what's dimming your light, and the next step that lets you shine.</p>
+  <h1 class="sp-title">Discover your <em>star magic</em></h1>
+  <span class="sp-script">a Holy Hot Visibility reading</span>
+  <p class="sp-sub">Every woman carries a magic the world is waiting to see. Eight questions reveal yours, what's dimming it, and the next step that lets you shine.</p>
   <div class="fan"><button class="sc" data-k="shy-star" style="--c:#2F6BFF;--g:47,107,255" aria-label="Shy Star">
   <span class="sc-in"><span class="sc-media" data-media="shy-star"></span><span class="sc-sheen"></span>
   <span class="sc-cap"><b>Shy Star</b><i>Your light is quiet, rare and ready.</i></span></span></button><button class="sc" data-k="emerging-light" style="--c:#FF7A1A;--g:255,122,26" aria-label="Emerging Light">
@@ -120,7 +131,7 @@ body{background:#07031A}
   <span class="sc-cap"><b>Radiant Star</b><i>Your glow lights up every room.</i></span></span></button><button class="sc" data-k="soulful-superstar" style="--c:#9B5CFF;--g:155,92,255" aria-label="Soulful Superstar">
   <span class="sc-in"><span class="sc-media" data-media="soulful-superstar"></span><span class="sc-sheen"></span>
   <span class="sc-cap"><b>Soulful Superstar</b><i>You shine so others can find their way.</i></span></span></button></div>
-  <button class="begin" id="begin">Begin my reading ✦</button>
+  <button class="begin" id="begin">Reveal my magic ✦</button>
   <p class="sp-note">Free · Press 1 to 4 to answer with your keyboard</p>
  </section>
 
@@ -167,7 +178,7 @@ body{background:#07031A}
 <footer class="lr"><div class="wrap"><a class="wordmark" href="/">Lucinda Rae</a><p>© 2027 Lucinda Rae Studio · <a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a></p></div></footer>
 <script>
 (function(){
-var Q=[{"q": "When you think about posting on social media or Substack, you feel\u2026", "o": ["Butterflies. I draft it, then often keep it to myself.", "Excited, though I\u2019m still figuring out what to say.", "Lit up. I share often and people respond.", "At home. Sharing is part of how I lead."]}, {"q": "Your audience right now is\u2026", "o": ["Mostly friends and family who cheer me on.", "Growing slowly, and I want it to grow faster.", "Engaged and responsive. They feel like my people.", "Established and loyal. They follow what I create."]}, {"q": "Someone invites you onto their podcast. Your first thought is\u2026", "o": ["Oh no. What would I even say?", "Yes! Is this my big break?", "Wonderful. Let me check my very full calendar.", "Lovely. How can we make it meaningful for both audiences?"]}, {"q": "Your biggest visibility challenge is\u2026", "o": ["Fear of being judged or criticized.", "Standing out in a crowded market.", "Keeping my energy up without burning out.", "Staying fresh and innovative."]}, {"q": "The support you crave most is\u2026", "o": ["A safe, encouraging space to practice being seen.", "A clear strategy and plan to follow.", "Help carrying the load so I can rest.", "Inspiring collaborators and new horizons."]}, {"q": "When a client praises your work, you\u2026", "o": ["Blush and change the subject.", "Feel thrilled and wonder how to get more of that.", "Glow and share it with my community.", "Feel deep gratitude and keep raising the bar."]}, {"q": "Your brand message is\u2026", "o": ["Still mostly in my head and my journal.", "Taking shape, and I\u2019m refining it.", "Clear, and it shines through my content.", "Well known, and people repeat it back to me."]}, {"q": "In one year you\u2019d love to\u2026", "o": ["Feel brave enough to share my gifts consistently.", "Be recognized as a go-to voice in my niche.", "Shine just as bright while working less.", "Expand my impact into something bigger than me."]}], T={"shy-star": {"name": "Shy Star", "color": "#2F6BFF", "glow": "47,107,255", "line": "Your light is quiet, rare and ready.", "intro": "Your gifts are powerful and tender. With gentle practice, your confidence grows into something unshakeable."}, "emerging-light": {"name": "Emerging Light", "color": "#FF7A1A", "glow": "255,122,26", "line": "You are rising, and the world is about to notice.", "intro": "You are building your brand with real heart. A clear plan and your own voice will carry you into the spotlight."}, "radiant-star": {"name": "Radiant Star", "color": "#FF2EA6", "glow": "255,46,166", "line": "Your glow lights up every room.", "intro": "Your light is already shining and people feel it. Now it is time to protect your energy so the glow lasts."}, "soulful-superstar": {"name": "Soulful Superstar", "color": "#9B5CFF", "glow": "155,92,255", "line": "You shine so others can find their way.", "intro": "You have built something real. Your next frontier is expanding your impact while staying rooted in your soul."}}, M={"shy-star": {"img": "/starpower/shy-star.webp", "video": null}, "emerging-light": {"img": "/starpower/emerging-light.webp", "video": null}, "radiant-star": {"img": "/starpower/radiant-star.webp", "video": null}, "soulful-superstar": {"img": "/starpower/soulful-superstar.webp", "video": null}};
+var Q=[{"q": "When you think about posting on social media or Substack, you feel\u2026", "o": ["Butterflies. I draft it, then often keep it to myself.", "Excited, though I\u2019m still figuring out what to say.", "Lit up. I share often and people respond.", "At home. Sharing is part of how I lead."]}, {"q": "Your audience right now is\u2026", "o": ["Mostly friends and family who cheer me on.", "Growing slowly, and I want it to grow faster.", "Engaged and responsive. They feel like my people.", "Established and loyal. They follow what I create."]}, {"q": "Someone invites you onto their podcast. Your first thought is\u2026", "o": ["Oh no. What would I even say?", "Yes! Is this my big break?", "Wonderful. Let me check my very full calendar.", "Lovely. How can we make it meaningful for both audiences?"]}, {"q": "Your biggest visibility challenge is\u2026", "o": ["Fear of being judged or criticized.", "Standing out in a crowded market.", "Keeping my energy up without burning out.", "Staying fresh and innovative."]}, {"q": "The support you crave most is\u2026", "o": ["A safe, encouraging space to practice being seen.", "A clear strategy and plan to follow.", "Help carrying the load so I can rest.", "Inspiring collaborators and new horizons."]}, {"q": "When a client praises your work, you\u2026", "o": ["Blush and change the subject.", "Feel thrilled and wonder how to get more of that.", "Glow and share it with my community.", "Feel deep gratitude and keep raising the bar."]}, {"q": "Your brand message is\u2026", "o": ["Still mostly in my head and my journal.", "Taking shape, and I\u2019m refining it.", "Clear, and it shines through my content.", "Well known, and people repeat it back to me."]}, {"q": "In one year you\u2019d love to\u2026", "o": ["Feel brave enough to share my gifts consistently.", "Be recognized as a go-to voice in my niche.", "Shine just as bright while working less.", "Expand my impact into something bigger than me."]}], T={"shy-star": {"name": "Shy Star", "color": "#2F6BFF", "glow": "47,107,255", "line": "Your light is quiet, rare and ready.", "intro": "Your gifts are powerful and tender. With gentle practice, your confidence grows into something unshakeable."}, "emerging-light": {"name": "Emerging Light", "color": "#FF7A1A", "glow": "255,122,26", "line": "You are rising, and the world is about to notice.", "intro": "You are building your brand with real heart. A clear plan and your own voice will carry you into the spotlight."}, "radiant-star": {"name": "Radiant Star", "color": "#FF2EA6", "glow": "255,46,166", "line": "Your glow lights up every room.", "intro": "Your light is already shining and people feel it. Now it is time to protect your energy so the glow lasts."}, "soulful-superstar": {"name": "Soulful Superstar", "color": "#9B5CFF", "glow": "155,92,255", "line": "You shine so others can find their way.", "intro": "You have built something real. Your next frontier is expanding your impact while staying rooted in your soul."}}, M={"shy-star": {"img": "/starpower/shy-star.webp", "video": "/starpower/video/shy-star.mp4"}, "emerging-light": {"img": "/starpower/emerging-light.webp", "video": "/starpower/video/emerging-light.mp4"}, "radiant-star": {"img": "/starpower/radiant-star.webp", "video": "/starpower/video/radiant-star.mp4"}, "soulful-superstar": {"img": "/starpower/soulful-superstar.webp", "video": "/starpower/video/soulful-superstar.mp4"}};
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function media(k,auto){var m=M[k];if(m.video){return '<video src="'+m.video+'" poster="'+m.img+'" autoplay muted loop playsinline></video>'}return '<img src="'+m.img+'" alt="'+T[k].name+'">'}
 document.querySelectorAll('[data-media]').forEach(function(el){el.innerHTML=media(el.dataset.media)});
@@ -220,14 +231,14 @@ document.getElementById('qx').onclick=close;
 document.getElementById('begin').onclick=open;document.querySelectorAll('[data-begin]').forEach(function(b){b.onclick=open});
 addEventListener('keydown',function(e){if(!qo.classList.contains('on'))return;if(e.key==='Escape')close();var n=+e.key;if(n>=1&&n<=4){var b=qbox.querySelector('.opt[data-k="'+(n-1)+'"]');if(b)pick(n-1,b)}});
 function reveal(){back.hidden=true;var sc=[0,0,0,0];ans.forEach(function(a){sc[a]++});var best=0;for(var k=1;k<4;k++)if(sc[k]>=sc[best])best=k;var key=keys[best],t=T[key];
- qbox.className='qbox';qbox.innerHTML='<p class="reading">Reading your stars…</p>';
+ qbox.className='qbox';qbox.innerHTML='<p class="reading">Revealing your magic…</p>';
  var cxm=innerWidth/2,cym=innerHeight/2;var iv=setInterval(function(){var a=Math.random()*6.28,d=Math.max(innerWidth,innerHeight)*.6;spark(cxm+Math.cos(a)*d*.5,cym+Math.sin(a)*d*.5,3,t.color,1.2)},40);
  setTimeout(function(){clearInterval(iv);qo.style.setProperty('--aura',t.glow);spark(cxm,cym,160,t.color,6);spark(cxm,cym,80,'#FFE7A8',5);
-  qbox.innerHTML='<div class="rv-card" style="--c:'+t.color+';--g:'+t.glow+'"><div class="rv-media">'+media(key)+'</div><div class="rv-txt"><p class="qn">Your Holy Hot Visibility type</p><h2>'+t.name+'</h2><p class="line">'+t.line+'</p><p>'+t.intro+'</p>'+
+  qbox.innerHTML='<div class="rv-card" style="--c:'+t.color+';--g:'+t.glow+'"><div class="rv-media">'+media(key)+'</div><div class="rv-txt"><p class="qn">Your star magic</p><h2>'+t.name+'</h2><p class="line">'+t.line+'</p><p>'+t.intro+'</p>'+
    '<div class="rv-btns"><a class="rv-go" href="/starpower/'+key+'">See my full reading</a><button class="rv-ghost" id="share">Share my star</button><button class="rv-ghost" id="again">Retake</button></div></div></div>';
   document.getElementById('again').onclick=function(){qo.style.setProperty('--aura','155,92,255');open()};
-  document.getElementById('share').onclick=function(){var u=location.origin+'/starpower/'+key,txt='I just discovered I\'m a '+t.name+'! Which star are you?';
-   if(navigator.share)navigator.share({title:'I\'m a '+t.name,text:txt,url:u}).catch(function(){});else{navigator.clipboard&&navigator.clipboard.writeText(txt+' '+u);this.textContent='Link copied ✦'}};
+  document.getElementById('share').onclick=function(){var u=location.origin+'/starpower/'+key,txt='I just discovered my star magic: I\'m '+(/^[AEIOU]/.test(t.name)?'an ':'a ')+t.name+'! What\'s yours?';
+   if(navigator.share)navigator.share({title:'My star magic: '+t.name,text:txt,url:u}).catch(function(){});else{navigator.clipboard&&navigator.clipboard.writeText(txt+' '+u);this.textContent='Link copied ✦'}};
  },reduce?300:2200)}
 })();
 </script>
