@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in · Chosen & Paid</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Chosen & Paid · The 90-Day Mentorship">
+<meta property="og:image" content="https://hellolucinda.com/wealth-funnel/hero-wide.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/wealth-funnel/wf-favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/wealth-funnel/wf-favicon-32.png"><link rel="apple-touch-icon" href="/wealth-funnel/wf-apple-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Seriously Nostalgic';src:url('/wealth-funnel/seriously-nostalgic-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Seriously Nostalgic';src:url('/wealth-funnel/seriously-nostalgic-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
+:root{--rasp:#C2185B;--rasp-d:#9E1149;--burg:#5E0F2B;--gold:#B8913F;--gold-l:#EBD69F;--ink:#1F1A17;--soft:#4F4740;--line:#ECE4D6;--tint:#FBF8F2}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--rasp)}
+img{max-width:100%}
+.col{max-width:680px;margin:0 auto;padding:0 22px}
+.wide{max-width:1000px;margin:0 auto;padding:0 22px}
+.c{text-align:center}
+.sec{padding:64px 0}
+.tint{background:var(--tint)}
+.sec.col{padding:64px 22px}
+.h{font-family:'Montserrat',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(20px,2.6vw,26px);line-height:1.3;margin:0 0 18px}
+.serif{font-family:'Seriously Nostalgic',serif;font-weight:400}
+.acc{font-family:'Seriously Nostalgic',serif;font-style:italic;color:var(--gold)}
+p{margin:0 0 14px}
+.soft{color:var(--soft)}
+.btn{display:inline-block;background:var(--rasp);color:#fff;text-decoration:none;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:17px 38px;border-radius:6px;box-shadow:0 8px 22px rgba(194,24,91,.22)}
+.btn:hover{background:var(--rasp-d)}
+.cta{text-align:center;margin:30px 0 0}
+/* banner */
+.top{position:sticky;top:0;z-index:30;background:var(--rasp);color:#fff;text-align:center;padding:12px 14px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.55}
+.top b{color:#FFE9A8}
+.top .cd{font-variant-numeric:tabular-nums}
+/* hero */
+.kick{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;margin:34px 0 16px}
+.banner{position:relative;max-width:760px;margin:0 auto;aspect-ratio:16/9;overflow:hidden;background:#111}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.banner:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 85% at 50% 35%,rgba(0,0,0,0) 42%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.8) 100%)}
+.bt{position:absolute;left:0;right:0;bottom:16px;z-index:1;color:#fff}
+.bt .t1{font-family:'Seriously Nostalgic',serif;font-size:clamp(50px,9vw,104px);line-height:.9;margin:0}
+.bt .t1 i{color:var(--gold-l)}
+.bt .t2{display:flex;justify-content:space-between;padding:0 18px;margin-top:12px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l)}
+.lead{font-weight:700;font-size:clamp(18px,2.1vw,21px);line-height:1.5;margin:28px 0 22px}
+/* lists */
+.lines p{margin:0 0 16px}
+.know{list-style:none;padding:0;margin:0 0 22px}
+.know li{padding:3px 0}
+/* story */
+.story{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}
+.story img{width:100%;display:block;transform:scaleX(-1);border-radius:6px}
+/* inside */
+.inside{max-width:720px;margin:0 auto}
+.it{display:grid;grid-template-columns:40px 1fr;gap:16px;margin:0 0 30px}
+.chk{width:32px;height:32px;border:2.5px solid var(--ink);border-radius:5px;position:relative;margin-top:2px}
+.chk:after{content:"";position:absolute;left:9px;top:1px;width:9px;height:18px;border:solid var(--rasp);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.it h3{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:700;margin:0 0 6px}
+.it ul{margin:4px 0 12px;padding-left:20px}
+.it ul.plain{list-style:none;padding-left:0}
+.it li::marker{color:var(--rasp)}
+/* price */
+.price .p1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.25;color:var(--rasp);margin:0}
+.price .p2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(16px,2vw,19px);line-height:1.4;color:var(--gold);text-transform:uppercase;margin:14px 0 0}
+.price s{color:#9A9088;font-weight:600}
+.price .note{font-style:italic;font-size:15px;color:var(--soft);max-width:460px;margin:18px auto 0}
+/* case */
+.case{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
+.shot{display:block;width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(31,26,23,.08);background:#fff;margin:0 0 16px}
+.disc{font-size:13px;color:#7A7068;font-style:italic}
+/* mentor */
+.mentor{display:grid;grid-template-columns:1fr 280px;gap:36px;align-items:start}
+.mentor img{width:100%;border-radius:6px;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);margin:8px 0 26px}
+.stats div{text-align:center;padding:20px 8px}
+.stats .n{font-family:'Seriously Nostalgic',serif;font-size:clamp(34px,4.5vw,50px);line-height:1;color:var(--rasp)}
+.stats .l{font-family:'Montserrat',sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:8px;line-height:1.4}
+/* walls */
+.wall{columns:2;column-gap:20px;max-width:860px;margin:30px auto 0}
+.wall figure{break-inside:avoid;margin:0 0 20px}
+.wall figcaption{font-size:13px;font-weight:600;text-align:center;color:var(--soft);margin-top:-6px}
+/* meet cards */
+.meet{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:900px;margin:30px auto 0}
+.card{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;padding:24px 22px;border-radius:6px;color:#FBEFE6;background:radial-gradient(ellipse 80% 90% at 50% 45%,#9C2048 0%,#6E1331 55%,#3E0819 100%)}
+.card img{width:92px;height:92px;border-radius:50%;border:3px solid var(--gold-l);object-fit:cover}
+.card .nm{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:var(--gold-l);margin:0}
+.card .rs{font-family:'Seriously Nostalgic',serif;font-size:24px;line-height:1.15;margin:4px 0 8px;color:#fff}
+.card .q{font-size:14px;line-height:1.55;margin:0;color:#F3E2D6}
+.card .who{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-l);margin:8px 0 0;font-family:'Montserrat',sans-serif;font-weight:600}
+/* final */
+.final{position:relative;padding:90px 22px;background:#1a1512 url('/wealth-funnel/pen.jpg') center/cover no-repeat}
+.final:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(0,0,0,.05),rgba(0,0,0,.6))}
+.fbox{position:relative;max-width:520px;margin:0 auto;background:#fff;padding:36px 30px 0;text-align:center}
+.fbox .btn{transform:translateY(50%)}
+.fbox h2{font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:30px;line-height:1.15;margin:0 0 12px}
+footer{padding:26px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+@media (max-width:760px){.story,.case,.mentor{grid-template-columns:1fr}.mentor img{max-width:300px;margin:0 auto}.stats{grid-template-columns:repeat(2,1fr)}.wall{columns:1}.meet{grid-template-columns:1fr}.top{font-size:11px}.bt .t2 span:last-child{display:none}.bt .t2{justify-content:center}.btn{display:block}}
+</style>
+</head>
+<body>
+<div class="top">✦ You're in! Chosen &amp; Paid kicks off Monday, January 4, 2027 ✦</div>
+<main class="col c" style="padding-top:40px;padding-bottom:60px">
+<div class="banner" style="aspect-ratio:16/8"><img src="/wealth-funnel/hero-wide.jpg" alt="Lucinda Rae smiling"><div class="bt c"><p class="t1" style="font-size:clamp(44px,8vw,86px)">You're <i>in!</i></p></div></div>
+<p class="lead">Welcome to Chosen &amp; Paid. You said yes to yourself, and to your money.</p>
+<p class="soft">I'm so proud of you, and I can't wait to watch you get chosen and paid in 2027.</p>
+<h2 class="h" style="margin-top:40px">Your next 3 steps</h2>
+<div style="text-align:left;max-width:560px;margin:0 auto">
+<div class="it"><div class="chk"></div><div class="soft"><h3 style="color:var(--ink)">Check your email</h3><p>Your Stripe receipt is on its way. Within 24 hours, I'll send a personal welcome email with your Chosen &amp; Paid Toolkit and your call details. Can't find it? Peek in your promotions or spam folder.</p></div></div>
+<div class="it"><div class="chk"></div><div class="soft"><h3 style="color:var(--ink)">Book your kickoff call</h3><p>This is where we start your Premium Offer &amp; Brand Assessment, so you walk into January with a clear first step.</p><p><a class="btn" href="https://calendly.com/lucindarae/connect" style="margin-top:6px">Book my kickoff call</a></p></div></div>
+<div class="it"><div class="chk"></div><div class="soft"><h3 style="color:var(--ink)">Save the date</h3><p>We officially begin Monday, January 4, 2027. Start thinking about the one offer you most want to be known for this year.</p></div></div>
+</div>
+<p class="acc" style="font-size:28px;margin-top:30px">Here's to your golden year.<br>Love, Lucinda</p>
+<p class="soft" style="font-size:14px">Questions? Email me anytime at <a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a>.</p>
+</main>
+<footer><span class="serif" style="font-size:20px;color:var(--ink)">Chosen &amp; Paid</span><span>© 2027 Lucinda Rae Studio</span></footer>
+</body>
+</html>
