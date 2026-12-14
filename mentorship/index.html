@@ -68,7 +68,13 @@ p{margin:0 0 14px}
 /* price */
 .price .p1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.25;color:var(--rasp);margin:0}
 .price .p2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(16px,2vw,19px);line-height:1.4;color:var(--gold);text-transform:uppercase;margin:14px 0 0}
-.price s{color:#9A9088;font-weight:600}
+.price .p0{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#8A8078;margin:0 0 6px}
+.price .p0 s{color:#8A8078;text-decoration-color:var(--rasp);text-decoration-thickness:2px}
+.price .p1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.15;color:var(--rasp);margin:0}
+.save2{display:inline-block;margin:14px 0 0;background:linear-gradient(175deg,#F3DFA2 0%,#D9B866 45%,#B8913F 100%);color:#2A1A0E;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,22px);letter-spacing:.06em;text-transform:uppercase;padding:10px 22px;border-radius:4px;box-shadow:0 8px 20px rgba(184,145,63,.3)}
+.spots{font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--rasp);margin:18px 0 0}
+.price .p2 u{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+
 .price .note{font-style:italic;font-size:15px;color:var(--soft);max-width:460px;margin:18px auto 0}
 /* case */
 .case{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
@@ -227,8 +233,11 @@ footer a{color:var(--ink)}
 </div>
 
 <div class="col c price" id="join" style="margin-top:40px">
-<p class="p1">$5,000 founding price!<br><s>$15,000</s> · $10,000 savings</p>
-<p class="p2">Your 90-day Chosen &amp; Paid mentorship<br>kicks off January 4, 2027!</p>
+<p class="p0">Regular price <s>$15,000</s></p>
+<p class="p1">$5,000 founding price!</p>
+<p class="save2">You save $10,000</p>
+<p class="spots">Only <span class="spotsn">5</span> spots left!</p>
+<p class="p2">Your 90-day Chosen &amp; Paid mentorship<br>kicks off <u>January 4, 2027!</u></p>
 <p class="cta"><a class="btn" href="https://buy.stripe.com/8x2eVddr0gxyeN33MJeEo0a">Say no more, I'm in! Pay $5,000</a></p>
 <p style="font-size:15px;color:var(--soft);margin-top:18px">Have a question or need to talk something through first? <a href="https://calendly.com/lucindarae/connect">Book a clarity call</a>.</p>
 <p class="note">This is the difference between figuring it out alone and having a mentor at your fingertips, helping you see exactly what to do next.</p>
@@ -366,7 +375,7 @@ footer a{color:var(--ink)}
 (function(){
 var SPOTS_LEFT=5; // update as spots fill
 var end=new Date('2027-01-03T23:59:59-08:00').getTime();
-document.getElementById('spots').textContent=SPOTS_LEFT;
+document.getElementById('spots').textContent=SPOTS_LEFT;document.querySelectorAll('.spotsn').forEach(function(e){e.textContent=SPOTS_LEFT});
 function p(n){return (n<10?'0':'')+n}
 function t(){var ms=end-Date.now(),a=document.getElementById('cd');if(ms<=0){a.textContent='Founding enrollment has closed';return}
 a.textContent=Math.floor(ms/864e5)+'d '+p(Math.floor(ms%864e5/36e5))+'h '+p(Math.floor(ms%36e5/6e4))+'m '+p(Math.floor(ms%6e4/1e3))+'s left';}
