@@ -194,7 +194,7 @@ function reveal(name){
   $('rhero').style.background='radial-gradient(ellipse 75% 70% at 50% 45%,'+rgba(P[0],.42)+' 0%,'+rgba(P[1],.16)+' 45%,#0B0A09 100%)'; $('rhero').style.borderColor=rgba(P[1],.6);
   $('rstripe').innerHTML=r.cols.map(function(c){return '<i style="background:'+(c[2]||c[1])+'"></i>'}).join('');
   $('rimg').style.borderColor=P[3]; var rn=$('rname'); rn.style.background='linear-gradient(100deg,'+P[2]+','+P[3]+')'; rn.style.webkitBackgroundClip='text'; rn.style.backgroundClip='text'; rn.style.color='transparent'; rn.style.paddingRight='.08em';
-  $('rcta').href='/wealth-funnel?edition='+result+'&from=quiz';
+  $('rcta').href='/wealth-funnel?edition='+result+'&from=result';
   show('result');
 }
 var qp=new URLSearchParams(location.search); var rq=(qp.get('result')||'').toLowerCase();
