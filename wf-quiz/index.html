@@ -116,12 +116,14 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 <p id="rtag" class="hd" style="margin:0;font-size:26px;color:#F3EBDD"></p>
 <p id="rread" style="margin:0;font-size:17px;line-height:1.7;color:#D6CDBC"></p>
 <p id="rwho" style="margin:0;font-size:16px;line-height:1.6;color:#F3EBDD;border-left:2px solid #C9A15A;padding-left:16px"></p>
+<a id="rpdf" href="#" download style="align-self:flex-start;margin-top:4px;border:1px solid #C9A15A;color:#F5DC94;text-decoration:none;font-weight:600;font-size:12px;letter-spacing:.14em;padding:14px 20px">SAVE MY RESULTS (PDF) ↓</a>
 </div></div></div>
 <div style="border-top:1px solid #3A3328;padding-top:26px;display:flex;flex-direction:column;gap:16px">
 <p class="lbl" style="color:#C9A15A">Your suggested 2027 power palette</p>
 <p class="hd" style="margin:0;font-size:34px;color:#F3EBDD"><span class="acc" id="rpalname"></span></p>
 <div class="rpal" id="rpal"></div>
 <p id="rpsy" style="margin:0;font-size:17px;line-height:1.7;color:#D6CDBC"></p>
+<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin:6px 0"><img id="rscene" src="" alt="" style="flex:none;width:220px!important;max-width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid #C9A15A"><div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:8px"><p class="lbl" style="color:#C9A15A">Your brand moment</p><p class="hd" style="margin:0;font-size:24px;color:#F3EBDD">The picture your heart chose.</p><p style="margin:0;font-size:16px;line-height:1.65;color:#D6CDBC">This is the mood of your brand: the light, the textures and the colours that feel like you. Keep it close as you build your Pinterest board.</p></div></div>
 <p style="margin:0;font-size:16px;line-height:1.6;color:#F3EBDD;border-left:2px solid #FF1F8E;padding-left:16px">This palette is my suggestion, based on colour psychology. When we work together, we keep what lights you up and customise the rest so your brand feels unmistakably like you.</p>
 </div>
 <div style="border-top:1px solid #3A3328;padding-top:26px;display:flex;flex-direction:column;gap:14px">
@@ -137,7 +139,7 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 <div id="rpin" class="pins"></div>
 </div>
 <div style="border-top:1px solid #3A3328;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
-<p style="margin:0;font-size:15px;line-height:1.6;color:#B8AE9C">Want me to coach you while you build it? <a href="/chosen-and-paid" style="color:#F5DC94">Meet Chosen &amp; Paid →</a></p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#B8AE9C">Want me to build it and coach you while you fill it? <a href="/wealth-funnel#offers" style="color:#F5DC94">See my Wealth Funnel options →</a></p>
 <button id="again" style="background:none;border:none;color:#8F877A;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;min-height:44px">Take it again</button>
 </div>
 </div>
@@ -187,7 +189,7 @@ function reveal(name){
   var r=R[result];
   $('rimg').src=r.img; $('rimg').style.transform=''; $('rimg').alt=r.name+' archetype'; $('rname').textContent=r.name; $('rarch').textContent=r.arch;
   $('rfor').textContent=name?(name+', your Wealth Funnel personality is'):'Your Wealth Funnel personality is';
-  $('rtag').textContent=r.tag; $('rread').textContent=r.read; $('rwho').textContent=r.who.replace('Choose her if','She is for you if');
+  $('rtag').textContent=r.tag; $('rpdf').href='/wealth-funnel/guides/'+result+'-brand-guide.pdf'; $('rpdf').setAttribute('download','My-'+r.name.replace(/^The /,'')+'-Brand-Guide.pdf'); var sc=Q[1].o.filter(function(o){return o[0]===result})[0]; if(sc){$('rscene').src=sc[1]; $('rscene').alt=sc[2];} $('rread').textContent=r.read; $('rwho').textContent=r.who.replace('Choose her if','She is for you if');
   $('rfeel').innerHTML=r.feel.map(function(f){return '<p style="margin:0">✦ '+f+'</p>'}).join('');
   $('rpalname').textContent=r.pal; $('rpalname2').textContent=r.pal; $('rpsy').textContent=r.psy; $('rpal').innerHTML=r.cols.map(function(c){return '<div><i style="background:'+(c[2]||c[1])+'"></i><span>'+c[0]+'<br>'+c[1]+'</span></div>'}).join(''); $('rpin').innerHTML=r.pin.map(function(w){return '<a href="https://www.pinterest.com/search/pins/?q='+encodeURIComponent(w)+'" target="_blank" rel="noopener">'+w+' ↗</a>'}).join('');
   var P=r.pop; function rgba(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
