@@ -35,18 +35,19 @@ a{color:inherit}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,31,142,.7)}70%{box-shadow:0 0 0 12px rgba(255,31,142,0)}100%{box-shadow:0 0 0 0 rgba(255,31,142,0)}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:64px 0 34px;text-align:center}
+.hero{position:relative;padding:44px 0 10px;text-align:center}
+body{overflow-x:hidden}
 .hero .g{position:absolute;pointer-events:none;filter:blur(80px);mix-blend-mode:screen;opacity:.75}
-.hero .g1{left:50%;top:-140px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(190,30,72,.75),rgba(122,15,42,.35) 55%,rgba(122,15,42,0));border-radius:58% 42% 55% 45%/48% 52% 48% 52%}
+.hero .g1{left:50%;top:-30px;width:min(900px,100vw);height:440px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(190,30,72,.75),rgba(122,15,42,.35) 55%,rgba(122,15,42,0));border-radius:58% 42% 55% 45%/48% 52% 48% 52%}
 .hero .in{position:relative}
-.hero h1{font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:clamp(38px,5.6vw,74px);line-height:1.04;letter-spacing:-.03em;margin:18px auto 18px;max-width:980px}
-.hero .sub{max-width:720px;margin:0 auto;color:#D6CDBC;font-size:clamp(16px,1.6vw,19px)}
+.hero h1{font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:clamp(36px,4.6vw,62px);line-height:1.04;letter-spacing:-.03em;margin:12px auto 12px;max-width:980px}
+.hero .sub{max-width:640px;margin:0 auto;color:#CFC5B3;font-size:clamp(15px,1.3vw,16.5px);line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 0}
 .chips span{border:1px solid #3A3328;background:rgba(20,17,14,.7);padding:9px 16px;font-size:13px;color:#E8DFCF}
 .chips span b{color:#E2C27E;font-weight:600}
 
 /* player */
-.player{position:relative;max-width:1100px;margin:26px auto 0;background:#000;box-shadow:0 0 0 1px #3A3328,0 30px 80px rgba(0,0,0,.6),0 0 120px rgba(190,30,72,.18)}
+.player{position:relative;z-index:1;max-width:1100px;margin:22px auto 0;background:#000;box-shadow:0 0 0 1px #3A3328,0 30px 80px rgba(0,0,0,.6),0 0 120px rgba(190,30,72,.18)}
 .player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .playcover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(11,10,9,.05),rgba(11,10,9,.35));border:0;cursor:pointer;padding:0;color:#fff}
 .playcover .pb{display:inline-flex;align-items:center;gap:14px;background:#FF1F8E;color:#fff;font:700 14px/1 Inter,sans-serif;letter-spacing:.16em;padding:22px 30px;box-shadow:0 10px 40px rgba(255,31,142,.45)}
@@ -100,7 +101,7 @@ a{color:inherit}
 #offer .alt a{color:#E2C27E}
 
 /* toast + sticky */
-.toast{position:fixed;right:20px;bottom:20px;z-index:40;max-width:340px;display:flex;gap:14px;align-items:center;background:#14110E;border:1px solid #C9A15A;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast{position:fixed;right:20px;bottom:20px;z-index:40;max-width:340px;display:flex;gap:14px;align-items:center;background:#14110E;border:1px solid #C9A15A;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(calc(100% + 140px));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .toast.on{transform:none}
 .toast img{width:54px;height:68px;object-fit:cover}
 .toast p{margin:0;font-size:14px;line-height:1.4}
@@ -130,6 +131,14 @@ h2.big{font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:clamp(3
 .shift h3{margin:0 0 4px;font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:26px}
 .shift p{margin:0;font-size:15px;color:#B8AE9C}
 
+/* invitation */
+.inv{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.parts{margin:0;padding:0 0 0 22px;color:#4A4238;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.parts b{color:#1A1714}
+.inv .card{background:#FFFDF8;padding:34px;box-shadow:0 24px 60px rgba(60,30,10,.16);transform:rotate(-1deg);border:1px solid #E7DCC8}
+#script{margin:0 0 12px;font-size:19px;line-height:1.65;color:#1A1714}
+.swap{margin:0 0 18px;font-family:'Seriously Nostalgic',serif;font-style:italic;color:#9E1B3C;font-size:18px}
+@media (max-width:860px){.inv{grid-template-columns:1fr;gap:32px}.inv .card{padding:24px}}
 /* workbook band */
 .paper{background:#F3EBDD;color:#1A1714}
 .wb{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
@@ -169,10 +178,9 @@ footer a{color:#C9A15A}
 <section class="hero">
   <div class="g g1" aria-hidden="true"></div>
   <div class="wrap in">
-    <p class="lbl">Free masterclass replay · 28 minutes</p>
-    <h1>Get seen, trusted and <span class="acc">chosen</span>, and paid beautifully for your gifts.</h1>
+    <p class="lbl">Free replay · 28 minutes · Workbook included</p>
+    <h1>The $15K YES <span class="acc">Offer Masterclass</span></h1>
     <p class="sub">The 3 shifts behind my client's $15K yes the week her new site launched. Find your brand archetype, price your offer with confidence, and leave with an invitation you can send today.</p>
-    <div class="chips"><span><b>✦</b> No big audience needed</span><span><b>✦</b> No pushy launch</span><span><b>✦</b> Free workbook included</span></div>
   </div>
 </section>
 
@@ -198,6 +206,7 @@ footer a{color:#C9A15A}
     <div class="btnrow">
       <a class="goldbtn" href="/wealth-funnel/yes-lab-worksheet.pdf" download="The-15K-YES-Workbook.pdf">DOWNLOAD YOUR WORKBOOK (PDF) ↓</a>
       <a class="ghost" href="/wf-quiz">TAKE THE ARCHETYPE QUIZ →</a>
+      <a class="ghost" id="early" href="#offer" style="border-color:#FF1F8E;color:#FF7DBE">READY NOW? SEE THE OFFER ↓</a>
     </div>
   </div>
 
@@ -224,6 +233,24 @@ footer a{color:#C9A15A}
     </div>
   </section>
 </div>
+
+<section class="sec paper" id="invite" style="padding:80px 0">
+  <div class="wrap inv">
+    <div>
+      <p class="lbl" style="color:#9E1B3C">Your invitation script</p>
+      <h2 class="big" style="color:#1A1714">Send this <span class="acc" style="color:#9E1B3C">today.</span></h2>
+      <p style="color:#4A4238;margin:0 0 20px">Women say yes to a personal invitation that feels like a gift. Ten beautiful invitations can fill your January.</p>
+      <p class="lbl" style="color:#9E1B3C;margin-bottom:10px">The 4 parts of a beautiful invitation</p>
+      <ol class="parts"><li><b>Something real</b> · why she's on your mind</li><li><b>What you created</b> · your offer, in one line</li><li><b>Her result</b> · where she'll be by the end</li><li><b>A gentle ask</b> · "Would you love to hear more?"</li></ol>
+    </div>
+    <div class="card">
+      <p class="lbl" style="color:#9E1B3C;margin-bottom:14px">Here's one I'd send</p>
+      <p id="script">Hi [Name]! I was thinking of you this week. I just created a [90-day program] for [healers] who are ready to [raise their prices and fill their calendars with women who say yes]. By the end, you'd have [a premium offer you're proud of and your first clients signed]. Would you love to hear more? 💜</p>
+      <p class="swap">Swap in your offer, your person and your result.</p>
+      <button class="pink" id="copyScript" style="border:0;cursor:pointer;width:100%">COPY THE SCRIPT</button>
+    </div>
+  </div>
+</section>
 
 <section class="sec">
   <div class="wrap cols">
@@ -313,6 +340,7 @@ footer a{color:#C9A15A}
     sticky.classList.add('on'); set('yr_offer','1');
   }
   if(get('yr_offer')==='1') showOffer(false);
+  document.getElementById('early').addEventListener('click',function(){ showOffer(true); });
 
   function start(){ cover.hidden=true; resume.hidden=true; v.controls=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
   cover.addEventListener('click',start);
@@ -339,6 +367,13 @@ footer a{color:#C9A15A}
   });
   v.addEventListener('ended',function(){ endcard.hidden=false; showOffer(true); set('yr_pos','0'); });
   document.getElementById('replayAgain').addEventListener('click',function(){ endcard.hidden=true; v.currentTime=0; v.play(); });
+  var cb=document.getElementById('copyScript');
+  cb.addEventListener('click',function(){
+    var txt=document.getElementById('script').textContent;
+    function done(){ cb.textContent='COPIED ✦'; setTimeout(function(){cb.textContent='COPY THE SCRIPT'},2200); }
+    try{ navigator.clipboard.writeText(txt).then(done,function(){ fallback(); }); }catch(e){ fallback(); }
+    function fallback(){ var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy')}catch(e){} document.body.removeChild(t); done(); }
+  });
   v.addEventListener('play',function(){ endcard.hidden=true; cover.hidden=true; resume.hidden=true; v.controls=true; });
 })();
 </script>
