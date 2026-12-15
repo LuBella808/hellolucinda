@@ -1,0 +1,11 @@
+{
+  "name": "hellolucinda",
+  "private": true,
+  "type": "module",
+  "description": "Static site + a few Vercel Functions in /api for the Stripe + Supabase funnel",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "stripe": "^23.3.0"
+  }
+}

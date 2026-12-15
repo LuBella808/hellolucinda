@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Member library | Lucinda Rae</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Instrument+Serif:ital@0;1&amp;family=Red+Hat+Display:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--mag:#C8106A;--ink:#1c1416;--plum:#4a3b40;--muted:#6b5f63;--cream:#FBF7F1;--sand:#efe6dc;--gold:#b8862f;--goldl:#f3e2a6;--blush:#fdf1f6}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#fff 0%,var(--cream) 50%,#EEE2D4 100%) fixed;color:var(--ink);font:17px/1.6 'Red Hat Display',system-ui,sans-serif;min-height:100vh}
+a{color:var(--mag)}
+.top{background:var(--ink);color:#fff;text-align:center;padding:12px 16px;font:700 13px Montserrat,sans-serif;letter-spacing:.14em}
+.top b{color:var(--goldl)}
+.w{max-width:760px;margin:0 auto;padding:48px 20px 70px}
+.brand{text-align:center;font:800 12px Montserrat,sans-serif;letter-spacing:.32em;color:#7a4e16;margin-bottom:18px}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(42px,6vw,72px);line-height:1;letter-spacing:-.02em;margin:0 0 16px;text-align:center}
+h1 i{color:var(--mag)}
+h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:32px;margin:0 0 6px}
+.lead{text-align:center;color:var(--plum);font-size:19px;max-width:580px;margin:0 auto 30px}
+.card{background:#fff;border-radius:24px;padding:clamp(22px,4vw,36px);box-shadow:0 24px 60px -30px rgba(28,20,22,.4);border:1.5px solid var(--goldl);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--mag);color:#fff;text-decoration:none;font:800 14px Montserrat,sans-serif;letter-spacing:.06em;border:0;cursor:pointer}
+.btn:hover{background:#a90d59}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+label{display:block;font:800 12px Montserrat,sans-serif;letter-spacing:.14em;margin:0 0 6px}
+input[type=email],input[type=text]{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:1.5px solid var(--sand);background:var(--cream);margin-bottom:14px}
+input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.muted{color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+.prod{display:flex;flex-direction:column;gap:10px}
+.prod h2 small{display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.18em;color:var(--gold);margin-bottom:6px}
+.files{display:grid;gap:10px;margin-top:6px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:var(--cream);border:1px solid var(--sand)}
+.file span{font-weight:700;word-break:break-word}
+.file .btn{min-height:42px;padding:10px 18px;font-size:12px}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+[hidden]{display:none!important}
+.note{background:var(--blush);border-radius:14px;padding:12px 16px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="top">✦ MEMBER LIBRARY ✦ <b>LUCINDA RAE</b> ✦</div>
+<main class="w">
+  <div class="brand">LUCINDA RAE</div>
+
+  <!-- Logged out: ask for email, Supabase emails a magic login link -->
+  <section id="login" hidden>
+    <h1>Welcome <i>back.</i></h1>
+    <p class="lead">Enter the email you used at checkout and we'll send you a login link. No password needed.</p>
+    <form class="card" id="login-form">
+      <label for="email">YOUR EMAIL</label>
+      <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      <button class="btn" style="width:100%" type="submit">EMAIL ME MY LOGIN LINK</button>
+      <p id="login-msg" class="note" hidden></p>
+    </form>
+  </section>
+
+  <!-- Logged in: show the products this buyer owns -->
+  <section id="library" hidden>
+    <div class="bar2">
+      <div><h1 style="text-align:left;margin:0">Your <i>library</i></h1><p class="muted" id="who" style="margin:4px 0 0"></p></div>
+      <button class="btn ghost" id="logout" type="button">LOG OUT</button>
+    </div>
+    <div id="products"></div>
+  </section>
+
+  <p id="loading" class="lead">Opening your library…</p>
+</main>
+<footer>Questions? Email <a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a> · © Lucinda Rae</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const $ = (id) => document.getElementById(id);
+const cfg = await fetch('/api/config').then((r) => r.json());
+const supabase = createClient(cfg.supabaseUrl, cfg.supabaseKey);
+
+let currentUser; // only redraw when someone logs in or out
+async function show(session) {
+  const id = session?.user?.id || null;
+  if (id === currentUser) return;
+  currentUser = id;
+  $('loading').hidden = true;
+  $('login').hidden = !!session;
+  $('library').hidden = !session;
+  if (session) await loadLibrary(session.user.email);
+}
+
+async function loadLibrary(email) {
+  $('who').textContent = 'Logged in as ' + email;
+  const box = $('products');
+  // Row Level Security makes sure this only returns this buyer's own purchases.
+  const { data: purchases, error } = await supabase.from('purchases').select('product, created_at').order('created_at');
+  if (error) { box.innerHTML = '<div class="card">We could not load your library. Please refresh.</div>'; return; }
+  if (!purchases.length) {
+    box.innerHTML = '<div class="card"><h2>Nothing here yet</h2><p>We could not find a purchase for this email. If you just checked out, give it a minute and refresh. Used a different email at checkout? Log out and use that one.</p></div>';
+    return;
+  }
+  box.innerHTML = '';
+  for (const { product } of purchases) {
+    const card = document.createElement('div');
+    card.className = 'card prod';
+    const name = cfg.products[product]?.name || product;
+    card.innerHTML = `<h2><small>YOURS</small>${name}</h2><div class="files"><p class="muted">Loading files…</p></div>`;
+    box.appendChild(card);
+    const files = card.querySelector('.files');
+    const { data: list } = await supabase.storage.from('products').list(product, { sortBy: { column: 'name', order: 'asc' } });
+    const real = (list || []).filter((f) => f.id && !f.name.startsWith('.'));
+    files.innerHTML = real.length ? '' : '<p class="muted">Your files are being added. Check back soon.</p>';
+    for (const f of real) {
+      const row = document.createElement('div');
+      row.className = 'file';
+      row.innerHTML = '<span></span><button class="btn" type="button">DOWNLOAD</button>';
+      row.querySelector('span').textContent = f.name;
+      row.querySelector('button').onclick = async () => {
+        // A private link that works for 60 seconds, so files can't be shared around.
+        const { data, error } = await supabase.storage.from('products').createSignedUrl(`${product}/${f.name}`, 60, { download: true });
+        if (error) return alert('Download failed. Please refresh and try again.');
+        location.href = data.signedUrl;
+      };
+      files.appendChild(row);
+    }
+  }
+}
+
+$('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('login-msg');
+  const { error } = await supabase.auth.signInWithOtp({
+    email: $('email').value.trim(),
+    options: { emailRedirectTo: location.origin + '/members', shouldCreateUser: false },
+  });
+  msg.hidden = false;
+  msg.textContent = error
+    ? "We couldn't send a link to that email. Use the email from your receipt, or contact us below."
+    : 'Check your inbox! Your login link is on its way (peek in spam too).';
+});
+
+$('logout').onclick = () => supabase.auth.signOut();
+// Fires once on page load (logged in or not), and again on log in / log out.
+supabase.auth.onAuthStateChange((_event, session) => setTimeout(() => show(session), 0));
+</script>
+</body>
+</html>
