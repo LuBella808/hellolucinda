@@ -30,12 +30,13 @@ a{color:inherit}
 /* top strip */
 .strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid #2E2A22;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 .strip .brand{color:#E2C27E}
-.live{display:inline-flex;align-items:center;gap:10px;color:#F3EBDD}
+.live{display:inline-flex;align-items:center;gap:9px;color:#F3EBDD;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(255,31,142,.55);background:rgba(255,31,142,.1);padding:7px 13px;border-radius:999px}
+.kick{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:0}
 .live i{width:9px;height:9px;border-radius:50%;background:#FF1F8E;box-shadow:0 0 0 0 rgba(255,31,142,.7);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,31,142,.7)}70%{box-shadow:0 0 0 12px rgba(255,31,142,0)}100%{box-shadow:0 0 0 0 rgba(255,31,142,0)}}
 
 /* hero */
-.hero{position:relative;padding:44px 0 10px;text-align:center}
+.hero{position:relative;padding:34px 0 8px;text-align:center}
 body{overflow-x:hidden}
 .hero .g{position:absolute;pointer-events:none;filter:blur(80px);mix-blend-mode:screen;opacity:.75}
 .hero .g1{left:50%;top:-30px;width:min(900px,100vw);height:440px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(190,30,72,.75),rgba(122,15,42,.35) 55%,rgba(122,15,42,0));border-radius:58% 42% 55% 45%/48% 52% 48% 52%}
@@ -170,15 +171,11 @@ footer a{color:#C9A15A}
 </head>
 <body>
 
-<div class="strip">
-  <span class="brand">The $15K YES Offer Masterclass</span>
-  <span class="live"><i></i>Replay now showing</span>
-</div>
 
 <section class="hero">
   <div class="g g1" aria-hidden="true"></div>
   <div class="wrap in">
-    <p class="lbl">Free replay · 28 minutes · Workbook included</p>
+    <p class="kick"><span class="live"><i></i>Replay now showing</span><span class="lbl">Free · 28 minutes · Workbook included</span></p>
     <h1>The $15K YES <span class="acc">Offer Masterclass</span></h1>
     <p class="sub">The 3 shifts behind my client's $15K yes the week her new site launched. Find your brand archetype, price your offer with confidence, and leave with an invitation you can send today.</p>
   </div>
@@ -195,7 +192,7 @@ footer a{color:#C9A15A}
       <p class="lbl">Feeling that yes in your body?</p>
       <h3>Claim your <span class="acc">spot.</span></h3>
       <p class="ec-sub">Your Wealth Funnel + 3 months of 1:1 coaching · $5,000 founding price · only 5 spots</p>
-      <div class="ec-btns"><a class="pink" href="https://buy.stripe.com/3cI5kDdr03KMfR7fvreEo0f">YES! FUNNEL + COACHING · $5,000</a><a class="goldbtn" href="/wealth-funnel/yes-lab-worksheet.pdf" download="The-15K-YES-Workbook.pdf" target="_blank" rel="noopener">GET THE WORKBOOK (PDF) ↓</a></div>
+      <div class="ec-btns"><a class="pink" href="https://buy.stripe.com/3cI5kDdr03KMfR7fvreEo0f" target="_blank" rel="noopener">YES! FUNNEL + COACHING · $5,000</a><a class="goldbtn" href="/wealth-funnel/yes-lab-worksheet.pdf" download="The-15K-YES-Workbook.pdf" target="_blank" rel="noopener">GET THE WORKBOOK (PDF) ↓</a></div>
       <button class="ec-again" id="replayAgain">↺ Watch again</button>
     </div>
     <a class="slidebtn" id="slidebtn" href="/wealth-funnel#offers" target="_blank" rel="noopener">Claim your spot ✦ hellolucinda.com/wealth-funnel</a>
@@ -228,7 +225,7 @@ footer a{color:#C9A15A}
       <p class="was">Agency value <s>$16,850</s></p>
       <p class="price">$5,000</p>
       <p class="fine">Founding rate · Only 5 spots · Closes December 31</p>
-      <a class="pink" href="https://buy.stripe.com/3cI5kDdr03KMfR7fvreEo0f">YES! FUNNEL + COACHING · $5,000</a>
+      <a class="pink" href="https://buy.stripe.com/3cI5kDdr03KMfR7fvreEo0f" target="_blank" rel="noopener">YES! FUNNEL + COACHING · $5,000</a>
       <p class="alt">Want just the done-for-you funnel? <a href="/wealth-funnel#offers" target="_blank" rel="noopener">See both options →</a></p>
     </div>
   </section>
