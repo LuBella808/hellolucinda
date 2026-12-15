@@ -137,6 +137,8 @@ h2.big{font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:clamp(3
 .shift h3{margin:0 0 4px;font-family:'Seriously Nostalgic',serif;font-weight:400;font-size:26px}
 .shift p{margin:0;font-size:15px;color:#B8AE9C}
 
+.plays{max-width:760px}
+.plays .chap{margin-top:26px}
 /* invitation */
 .inv{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
 .parts{margin:0;padding:0 0 0 22px;color:#4A4238;display:flex;flex-direction:column;gap:6px;font-size:16px}
@@ -180,7 +182,7 @@ footer a{color:#C9A15A}
 <section class="hero">
   <div class="g g1" aria-hidden="true"></div>
   <div class="wrap in">
-    <p class="kick"><span class="live"><i></i>Replay now showing</span><span class="lbl">Free · 28 minutes · Workbook included</span></p>
+    <p class="kick"><span class="live"><i></i>Replay now available</span><span class="lbl">Free · 28 minutes</span></p>
     <h1>The $15K YES <span class="acc">Offer Masterclass</span></h1>
     <p class="sub">The 3 shifts behind my client's $15K yes the week her new site launched. Find your brand archetype, price your offer with confidence, and leave with an invitation you can send today.</p>
   </div>
@@ -236,36 +238,10 @@ footer a{color:#C9A15A}
   </section>
 </div>
 
-<section class="sec paper" id="invite" style="padding:80px 0">
-  <div class="wrap inv">
-    <div>
-      <p class="lbl" style="color:#9E1B3C">Your invitation script</p>
-      <h2 class="big" style="color:#1A1714">Send this <span class="acc" style="color:#9E1B3C">today.</span></h2>
-      <p style="color:#4A4238;margin:0 0 20px">Women say yes to a personal invitation that feels like a gift. Ten beautiful invitations can fill your January.</p>
-      <p class="lbl" style="color:#9E1B3C;margin-bottom:10px">The 4 parts of a beautiful invitation</p>
-      <ol class="parts"><li><b>Something real</b> · why she's on your mind</li><li><b>What you created</b> · your offer, in one line</li><li><b>Her result</b> · where she'll be by the end</li><li><b>A gentle ask</b> · "Would you love to hear more?"</li></ol>
-    </div>
-    <div class="card">
-      <p class="lbl" style="color:#9E1B3C;margin-bottom:14px">Here's one I'd send</p>
-      <p id="script">Hi [Name]! I was thinking of you this week. I just created a [90-day program] for [healers] who are ready to [raise their prices and fill their calendars with women who say yes]. By the end, you'd have [a premium offer you're proud of and your first clients signed]. Would you love to hear more? 💜</p>
-      <p class="swap">Swap in your offer, your person and your result.</p>
-      <button class="pink" id="copyScript" style="border:0;cursor:pointer;width:100%">COPY THE SCRIPT</button>
-    </div>
-  </div>
-</section>
-
 <section class="sec">
-  <div class="wrap cols">
-    <div>
-      <p class="lbl">Inside the masterclass</p>
-      <h2 class="big">Three shifts. <span class="acc">One golden thread.</span></h2>
-      <p style="color:#B8AE9C;margin:0">Tap any moment to jump right to it.</p>
-      <div class="shifts">
-        <div class="shift"><span class="n">1</span><div><h3>Seen</h3><p>A brand made from your essence, so the right woman stops mid-scroll and feels it.</p></div></div>
-        <div class="shift"><span class="n">2</span><div><h3>Trusted</h3><p>An offer so clear she understands it in one breath, at a price that matches the change you create.</p></div></div>
-        <div class="shift"><span class="n">3</span><div><h3>Chosen</h3><p>A personal invitation that feels like a gift, so saying yes feels easy and exciting.</p></div></div>
-      </div>
-    </div>
+  <div class="wrap plays">
+    <p class="lbl">What plays</p>
+    <h2 class="big">Tap any moment <span class="acc">to jump in.</span></h2>
     <ol class="chap" id="chap">
       <li><button data-t="0"><time>0:00</time>Welcome to the masterclass</button></li>
       <li><button data-t="94"><time>1:34</time>What you'll walk away with</button></li>
@@ -283,17 +259,6 @@ footer a{color:#C9A15A}
       <li><button data-t="1650"><time>27:30</time>Claim your spot</button></li>
     </ol>
   </div>
-</section>
-
-<section class="sec paper">
-  <div class="wrap wb">
-    <img src="/wealth-funnel/yes-lab-worksheet-cover.jpg" alt="The $15K YES workbook cover" loading="lazy">
-    <div class="t">
-      <p class="lbl" style="color:#9E1B3C">Your free workbook</p>
-      <h2 class="big">Do the steps <span class="acc" style="color:#9E1B3C">while you watch.</span></h2>
-      <p>Name your offer, set your price, find your first ten and write your invitation. Five simple steps, one page each, plus the 7 brand archetypes.</p>
-      <a class="pink" style="display:inline-block;margin:0" href="/wealth-funnel/yes-lab-worksheet.pdf" download="The-15K-YES-Workbook.pdf" target="_blank" rel="noopener">DOWNLOAD THE WORKBOOK (PDF) ↓</a>
-    </div>
   </div>
 </section>
 
@@ -305,7 +270,8 @@ footer a{color:#C9A15A}
       <h2 class="big">Hi, I'm <span class="acc">Lucinda.</span></h2>
       <p>I've spent 24 years building brands, more than 300 of them, for women who were made to be seen. I'm the author of the #1 international bestseller <em>Holy Hot Visibility</em> and an award-winning artist.</p>
       <p>When a woman's brand finally matches her magic, saying yes to her gets easy. That's what this masterclass is about.</p>
-      <div class="btnrow" style="margin-top:22px"><a class="ghost" href="/wealth-funnel#offers" target="_blank" rel="noopener">SEE MY WEALTH FUNNEL OPTIONS →</a></div>
+      <p>Want to talk it through first? Let's have a 20-minute discovery call. Just email me and we'll find a time.</p>
+      <div class="btnrow" style="margin-top:22px"><a class="pink" style="margin:0" href="/wealth-funnel#offers" target="_blank" rel="noopener">SEE MY WEALTH FUNNEL OPTIONS</a><a class="ghost" href="mailto:lucinda@hellolucinda.com?subject=Discovery%20call%20after%20the%20%2415K%20YES%20masterclass">BOOK A DISCOVERY CALL →</a></div>
     </div>
   </div>
 </section>
@@ -369,13 +335,6 @@ footer a{color:#C9A15A}
   });
   v.addEventListener('ended',function(){ endcard.hidden=false; showOffer(true); set('yr_pos','0'); });
   document.getElementById('replayAgain').addEventListener('click',function(){ endcard.hidden=true; v.currentTime=0; v.play(); });
-  var cb=document.getElementById('copyScript');
-  cb.addEventListener('click',function(){
-    var txt=document.getElementById('script').textContent;
-    function done(){ cb.textContent='COPIED ✦'; setTimeout(function(){cb.textContent='COPY THE SCRIPT'},2200); }
-    try{ navigator.clipboard.writeText(txt).then(done,function(){ fallback(); }); }catch(e){ fallback(); }
-    function fallback(){ var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy')}catch(e){} document.body.removeChild(t); done(); }
-  });
   v.addEventListener('play',function(){ endcard.hidden=true; cover.hidden=true; resume.hidden=true; v.controls=true; });
 })();
 </script>
