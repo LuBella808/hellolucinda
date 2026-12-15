@@ -106,6 +106,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 @keyframes agdrift2{0%{transform:translate(0,0) rotate(0deg) scale(1.05)}100%{transform:translate(-8%,-5%) rotate(-30deg) scale(.92)}}
 @media (prefers-reduced-motion:reduce){.artglow .ag{animation:none}}
 </style>
+<style>
+.tealglow .ag,.wineglow .ag{position:absolute;pointer-events:none;z-index:0;filter:blur(70px);mix-blend-mode:screen;will-change:transform}
+.tealglow>div:not(.ag),.wineglow>div:not(.ag){z-index:1}
+.tealglow .tg1{left:2%;top:14%;width:min(620px,85vw);height:min(560px,75vw);background:radial-gradient(closest-side,rgba(24,200,190,.7),rgba(0,128,128,.35) 58%,rgba(0,128,128,0));border-radius:55% 45% 61% 39% / 47% 58% 42% 53%;animation:agdrift1 20s ease-in-out infinite alternate}
+.tealglow .tg2{left:22%;top:40%;width:min(380px,55vw);height:min(340px,48vw);background:radial-gradient(closest-side,rgba(80,230,210,.55),rgba(20,160,160,.2) 60%,rgba(20,160,160,0));border-radius:40% 60% 45% 55% / 62% 38% 62% 38%;animation:agdrift2 24s ease-in-out infinite alternate}
+.wineglow .wg1{left:calc(68% - min(480px,48vw));top:calc(56% - 400px);width:min(960px,96vw);height:800px;background:radial-gradient(closest-side,rgba(215,35,85,.95),rgba(150,20,55,.6) 52%,rgba(122,15,42,0));border-radius:60% 40% 55% 45% / 44% 56% 44% 56%;animation:agdrift1 22s ease-in-out infinite alternate}
+.wineglow .wg2{left:8%;top:48%;width:min(520px,70vw);height:min(420px,60vw);background:radial-gradient(closest-side,rgba(150,20,55,.5),rgba(94,15,31,.2) 60%,rgba(94,15,31,0));border-radius:42% 58% 36% 64% / 57% 43% 57% 43%;animation:agdrift2 27s ease-in-out infinite alternate-reverse}
+@media (max-width:700px){.wineglow .wg1{left:-20%;top:auto;bottom:10%;width:140vw;height:900px}.tealglow .tg1{top:4%}}
+@media (prefers-reduced-motion:reduce){.tealglow .ag,.wineglow .ag{animation:none}}
+</style>
 </head>
 <body>
 <style>@media (max-width:700px){#qmCard{flex-direction:column !important}#qmImg{max-height:300px !important;flex:none !important;width:100%}}</style><div id="qmodal" role="dialog" aria-modal="true" aria-labelledby="qmName" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(6,5,4,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;box-sizing:border-box;overflow-y:auto">
@@ -177,7 +187,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 <img loading="lazy" decoding="async" src="/wealth-funnel/still.jpg" alt="Handmade paper with a lipstick kiss and gold leaf beside an espresso" style="display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover">
 
 <!-- MANIFESTO -->
-<section class="sec" style="position: relative; overflow: hidden; padding: 160px 40px">
+<section class="sec tealglow" style="position: relative; overflow: hidden; padding: 160px 40px">
+<div class="ag tg1" aria-hidden="true"></div><div class="ag tg2" aria-hidden="true"></div>
 <img loading="lazy" decoding="async" class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="left: -160px; bottom: -80px; width: 820px">
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
 <img loading="lazy" decoding="async" src="/wealth-funnel/peony.jpg" alt="Lucinda holding a peony with her eyes closed" style="flex: 1 1 340px; min-width: 0; max-width: 460px; aspect-ratio: 3 / 4; object-fit: cover">
@@ -551,7 +562,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 <img loading="lazy" decoding="async" src="/wealth-funnel/pen.jpg" alt="A gold fountain pen on printed page proofs beside a coupe of champagne" style="display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover">
 
 <!-- PATHS -->
-<section class="sec" id="offers" style="position: relative; overflow: hidden; padding: 150px 40px">
+<section class="sec wineglow" id="offers" style="position: relative; overflow: hidden; padding: 150px 40px">
+<div class="ag wg1" aria-hidden="true"></div><div class="ag wg2" aria-hidden="true"></div>
 <img loading="lazy" decoding="async" class="wm" src="/wealth-funnel/wf-monogram.png" alt="" style="left: 50%; top: 40px; transform: translateX(-50%); width: 900px; opacity: .05">
 <div style="position: relative; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center">
