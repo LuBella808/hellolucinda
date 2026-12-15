@@ -97,6 +97,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 @keyframes goldsheen{0%{left:-60%}55%{left:130%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.goldbtn::after{animation:none;display:none}}
 </style>
+<style>
+.artglow .ag{position:absolute;pointer-events:none;z-index:0;filter:blur(70px);mix-blend-mode:screen;will-change:transform}
+.artglow .ag1{left:-6%;top:4%;width:min(760px,80vw);height:min(560px,60vw);background:radial-gradient(closest-side,rgba(120,60,255,.85),rgba(75,43,255,.45) 55%,rgba(75,43,255,0));border-radius:58% 42% 63% 37% / 45% 55% 45% 55%;animation:agdrift1 18s ease-in-out infinite alternate}
+.artglow .ag2{left:14%;top:22%;width:min(520px,60vw);height:min(420px,48vw);background:radial-gradient(closest-side,rgba(190,90,255,.8),rgba(155,77,255,.35) 60%,rgba(155,77,255,0));border-radius:41% 59% 38% 62% / 60% 40% 60% 40%;animation:agdrift2 22s ease-in-out infinite alternate}
+.artglow .ag3{right:-10%;bottom:-8%;width:min(600px,70vw);height:min(480px,55vw);background:radial-gradient(closest-side,rgba(98,52,255,.5),rgba(140,70,255,.2) 60%,rgba(140,70,255,0));border-radius:63% 37% 54% 46% / 39% 61% 39% 61%;animation:agdrift1 26s ease-in-out infinite alternate-reverse}
+@keyframes agdrift1{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(6%,8%) rotate(24deg) scale(1.12)}}
+@keyframes agdrift2{0%{transform:translate(0,0) rotate(0deg) scale(1.05)}100%{transform:translate(-8%,-5%) rotate(-30deg) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.artglow .ag{animation:none}}
+</style>
 </head>
 <body>
 <style>@media (max-width:700px){#qmCard{flex-direction:column !important}#qmImg{max-height:300px !important;flex:none !important;width:100%}}</style><div id="qmodal" role="dialog" aria-modal="true" aria-labelledby="qmName" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(6,5,4,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;box-sizing:border-box;overflow-y:auto">
@@ -349,8 +358,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;bac
 </section>
 
 <!-- ART -->
-<section class="sec" style="padding: 140px 40px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
+<section class="sec artglow" style="padding: 140px 40px; position: relative; overflow: hidden">
+<div class="ag ag1" aria-hidden="true"></div><div class="ag ag2" aria-hidden="true"></div><div class="ag ag3" aria-hidden="true"></div>
+<div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="lbl" style="margin: 0; color: #C9A15A">The art you receive</p><div style="width: 40px; height: 1px; background: #C9A15A"></div></div>
 <h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.12; letter-spacing: -0.03em">Every piece, <span class="acc" style="color: #E2C27E; font-size: 1em">art-directed</span> by an award-winning artist.</h2>
