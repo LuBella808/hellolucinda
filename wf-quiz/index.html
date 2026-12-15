@@ -67,6 +67,13 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 @media (max-width:640px){.strip img:nth-child(n+5){display:none}}
 
 </style>
+<style>
+.goldbtn{position:relative;overflow:hidden;display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#B8893E 0%,#E2C27E 35%,#F8E7B0 50%,#E2C27E 65%,#B8893E 100%);color:#2A1A08!important;text-decoration:none!important;font-family:Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.16em;padding:15px 22px;border:1px solid #F5DC94!important;box-shadow:0 0 0 1px rgba(201,161,90,.35),0 6px 22px rgba(226,194,126,.35);transition:transform .2s ease,box-shadow .2s ease}
+.goldbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:goldsheen 3.2s ease-in-out infinite}
+.goldbtn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(245,220,148,.6),0 10px 30px rgba(226,194,126,.55)}
+@keyframes goldsheen{0%{left:-60%}55%{left:130%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.goldbtn::after{animation:none;display:none}}
+</style>
 </head>
 <body>
 
@@ -116,7 +123,7 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 <p id="rtag" class="hd" style="margin:0;font-size:26px;color:#F3EBDD"></p>
 <p id="rread" style="margin:0;font-size:17px;line-height:1.7;color:#D6CDBC"></p>
 <p id="rwho" style="margin:0;font-size:16px;line-height:1.6;color:#F3EBDD;border-left:2px solid #C9A15A;padding-left:16px"></p>
-<a id="rpdf" href="#" download style="align-self:flex-start;margin-top:4px;border:1px solid #C9A15A;color:#F5DC94;text-decoration:none;font-weight:600;font-size:12px;letter-spacing:.14em;padding:14px 20px">SAVE MY RESULTS (PDF) ↓</a>
+<a id="rpdf" href="#" download class="goldbtn">SAVE MY RESULTS (PDF) ↓</a>
 </div></div></div>
 <div style="border-top:1px solid #3A3328;padding-top:26px;display:flex;flex-direction:column;gap:16px">
 <p class="lbl" style="color:#C9A15A">Your suggested power palette</p>
