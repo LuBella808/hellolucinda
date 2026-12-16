@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600;700;800&family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600;700;800&family=Red+Hat+Display:wght@400;500;700&family=Homemade+Apple&display=swap" rel="stylesheet">
 <style>
   :root{--ink:#1F1A24;--cream:#FBF7F0;--paper:#FFFDF9;--gold:#B8863B;--muted:#6E6470;--line:#E8DCC6;--burg:#5A1730}
   *{box-sizing:border-box}
@@ -82,6 +82,22 @@
   footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 20px 40px}
   @media(max-width:560px){.mock{max-width:300px}.eye{font-size:11px}.today{margin-bottom:14px}.yes{padding:16px 18px}.wrap{padding:16px 16px 50px}.item{grid-template-columns:1fr}.item .val{grid-column:1;grid-row:auto;padding:0}.lead{font-size:16.5px}}
   .lead b{color:var(--ink)}
+  .eye{display:table;margin:0 auto 12px;background:#DDF7F8;color:#0A7C86;border:1px solid #9FE3E8;border-radius:999px;padding:8px 18px;font-size:12px;box-shadow:0 6px 18px rgba(20,170,182,.18);animation:pop .7s cubic-bezier(.2,1.4,.4,1) .35s both}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+  .bar i{position:relative;overflow:hidden;width:0;animation:fill95 1.4s ease-out .1s forwards}
+  .bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.7) 50%,transparent 80%);transform:translateX(-100%);animation:shimmer 2.2s ease-in-out 1.4s infinite}
+  @keyframes fill95{to{width:95%}}
+  @keyframes shimmer{to{transform:translateX(100%)}}
+  .badge{display:inline-block;margin:0 0 12px;background:linear-gradient(100deg,#C2125F,#E0307E);color:#fff;font:800 13px 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(194,18,95,.3);animation:pop .7s cubic-bezier(.2,1.4,.4,1) .8s both}
+  .credit{display:table;margin:16px auto 0;background:#DDF7F8;color:#0A5E66;border:1px solid #9FE3E8;border-radius:999px;padding:10px 20px;font-size:15px}
+  .credit b{color:#0A7C86}
+  .note{display:flex;gap:24px;align-items:center;margin:40px 0 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid #E0307E;padding:22px 24px}
+  .note img{width:150px;height:190px;object-fit:cover;object-position:top;border-radius:90px 90px 0 0;flex:none}
+  .ntag{font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2125F;margin-bottom:8px}
+  .note p{margin:0 0 10px;font:italic 400 20px/1.4 'Instrument Serif',serif;color:var(--ink)}
+  .sig{font-family:'Homemade Apple',cursive;font-size:26px;color:#C2125F;line-height:1.6;margin-top:4px}
+  @media(max-width:600px){.note{flex-direction:column;text-align:center}.note p{font-size:18px}}
+  @media (prefers-reduced-motion:reduce){.eye,.badge,.bar i,.bar i:after{animation:none}.bar i{width:95%}}
 </style>
 </head>
 <body>
@@ -92,13 +108,14 @@
     <p><b>Order complete ✓</b> · Your Launch Lab is on its way to your inbox</p>
   </div>
 
-  <div class="eye">Wait! One last thing before you go</div>
-  <h1>I don't want you to miss <em style="white-space:nowrap">the full build.</em></h1>
-  <p class="lead">So here's Substack Society Self-Study for <b>$100 less</b>. Everything included, one click, and this price is only here, on this page.</p>
+  <div class="eye">Wait, love. One more thing.</div>
+  <h1>I believe in you too much to let you leave without <em style="white-space:nowrap">the full build.</em></h1>
+  <p class="lead">So here's Substack Society Self-Study, <b>everything included, for $100 less</b>. This is a <b>one-time offer</b>, only here, on this page.</p>
 
   <img class="mock" src="/society-upgrade/society-mockup.webp" alt="Substack Society Self-Study on a laptop and phone with the member workbook and planners">
 
   <div class="offer" id="buy">
+    <div class="badge">$100 off · one time only</div>
     <div class="total">Regular price: $497</div>
     <div class="today">Yours today: $397</div>
     <!-- KARTRA DOWNSELL: replace href="#yes" with the $397 Self-Study downsell checkout link from Kartra -->
@@ -106,6 +123,17 @@
     <p class="small">$397 will be added to your order · One click · Instant access</p>
     <!-- KARTRA DOWNSELL: replace href="#no" with the "No thanks" link from Kartra -->
     <a class="no" href="/lab-thank-you">No thanks, I'll start with my Launch Lab</a>
+  </div>
+
+  <div class="note">
+    <img src="/substack-launch-lab/lu_arch.webp" alt="Lucinda Rae">
+    <div>
+      <div class="ntag">A note from me</div>
+      <p>Love, I've watched so many brilliant women sit on their message for years, waiting until they feel ready. You didn't wait. You said yes today.</p>
+      <p>The Launch Lab gets you set up. Self-Study is how you keep going, with my whole system in your hands, step by step, until your Substack pays you every month.</p>
+      <p>I'd love to see what you build. I really believe you can.</p>
+      <div class="sig">Lucinda</div>
+    </div>
   </div>
 
   <h2>Everything is <em>still included</em></h2>
@@ -119,6 +147,7 @@
   <p class="credit">Everything you pay counts toward the <b>Society Mastermind</b> if you upgrade within 30 days.</p>
 
   <div class="offer final">
+    <div class="badge">$100 off · one time only</div>
     <div class="total">Regular price: $497</div>
     <div class="today">Yours today: $397</div>
     <a class="yes" href="#yes"><span class="l1">YES! Give me the full build</span><span class="l2">Add to my order</span></a>
