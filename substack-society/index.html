@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substack Society | Lucinda Rae</title>
+<meta name="description" content="The 3-month mastermind and accelerator that turns your thought leadership into a profitable all-in-one media platform on Substack.">
+<meta property="og:title" content="Substack Society | Lucinda Rae">
+<meta property="og:description" content="The 3-month mastermind and accelerator that turns your thought leadership into a profitable all-in-one media platform.">
+<meta property="og:image" content="https://hellolucinda.com/substack-society/bg-hero.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--burg:#5C0A2E;--wine:#7A0E3C;--rust:#8A2A0E;--gold:#B4955A;--goldlt:#D9B26A;--cream:#EFE6DA;--cream2:#F5F0EA;--ink:#2A2024;--teal:#2A9AA8}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{scroll-behavior:smooth}
+  body{overflow-x:hidden}
+  .ticker{contain:paint}
+  body{background:var(--cream2);color:var(--ink);font:400 16px/1.65 'Red Hat Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  p{margin:0 0 14px}
+  .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  .thin{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+  .caps{text-transform:uppercase;letter-spacing:.04em}
+  .c{text-align:center}
+  .col{max-width:640px;margin:0 auto}
+  .btn{display:inline-block;text-decoration:none;font:400 17px/1.25 'Instrument Serif',Georgia,serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:20px 46px;transition:transform .2s,filter .2s;text-align:center}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .btn-cream{background:#F7EFE6;color:var(--burg)}
+  .btn-red{background:linear-gradient(180deg,#9E0F12,#7E0A0C);color:#fff;box-shadow:0 12px 30px rgba(126,10,12,.3)}
+  .btn-burg{background:linear-gradient(180deg,#8A0E45,#5C0A2E);color:#fff;box-shadow:0 12px 30px rgba(92,10,46,.28)}
+
+  /* HERO */
+  .hero{position:relative;color:#FBF3E6;text-align:center;padding:40px 24px 56px;background:#3A0E08 url(/substack-society/bg-hero.webp) center/cover no-repeat}
+  .hero .crown{width:46px;margin:0 auto 14px}
+  .hero .intro{max-width:600px;margin:0 auto;font-size:16px;line-height:1.55}
+  .hero .intro b{font-style:italic}
+  .logo{position:relative;display:inline-block;margin:26px auto 0}
+  .logo .sub{font:300 clamp(64px,10.5vw,148px)/.9 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;text-transform:uppercase;display:block}
+  .logo .soc{font:300 clamp(30px,4.6vw,64px)/1 'Red Hat Display',sans-serif;letter-spacing:.42em;margin:10px 0 0 .42em;display:block}
+  .logo svg{position:absolute;left:-15%;top:2%;width:20%;height:auto}
+  .hero .tag{max-width:560px;margin:34px auto 0;font:700 17px/1.4 'Red Hat Display',sans-serif;letter-spacing:.05em;text-transform:uppercase}
+
+  /* STEP INTO */
+  .step{position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 80% at 80% 30%,#8E2A1C 0%,#6A0F2A 45%,#4A0526 100%);color:#FBF3E6;padding:70px 24px 66px}
+  .step-in{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:start;gap:30px}
+  .step .ph1{width:100%;max-width:330px;margin-top:0}
+  .step .ph2{width:100%;max-width:270px;margin:330px 0 0 auto}
+  .step h1{font:italic 300 clamp(40px,4.6vw,64px)/.98 'Cormorant Garamond',Georgia,serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 34px}
+  .step .gold{margin:38px auto 0;max-width:520px;font:300 clamp(22px,2.4vw,30px)/1.25 'Red Hat Display',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--gold)}
+  .step .gold b{font-weight:500}
+
+  /* GORGEOUS */
+  .gorg{background:var(--cream);padding:76px 24px 80px}
+  .gorg h2{font-size:clamp(42px,4.6vw,58px);line-height:1;margin:0 0 30px}
+  .gorg p{font-size:17px;max-width:600px;margin:0 auto 18px}
+  .gorg .enough{font-size:clamp(40px,4.4vw,54px);margin:34px auto 40px;line-height:1}
+  .tbox{max-width:740px;margin:0 auto;background:var(--cream2);padding:56px 60px;text-align:center;color:var(--wine);font-size:16px}
+  .tbox p{max-width:none}
+  .tbox .who{color:var(--wine);margin:22px 0 0}
+
+  /* TRUTH */
+  .truth{background:#7E2006 url(/substack-society/bg-truth.webp) top center/cover no-repeat;color:#FBF3E6;padding:84px 24px 90px}
+  .truth h2{font-size:clamp(46px,5vw,66px);font-style:italic;line-height:1;margin:0 0 30px}
+  .truth .sub{max-width:930px;margin:0 auto;font:500 clamp(18px,1.9vw,24px)/1.65 'Red Hat Display',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+  .truth-in{max-width:1060px;margin:70px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .truth-in p{font-size:19px;line-height:1.6;margin:0 0 30px}
+  .truth-in .lead{font-weight:700;letter-spacing:-.01em}
+  .truth .home{font:italic 400 clamp(36px,3.6vw,46px)/1.1 'Red Hat Display',sans-serif;letter-spacing:-.02em;margin-top:6px}
+  .truth .gif{width:100%;max-width:490px;margin-top:-6px}
+
+  /* MULTITUDES */
+  .multi{background:var(--cream2);padding:80px 24px 70px}
+  .multi h2{font-size:clamp(44px,4.8vw,62px);line-height:1;margin:0 0 18px}
+  .multi .poet{font-size:clamp(30px,3.2vw,42px);font-style:italic;line-height:1.12;max-width:760px;margin:0 auto 40px}
+  .multi .book{font-weight:700;margin:0 0 4px}
+  .multi .plus{max-width:520px;margin:0 auto 18px}
+  .multi .thing{font:500 clamp(22px,2.2vw,27px)/1.3 'Red Hat Display',sans-serif}
+  .leaf{width:220px;margin:40px auto 0}
+
+  /* RENAISSANCE */
+  .ren{overflow:hidden;background:#3A1A12 url(/substack-society/bg-roses.webp) center/cover no-repeat;color:#FBF3E6;text-align:center;padding:60px 24px 90px}
+  .ren .pre{font:300 clamp(34px,4.2vw,58px)/1.15 'Red Hat Display',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+  .ren .big{font:300 clamp(60px,11vw,150px)/.95 'Cormorant Garamond',Georgia,serif;text-transform:uppercase;letter-spacing:-.02em;margin:6px 0 34px}
+  .ren p{max-width:620px;margin:0 auto;font-size:17px}
+
+  /* MAGIC */
+  .magic{background:linear-gradient(180deg,#232023 0%,#4A0A33 30%,#7A0A52 70%,#5A0638 100%);padding:44px 24px 0}
+  .card{max-width:900px;margin:0 auto;background:var(--cream2);padding:70px clamp(24px,6vw,96px) 76px}
+  .goldcaps{font:300 clamp(40px,4.4vw,60px)/1.05 'Red Hat Display',sans-serif;color:var(--gold);text-transform:uppercase;text-align:center;margin:0 0 50px;letter-spacing:.005em}
+  .magic .item{font-size:17px;margin:0 0 30px}
+  .magic .item b{font-weight:700}
+  .empire{font-size:clamp(40px,4.4vw,56px);font-style:italic;line-height:1.02;text-align:center;margin:56px 0 26px}
+  .magic .mid p{text-align:center;max-width:560px;margin-left:auto;margin-right:auto}
+  .magic .bold{font-weight:700}
+  .magic .cta{text-align:center;margin-top:36px}
+  .magic .cta .btn{max-width:420px}
+
+  /* WHY */
+  .why{background:var(--cream2);padding:80px 24px 70px}
+  .why h2{font-size:clamp(42px,4.6vw,60px);font-style:italic;line-height:1;margin:0 0 6px}
+  .why .lede{font:500 20px/1.4 'Red Hat Display',sans-serif;margin:0 0 50px}
+  .why-in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:center}
+  .why-in img{border-radius:10px;width:100%}
+  .why-in p{font-size:16.5px;margin:0 0 26px}
+  .why .trans{font-weight:600;max-width:440px;margin:44px auto 10px}
+  .why .ontime{font:500 clamp(26px,2.7vw,34px)/1.2 'Red Hat Display',sans-serif;letter-spacing:-.01em;margin:0 0 56px}
+  .wbox{max-width:1030px;margin:0 auto;background:#fff;padding:70px clamp(24px,8vw,130px);text-align:center;color:var(--wine);font-size:16.5px}
+  .wbox .who{font-style:italic;margin:26px 0 0}
+
+  /* BECOME */
+  .become{background:#EDE2D3 url(/substack-society/bg-become.webp) center/cover no-repeat;padding:80px 24px 80px}
+  .become h2{font-size:clamp(50px,5.4vw,74px);line-height:1;margin:0 0 20px}
+  .become .by{font-weight:700;margin:0 auto 40px}
+  .become p{max-width:640px;margin:0 auto 34px;font-size:17px}
+  .become p b{display:block;font-weight:700}
+
+  /* INCLUDED */
+  .inc{position:relative;background:#3A3428 url(/substack-society/bg-palms.webp) center/cover no-repeat}
+  .inc-col{max-width:1030px;margin:0 auto;background:linear-gradient(180deg,#6E0538 0%,#7A0F38 32%,#8A2A1E 62%,#9A5A12 86%,#9C6A0E 100%);color:#FBF3E6;padding:90px clamp(24px,6vw,130px) 90px;text-align:center}
+  .inc .goldcaps{margin-bottom:12px;color:#C4A76A}
+  .inc .subh{font-size:clamp(32px,3.4vw,44px);line-height:1.05;margin:0 0 24px}
+  .inc .intro{max-width:600px;margin:0 auto 64px;font-size:16.5px}
+  .gate{margin:0 auto 70px;max-width:660px}
+  .gate .em{font-size:30px;line-height:1}
+  .gate h3{font:400 clamp(32px,3.2vw,42px)/1.1 'Instrument Serif',Georgia,serif;margin:12px 0 18px}
+  .gate p{font-size:16.5px;margin:0}
+  .inc .leaf{width:160px;margin:10px auto 0}
+
+  /* TICKER */
+  .ticker{background:#0E0A0A;color:#D9C08A;overflow:hidden;white-space:nowrap;padding:18px 0;font:500 22px/1 'Red Hat Display',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+  .ticker span{display:inline-block;animation:tick 40s linear infinite;padding-right:0}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* WORTH */
+  .worth{background:linear-gradient(180deg,#EDE3D6,#F5F0EA);padding:76px 24px 20px}
+  .worth .goldcaps{margin-bottom:18px}
+  .worth .subh{font-size:clamp(34px,3.6vw,46px);line-height:1.05;max-width:780px;margin:0 auto 46px;text-align:center}
+  .val{max-width:780px;margin:0 auto 40px;text-align:center;font-size:17px}
+  .val b{display:block;font-weight:700}
+  .val .mm{font-weight:700;letter-spacing:.02em}
+
+  /* JOIN */
+  .join{position:relative;background:var(--cream2);padding:30px 24px 90px;text-align:center;overflow:hidden}
+  .join .ghost{font:400 clamp(130px,19vw,280px)/.8 'Instrument Serif',Georgia,serif;color:#fff;letter-spacing:-.04em;user-select:none;margin-bottom:-.62em}
+  .join h2{position:relative;font-size:clamp(40px,4.4vw,58px);color:var(--wine);line-height:1;margin:0 0 50px}
+  .plans{max-width:1050px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:stretch}
+  .plan{display:flex;flex-direction:column}
+  .plan .tv{font-style:italic;font-size:15.5px;margin:0 0 8px}
+  .pcard{flex:1;display:flex;flex-direction:column;align-items:center;background:#FBF8F4;border:1.5px solid #D9BF86;padding:40px 34px 34px}
+  .pcard h3{font:400 clamp(44px,4.4vw,58px)/1 'Instrument Serif',Georgia,serif;color:var(--wine);text-transform:uppercase;margin:0 0 14px;letter-spacing:-.01em}
+  .pcard .most{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:15px;margin:0 0 18px}
+  .pcard .pn{font:400 27px/1.1 'Instrument Serif',Georgia,serif;margin:0 0 6px}
+  .pcard .pd{font-size:15px;margin:0 0 22px}
+  .pcard ul{list-style:none;padding:0;margin:0 0 18px;text-align:left;font-size:15.5px;line-height:1.75}
+  .pcard li:before{content:"✓ ";font-weight:700}
+  .pcard .pink{background:#F3D7DD;padding:16px 22px;width:100%;margin:0 0 22px}
+  .pcard .pink ul{margin:0}
+  .pcard .price{font:400 52px/1 'Instrument Serif',Georgia,serif;color:var(--teal);margin:auto 0 4px;padding-top:16px}
+  .pcard .pay{font-style:italic;color:var(--teal);margin:0 0 24px}
+  .pcard .btn{font-size:20px;padding:22px 40px}
+  .pcard .small{font-size:13.5px;margin:18px 0 0;line-height:1.5}
+  .pcard .small a{color:inherit}
+
+  /* BIO */
+  .bio{background:linear-gradient(180deg,#5C0A2E 0%,#2A0414 55%,#000 100%);color:#FBF3E6;padding:76px 24px 90px}
+  .bio h2{font-size:clamp(36px,3.8vw,48px);line-height:1.12;max-width:900px;margin:0 auto 56px}
+  .bio-in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:start}
+  .bio-in img{border-radius:8px;width:100%}
+  .bio .creds{font-style:italic;text-align:center;font-size:16.5px;margin:0 0 22px}
+  .bio .big{font-size:clamp(22px,2.2vw,27px);line-height:1.4;margin:0 0 26px}
+  .bio .big b{font-weight:700}
+
+  /* NOTE */
+  .note{background:#5A2A4A url(/substack-society/bg-note.webp) center/cover no-repeat;color:#fff;padding:80px 24px 90px}
+  .note .col{max-width:780px}
+  .note h2{font-size:clamp(40px,4vw,52px);text-align:center;margin:0 0 36px;line-height:1}
+  .note p{font-size:18px;margin:0 0 28px}
+  .note .fire{font-size:clamp(32px,3.4vw,42px);font-style:italic;line-height:1.1;margin:44px 0 40px}
+  .note .sig{width:280px;margin:40px 0 0}
+
+  /* WHY NOW */
+  .now{background:var(--cream2);padding:80px 24px 110px}
+  .now h2{font-size:clamp(46px,4.8vw,62px);color:var(--wine);line-height:1;margin:0 0 24px}
+  .now p{max-width:680px;margin:0 auto 28px;font-size:17.5px}
+  .now .bold{font-weight:700}
+  .now .it{font-style:italic}
+  .now .btn{margin-top:20px;text-transform:none;letter-spacing:0;font-size:24px;padding:24px 50px}
+
+  footer{background:linear-gradient(180deg,#0A0A3A,#02021A);color:#C9C9E6;text-align:center;font-size:12px;padding:34px 20px;letter-spacing:.04em}
+  footer a{color:inherit}
+
+  @media(max-width:900px){
+    .step-in{grid-template-columns:1fr;text-align:center}
+    .step .ph1{max-width:220px;margin:0 auto}
+    .step .ph2{display:none}
+    .truth-in,.why-in,.bio-in{grid-template-columns:1fr;gap:34px}
+    .truth .gif{margin:0 auto}
+    .plans{grid-template-columns:1fr}
+    .bio-in img{max-width:420px;margin:0 auto}
+  }
+  @media(max-width:560px){
+    body{font-size:15.5px}
+    .tbox,.wbox{padding:40px 24px}
+    .truth-in p{font-size:17px}
+    .logo{padding-left:20px}.logo svg{left:-2%;top:-4%;width:15%}
+    .hero .tag{font-size:15px}
+    .ticker{font-size:17px}
+    .pcard{padding:34px 20px 28px}
+    .btn{padding:18px 30px}
+  }
+  @media (prefers-reduced-motion:reduce){.ticker span{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="crown" src="/substack-society/crown.webp" alt="">
+  <p class="intro">For the author, artist, and visionary entrepreneur with a powerful body of work ready to share, gather their big ideas, audience + offers into one magnetic money-making home <i>(without algorithm gatekeeping or endless live launches)</i>,<br><b>introducing...</b></p>
+  <div class="logo">
+    <svg viewBox="0 0 100 95" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8CD8A"/><stop offset=".55" stop-color="#B8954E"/><stop offset="1" stop-color="#8C6A2E"/></linearGradient></defs><path fill="url(#g)" d="M50 0l11.8 33.8L98 35.3 69.1 57.4 79.4 95 50 73.2 20.6 95l10.3-37.6L2 35.3l36.2-1.5z"/></svg>
+    <span class="sub">Substack</span>
+    <span class="soc">SOCIETY</span>
+  </div>
+  <p class="tag">The 3-month mastermind &amp; accelerator that turns your thought leadership into a profitable all-in-one media platform.</p>
+</header>
+
+<section class="step">
+  <div class="step-in">
+    <img class="ph1" src="/substack-society/lu-bokeh-1.webp" alt="Lucinda Rae smiling">
+    <div class="c">
+      <h1>Step into a business where your ideas do the selling for you</h1>
+      <a class="btn btn-cream" href="#join">Join us</a>
+      <p class="gold">And where your <b>thought leadership gathers the audience</b> and <b>income</b> of your dreams.</p>
+    </div>
+    <img class="ph2" src="/substack-society/lu-bokeh-2.webp" alt="Lucinda Rae laughing">
+  </div>
+</section>
+
+<section class="gorg c">
+  <h2 class="serif">Hi Gorgeous,</h2>
+  <p>Can I tell you what I see when I look at you?</p>
+  <p><b>A woman <i>overflowing.</i></b></p>
+  <p>A half-written book in your notes app.</p>
+  <p>A dozen offers scribbled on napkins.</p>
+  <p>Voice memos full of gold you recorded in the car and never listened back to.</p>
+  <p>More brilliance than you know what to do with, and it's a bit scattered.</p>
+  <p>A little on Instagram. A little on that website you keep meaning to update. A little trapped like lost souls in the dungeon of your Google Drive.</p>
+  <p>You've been told to niche down. Focus. Pick one thing.</p>
+  <p>And every time you've tried to shrink into one tidy little box, it hasn't felt like clarity. It's felt like <b>creative amputation.</b> <i>Ouch!</i></p>
+  <p>So you stay overflowing and invisible at the same time, watching quieter, safer, smaller voices get seen and paid, while your magnum opus stays folded in a drawer waiting for "someday."</p>
+  <p class="enough serif">Enough, love. 🔥</p>
+  <div class="tbox">
+    <p>"Working with Lucinda to set up my Substack was one of the <b>best decisions I could have made.</b> Rather than spending hours and hours trying to figure everything out on my own, Lucinda made <b>the entire process feel easy.</b>"</p>
+    <p class="who">~ Janice Gallant, <i>Soulfully Aligned Women</i></p>
+  </div>
+</section>
+
+<section class="truth">
+  <h2 class="serif c">Here's the truth you need to hear:</h2>
+  <p class="sub c">You were never "too much," you've just been building your life's work inside platforms that were never designed to hold the full weight of it.</p>
+  <div class="truth-in">
+    <div>
+      <p class="lead">Social feeds were built for shallow soundbites, not your multidimensional magic.</p>
+      <p>When you try to force a whole movement, a signature method, and a rich body of work into an algorithm designed for distraction, your fire dims and your message gets diluted.</p>
+      <p>You don't need to "simmer down". And you don't need a smaller box...</p>
+      <p class="home">you need a HOME. 💋</p>
+    </div>
+    <img class="gif" src="/substack-society/truth-gif-frame.webp" alt="Lucinda Rae">
+  </div>
+</section>
+
+<section class="multi c">
+  <h2 class="serif">You're a woman of multitudes.</h2>
+  <p class="poet serif">Part soul-poet. Part firebrand. Part teacher, healer, visionary, barefoot prophet in yoga pants and cherry lipgloss.</p>
+  <p class="book">You likely have a book in you...</p>
+  <p class="plus">Plus coaching and that new offer you keep meaning to launch, plus three more sexy ideas you scribbled down this morning.</p>
+  <p class="thing">And I have just the thing for all of it.</p>
+  <img class="leaf" src="/substack-society/gold-leaf.webp" alt="">
+</section>
+
+<section class="ren">
+  <div class="pre">Enter... the<br>Renaissance era of</div>
+  <div class="big">Substack</div>
+  <p>Substack isn't "a newsletter," gorgeous. It's your living, breathing, <b>money-making media platform</b>, the place your book, your voice, your art, and all your offers finally breathe together under one roof.</p>
+</section>
+
+<section class="magic">
+  <div class="card">
+    <h2 class="goldcaps">Here's exactly how it works its magic:</h2>
+    <p class="item">🔥 <b>Your Cathedral of Work</b> <i>(Authority)</i>: Instead of your best ideas vanishing down a feed in 24 hours, Substack builds a permanent, searchable sanctuary of your brilliance. A total stranger reads three of your essays, hears one voice note, and realizes within ten minutes: "Holy hell. She's the real deal."</p>
+    <p class="item">📩 <b>A Direct Line to the Inbox</b> <i>(Ownership)</i>: Your words land straight in your people's inboxes. Not giving all your Benjamins to Zuckerberg. Not competing with AI ickiness. Not filtered by sponsored ads. You own your line to your audience forever.</p>
+    <p class="item">💰 <b>The Natural Money Engine</b> <i>(Monetization)</i>: No hard selling. No high-pressure launches. A reader finds your free work ➔ falls head over heels for your voice ➔ upgrades to paid ➔ and rises, joyfully, into your premium offers, coaching, and books.</p>
+    <h3 class="empire serif">Your Creative Fire<br>Deserves an Empire</h3>
+    <div class="mid">
+      <p>Stop duct-taping yourself across five platforms, chasing fleeting social reach, and hiding your brilliance.</p>
+      <p class="bold">It's time to share your voice, claim your throne, and build a fortress around your message that no algorithm can ever touch.</p>
+      <p>12 Weeks of Live Fire Rounds.<br>ONE Anointed Owned Platform.</p>
+    </div>
+    <div class="cta"><a class="btn btn-red" href="#join">Claim your seat in the<br>Substack Society</a></div>
+  </div>
+</section>
+
+<section class="why">
+  <h2 class="serif c">Why Substack, and Why Now, Love</h2>
+  <p class="lede c">This isn't a trend... it's a <i>movement</i>, and you're still early.</p>
+  <div class="why-in">
+    <img src="/substack-society/lu-laptop.webp" alt="Lucinda Rae writing on her laptop">
+    <div>
+      <p>🌹 Substack has grown to more than <b>5 million paid subscriptions</b>, with tens of millions of people reading, watching, and listening every week.</p>
+      <p>🌹 More than <b>50 publications are generating over $1 million a year in recurring subscription revenue</b>, with creators getting paid directly by the readers who choose their work.</p>
+      <p>🌹 And unlike social media, <b>you own your intellectual property and mailing list</b>. You can reach your people directly through their inboxes instead of constantly hoping an algorithm decides to show them your work.</p>
+    </div>
+  </div>
+  <p class="trans c">Translation: the ground has shifted, and it's finally paying creators to be fully themselves.</p>
+  <p class="ontime c">You're not late, love... you're right on time.</p>
+  <div class="wbox">
+    <p>"Lucinda expertly guides participants to understand Substack. Lucinda has a stellar background in online presence, so <b>she truly knows what is possible with Substack for getting one's message and offerings into the world, and to become monetized doing so.</b>"</p>
+    <p class="who">~ Cynthia S.</p>
+  </div>
+</section>
+
+<section class="become c">
+  <h2 class="serif">The Woman You Become</h2>
+  <p class="by">By the end of our three months, this is who you are:</p>
+  <p><b>You are known.</b>Not for one shrunken niche, but for the full, magnetic, multitudinous body of your work, with an audience that shows up like it's Sunday.</p>
+  <p><b>You are trusted.</b>Your words carry a weight that makes people whisper "she just GETS it" and reach for their wallets without you ever chasing.</p>
+  <p><b>You are paid.</b>Your ideas lead people effortlessly into your books, programs, and premium offers. Your platform tithes to you while you sleep.</p>
+  <p><b>You are free.</b>No more algorithm anxiety. No more performing for reach. You own your voice, your audience, and your income. <i>Amen.</i></p>
+  <p style="margin-top:44px">And hear me, gorgeous: this isn't the whole journey. It's the sacred first step. Because once the world can finally see you, everything else you're anointed to build, the books, the movement, the empire, finally has somewhere to be born.</p>
+</section>
+
+<section class="inc">
+  <div class="inc-col">
+    <h2 class="goldcaps">Here's what's<br>included</h2>
+    <p class="subh serif">Scattered Genius to Anointed Substack Authority</p>
+    <p class="intro">One owned platform that attracts dream clients and turns your words into income, no ads, no algorithms, no burnout. Includes 12 weeks of live coaching, the complete method, and a private circle of firebrands.</p>
+    <div class="gate"><div class="em">👑</div><h3>1. The Anointing</h3><p>Nail your golden thread, the signature message and positioning so clear that people "get" you in 5 seconds flat, and the right buyers feel instantly drawn in. The scatter becomes your superpower.</p></div>
+    <div class="gate"><div class="em">⭐</div><h3>2. Claim Your Throne</h3><p>Get your Substack fully set up, branded, and LIVE, a polished platform that broadcasts your caliber before you type a single word. No more hiding behind "still figuring out my branding."</p></div>
+    <div class="gate"><div class="em">🎀</div><h3>3. The Red Carpet</h3><p>Install your welcome sequence and signature "front door" post, so strangers don't just visit, they fall in love and stay. First impressions become lasting devotion.</p></div>
+    <div class="gate"><div class="em">🕯️</div><h3>4. Sacred Rhythm</h3><p>Build a sustainable content engine that lets you publish consistently, without burnout or blank-page panic. A rhythm that feels like worship, not work.</p></div>
+    <div class="gate"><div class="em">🔥</div><h3>5. Becoming Unmissable</h3><p>Deploy your Holy Hot Visibility™ strategy so your reach compounds and the right, ready-to-buy people start finding YOU, no more shouting into the void or begging the algorithm.</p></div>
+    <div class="gate"><div class="em">💫</div><h3>6. Gather Your People</h3><p>Activate referral loops and aligned partnerships so your congregation grows itself, no more paying Zuckerberg for crumbs of borrowed attention.</p></div>
+    <div class="gate"><div class="em">💰</div><h3>7. Get Paid to Be You</h3><p>Turn on paid, set your pricing, and install your Trust to Profit Funnel™ so readers move naturally into your paid offers.</p></div>
+    <div class="gate"><div class="em">👑 ✨</div><h3>8. The Affluent Creator</h3><p>Walk out with your 90-day roadmap, a platform that pays you, and the identity of a woman who's only just getting started. This isn't the finish line, it's your coronation.</p></div>
+    <img class="leaf" src="/substack-society/gold-leaf.webp" alt="">
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><span>Strategy / Feedback / Support / Templates / AI Tools / Funnels / Coaching / Feedback / Community / Templates / AI Tools / Strategy / Feedback / Support / Templates / AI Tools / Funnels / Coaching / Feedback / Community / Templates / AI Tools /&nbsp;Strategy / Feedback / Support / Templates / AI Tools / Funnels / Coaching / Feedback / Community / Templates / AI Tools / Strategy / Feedback / Support / Templates / AI Tools / Funnels / Coaching / Feedback / Community / Templates / AI Tools /&nbsp;</span></div>
+
+<section class="worth">
+  <h2 class="goldcaps">What this is<br>really worth</h2>
+  <p class="subh serif">Everything you need to build a Substack that gets you seen and paid, all in one place.</p>
+  <p class="val"><b>Substack Society™ 12-Week Experience · $4,997</b>Your complete roadmap, from finding your message to getting paid. Every step, in the order that works, so you always know what to do next.</p>
+  <p class="val"><b>Affluent Creator Code™ Deep Dive · $997</b>Find your Golden Thread, your brand archetype, and the visual cues that make people trust you on sight. This is what makes your work instantly recognizable.</p>
+  <p class="val"><b>Trust-to-Profit Funnel™ Blueprint · $1,497</b>The path that turns a stranger into a subscriber, a buyer, and then a premium client. You'll know exactly where each piece of content leads and where your invitations belong.</p>
+  <p class="val"><b>Body of Work Content System™ · $997</b>Your content territories, signature ideas, and a publishing rhythm you can keep. Your ideas finally have a place to land, week after week.</p>
+  <p class="val"><b>Affluent Creator Brand + Prompt Vault · $497</b>Templates, prompts, and frameworks you can swipe and make your own, so you never start from a blank page.</p>
+  <p class="val"><span class="mm">✦ MASTERMIND ONLY ✦</span><b>Live Society Gatherings, Coaching + Community · $2,997</b>Twelve weeks of live calls where you bring your actual work and leave with answers. Hot seats, publication reviews, real-time coaching from me, and a private community of women building right alongside you.</p>
+</section>
+
+<section class="join" id="join">
+  <div class="ghost" aria-hidden="true">JOIN US</div>
+  <h2 class="serif">Choose how you'd like to build.</h2>
+  <div class="plans">
+    <div class="plan">
+      <p class="tv">THE MASTERMIND · Total value: $11,982</p>
+      <div class="pcard">
+        <h3>The Mastermind</h3>
+        <p class="most">✦ Most support ✦</p>
+        <p class="pn">Substack Society Mastermind</p>
+        <p class="pd">12 weeks with me, live on Zoom</p>
+        <ul>
+          <li>The complete Substack Society curriculum</li>
+          <li>Affluent Creator Code™ Deep Dive</li>
+          <li>Trust-to-Profit Funnel™ Blueprint</li>
+          <li>Body of Work Content System™</li>
+          <li>Affluent Creator Brand + Prompt Vault</li>
+          <li>Lifetime access to every lesson</li>
+        </ul>
+        <div class="pink"><ul><li>Weekly live Society Gatherings with coaching</li><li>A private community of women building with you</li></ul></div>
+        <p class="price">$2,497</p>
+        <p class="pay">or 3 payments of $897</p>
+        <a class="btn btn-burg" href="https://secure.hellolucinda.com/substack-society">Join the Mastermind</a>
+        <p class="small"><i>Want to talk it through first?</i><br><a href="https://calendly.com/lucindarae/connect" target="_blank" rel="noopener">Book a Society Fit Call →</a></p>
+      </div>
+    </div>
+    <div class="plan">
+      <p class="tv">THE SELF-STUDY · Total value: $6,985</p>
+      <div class="pcard">
+        <h3>Self-Study</h3>
+        <p class="pn">Substack Society<br>Self-Study</p>
+        <p class="pd">Build at your own pace</p>
+        <ul>
+          <li>The complete Substack Society curriculum</li>
+          <li>Affluent Creator Code™ Deep Dive</li>
+          <li>Trust-to-Profit Funnel™ Blueprint</li>
+          <li>Body of Work Content System™</li>
+          <li>Affluent Creator Brand Vault</li>
+          <li>Lifetime access to every lesson</li>
+        </ul>
+        <p class="price">$497</p>
+        <p class="pay">or 2 payments of $267</p>
+        <a class="btn btn-burg" href="https://secure.hellolucinda.com/SS-Self-Study">Start Self-Study</a>
+        <p class="small"><b><i>Ready for more support later?</i></b> <i>Your $497 counts toward the Mastermind when you upgrade within 30 days.</i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bio">
+  <h2 class="serif c">Meet the Brand Visionary &amp; Creative Director Behind 300+ High-Authority Online Platforms</h2>
+  <div class="bio-in">
+    <img src="/substack-society/lu-portrait.webp" alt="Lucinda Rae">
+    <div>
+      <p class="creds">Award-winning artist · Bestselling author ·<br>Substack Bestseller · The woman clients crowned<br>"Queen of Substack" 👑</p>
+      <p class="big">From handwritten illustrated mermaid books-in-barrettes to <b>building 300+ brands</b> to making $7,200 in her first ten days on Substack and building her artist-author empire.</p>
+      <p>Lucinda has helped industry-leading entrepreneurs and authors generate millions in revenue through magnetic brands, premium positioning, and profitable platforms. Now, after 25 years shaping other women's success, she is building the Affluent Creator movement for the creator whose brilliance was never meant to stay hidden.</p>
+      <p>She believes your biggest ideas deserve to be seen and richly rewarded, and she creates archetype-rich platforms where voice, visuals, soul, and strategy align, making your work unmistakable, desirable, and profitable.</p>
+    </div>
+  </div>
+</section>
+
+<section class="note">
+  <div class="col">
+    <h2 class="serif">Quick Note 💌</h2>
+    <p>For a long time, I thought I had to be one thing, too, until someone I deeply respected looked me in the eyes and said:</p>
+    <p><b>"Lucinda, you're a woman of multitudes. You don't have one zone of genius. You have many."</b></p>
+    <p>Something clicked... The very things that had felt like chaos, my gifts, my dualities, suddenly revealed themselves as my superpower. I wasn't one thing. I was all the things. And there was never a platform built to hold my mermaidy, multitudes magic... <b>until Substack.</b> 🧜‍♀️</p>
+    <p>I know what it's like to feel a message burning in you with nowhere to put it. To watch safer voices get seen while yours stays folded in a drawer. To wonder if you're "too much"... and "not enough"... both at once.</p>
+    <p class="fire serif">But you were not given a fire like that to keep it bottled up.</p>
+    <p>Your real, bold, technicolor voice is needed, there are people who will only ever be reached by the exact way you say it!</p>
+    <p>This was never about "growing a newsletter..." this is about building a home for your <b>creative fire</b> and a life where <b>you get paid to be more fully yourself.</b></p>
+    <p><i>Come, let us be warmed by your light...</i> 🔥</p>
+    <img class="sig" src="/substack-society/signature.webp" alt="Lucinda Rae">
+  </div>
+</section>
+
+<section class="now c">
+  <h2 class="serif">Why Now?</h2>
+  <p class="bold">I keep the Society small and glowing on purpose.</p>
+  <p class="it">I keep the Society small and glowing on purpose. Enrollment is open now, and you can start the moment you say yes. Your welcome and prework arrive right away, and you'll join us at the next live Society Gathering.</p>
+  <p>The window where showing up early on Substack still means something is open right now. It won't stay that way forever.</p>
+  <p>The world doesn't need you to be ready. It needs you to be here...<br>fully lit, fully seen, fully YOU.</p>
+  <a class="btn btn-burg" href="#join">Let's Build My Substack World!</a>
+</section>
+
+<footer>© 2026 ALL RIGHTS RESERVED | Design by Lucinda Rae | <a href="/privacy">Privacy</a></footer>
+
+</body>
+</html>

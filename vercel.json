@@ -22,12 +22,5 @@
       "source": "/fasttrack",
       "destination": "/fasttrack/index.html"
     }
-  ],
-  "redirects": [
-    {
-      "source": "/substack-society",
-      "destination": "https://lucindaraestudio.com/substack-society",
-      "permanent": false
-    }
   ]
 }
