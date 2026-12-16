@@ -56,10 +56,9 @@ body{overflow-x:hidden}
 .player{position:relative;z-index:1;max-width:1100px;margin:22px auto 0;background:#000;box-shadow:0 0 0 1px #3A3328,0 30px 80px rgba(0,0,0,.6),0 0 120px rgba(190,30,72,.18)}
 .player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .playcover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(11,10,9,.05),rgba(11,10,9,.35));border:0;cursor:pointer;padding:0;color:#fff}
-.playcover .pb{display:flex;align-items:center;justify-content:center;width:clamp(68px,9vw,104px);height:clamp(68px,9vw,104px);border-radius:50%;background:rgba(255,31,142,.55);border:1.5px solid rgba(255,255,255,.55);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(255,31,142,.35);animation:pring 2.4s infinite;transition:transform .25s ease,background .25s ease}
+.playcover .pb{display:flex;align-items:center;justify-content:center;width:clamp(82px,11vw,128px);height:clamp(82px,11vw,128px);border-radius:50%;background:rgba(255,31,142,.6);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 12px 44px rgba(255,31,142,.3);transition:transform .25s ease,background .25s ease}
 .playcover .pb svg{width:42%;height:42%;margin-left:6%}
-.playcover:hover .pb{transform:scale(1.07);background:rgba(255,31,142,.75)}
-@keyframes pring{0%{box-shadow:0 0 0 0 rgba(255,31,142,.45),0 10px 40px rgba(255,31,142,.35)}70%{box-shadow:0 0 0 22px rgba(255,31,142,0),0 10px 40px rgba(255,31,142,.35)}100%{box-shadow:0 0 0 0 rgba(255,31,142,0),0 10px 40px rgba(255,31,142,.35)}}
+.playcover:hover .pb{transform:scale(1.05);background:rgba(255,31,142,.78)}
 .playcover[hidden]{display:none}
 .resume{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(11,10,9,.85);border:1px solid #C9A15A;color:#E2C27E;font:600 12px Inter,sans-serif;letter-spacing:.14em;padding:10px 16px;cursor:pointer;text-transform:uppercase}
 .resume[hidden]{display:none}
@@ -175,7 +174,7 @@ footer a{color:#C9A15A}
  .toast{left:12px;right:12px;bottom:80px;max-width:none}
  .player{margin-left:-24px;margin-right:-24px}
 }
-@media (prefers-reduced-motion:reduce){.playcover .pb,.live i,.slidebtn,.goldbtn::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.live i,.slidebtn,.goldbtn::after{animation:none}}
 </style>
 </head>
 <body>
