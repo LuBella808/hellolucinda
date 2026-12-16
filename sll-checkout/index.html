@@ -23,12 +23,13 @@
   *{box-sizing:border-box}
   html,body{margin:0}
   body{background:var(--cream);color:var(--ink);font:400 16px/1.6 'Red Hat Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  .col{max-width:1120px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:start}
-  .side{position:sticky;top:20px;background:var(--paper);border:1px solid var(--line);padding:6px 26px 26px}
-  .side h2{margin-top:22px}
+  .col{max-width:1000px;margin:0 auto;padding:0 24px 60px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+  .side{position:sticky;top:20px;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 50px rgba(31,26,36,.08);padding:4px 26px 24px}
+  .side h2{margin-top:20px}
+  .phead{max-width:760px;margin:0 auto;padding:26px 20px 6px}
 
   /* product header */
-  .mock{display:block;width:100%;max-width:560px;height:auto;margin:0 auto -6px}
+  .mock{display:block;width:100%;max-width:520px;height:auto;margin:0 auto -6px}
   .ptitle{text-align:center;font:400 clamp(38px,7vw,54px)/1.05 'Instrument Serif',serif;margin:0}
   .ptitle em{color:var(--gold)}
   .psub{text-align:center;color:var(--muted);font-size:16px;margin:6px 0 0}
@@ -37,9 +38,9 @@
   .price .note{font-size:13px;letter-spacing:.06em;color:var(--muted)}
 
   /* form */
-  .formcard{background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 50px rgba(31,26,36,.08);padding:22px 20px}
-  .kartra-wrap{min-height:560px}
-  .kartra-wrap .dg_frame{width:100%!important;max-width:100%!important;height:auto!important;min-height:560px}
+  .formcard{background:none;border:0;box-shadow:none;padding:0}
+  .kartra-wrap{min-height:480px}
+  .kartra-wrap .dg_frame{width:100%!important;max-width:100%!important;height:auto!important;min-height:480px}
   .kartra-wrap iframe{width:100%!important}
   .secureline{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
 
@@ -57,18 +58,20 @@
   .quote .who{font:700 11px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .quote .stars{color:var(--gold);letter-spacing:2px;margin-right:6px}
   footer{text-align:center;font-size:12.5px;color:var(--muted);padding:10px 20px 40px}
-  @media(max-width:880px){.col{grid-template-columns:1fr;gap:10px}.side{position:static;background:none;border:0;padding:0}}
+  @media(max-width:880px){.col{grid-template-columns:1fr;gap:10px;padding:0 16px 50px}.side{position:static;background:none;border:0;box-shadow:none;padding:0}}
   @media(max-width:560px){.col{padding:18px 14px 50px}.formcard{padding:14px 10px}.price .now{font-size:38px}}
 </style>
 </head>
 <body>
-<main class="col">
-  <section>
-
+<header class="phead">
   <img class="mock" src="/substack-launch-lab/sll-mockup.webp" alt="Substack Launch Lab course, templates and Money Notes Kit on desktop, tablet and phone">
   <h1 class="ptitle">Substack <em>Launch Lab</em></h1>
   <p class="psub">Your one-day Substack setup for 2027</p>
   <div class="price"><span class="now">$67</span><span class="note">ONE PAYMENT · INSTANT ACCESS</span></div>
+
+</header>
+<main class="col">
+  <section>
 
   <div class="formcard">
     <!-- KARTRA CHECKOUT EMBED -->
