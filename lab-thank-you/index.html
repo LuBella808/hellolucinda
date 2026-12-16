@@ -44,6 +44,19 @@
   /* inside */
   h2{text-align:center;font:400 38px/1.1 'Instrument Serif',serif;margin:54px 0 18px}
   h2 em{color:var(--gold)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .g{background:var(--paper);border:1px solid var(--line);padding:16px;display:flex;gap:16px;align-items:center}
+  .g img{width:130px;height:auto;flex:none}
+  .g h3,.bonusrow h3{margin:0 0 4px;font:800 17px/1.25 'Montserrat',sans-serif}
+  .g p,.bonusrow p{margin:0 0 6px;font-size:15px;line-height:1.5;color:#3A3340}
+  .g .val,.bonusrow .val{font:700 12px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .bonusrow{margin-top:14px;background:var(--burg);color:#FBF3E6;padding:20px 24px;display:flex;gap:22px;align-items:center}
+  .bonusrow img{width:190px;height:auto;flex:none}
+  .bonusrow .tag{display:block;font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:#E8C07A;text-transform:uppercase;margin-bottom:6px}
+  .bonusrow h3{color:#fff;font-size:20px}
+  .bonusrow p{color:#EBD9DE}
+  .bonusrow .val{color:#E8C07A}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.g img{width:104px}.bonusrow{flex-direction:column;text-align:center}.bonusrow img{width:220px}}
   .items{display:grid;gap:12px}
   .item{background:var(--paper);border:1px solid var(--line);padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:start}
   .item h3{margin:0;font:400 25px/1.15 'Instrument Serif',serif}
@@ -61,6 +74,7 @@
   .why{background:var(--paper);border:1px solid var(--line);padding:26px 28px;margin-top:40px}
   .why h2{margin:0 0 10px;font-size:32px}
   .why p{margin:0 0 10px}
+  .why b{font-weight:700;color:var(--ink)}
   .quote{border-left:3px solid #D9B26A;padding:6px 0 6px 20px;margin:34px auto 0;max-width:620px}
   .quote p{margin:0 0 8px;font:italic 400 22px/1.35 'Instrument Serif',serif}
   .quote .who{font:700 11px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -68,44 +82,80 @@
   .final{margin-top:40px}
   footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 20px 40px}
   @media(max-width:560px){.mock{max-width:300px}.eye{font-size:11px}.today{margin-bottom:14px}.yes{padding:16px 18px}.wrap{padding:16px 16px 50px}.item{grid-template-columns:1fr}.item .val{grid-column:1;grid-row:auto;padding:0}.lead{font-size:16.5px}}
-  .steps{display:grid;gap:12px;margin:26px 0 0}
+
+  .thanks{text-align:center;font:800 14px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:6px 0 4px}
+  .read{text-align:center;font:800 13px 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;margin:0 0 22px}
+  .access{background:var(--paper);border:1px solid var(--line);padding:24px 28px;margin-top:22px}
+  .access h2{text-align:left;margin:0 0 14px;font:800 18px 'Montserrat',sans-serif;letter-spacing:.02em}
+  .access ol{margin:0;padding-left:22px}
+  .access li{margin:0 0 14px;font-size:16px}
+  .access li b{color:var(--ink)}
+  .access ul{margin:6px 0 0;padding-left:20px}
+  .access ul li{margin:0 0 4px;font-size:15px}
+  .hl{color:#C2410C;font-weight:700}
+  .help{margin:6px 0 0;font-size:15.5px}
+  .cta{text-align:center;margin:26px 0 0}
+  .next{display:grid;gap:12px;margin-top:28px}
   .step{background:var(--paper);border:1px solid var(--line);padding:18px 22px;display:flex;gap:18px;align-items:flex-start}
   .step .num{font:400 40px/1 'Instrument Serif',serif;color:var(--gold);min-width:28px}
-  .step h3{margin:0 0 4px;font:400 25px/1.15 'Instrument Serif',serif}
+  .step h3{margin:0 0 4px;font:800 17px/1.25 'Montserrat',sans-serif}
   .step p{margin:0;font-size:15.5px;color:#3A3340}
-  .vip{margin-top:44px;background:var(--burg);color:#FBF3E6;padding:30px 30px 32px;text-align:center}
+  .vip{margin-top:36px;background:var(--burg);color:#FBF3E6;padding:30px 30px 32px;text-align:center}
   .vip .tag{font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:#E8C07A;text-transform:uppercase}
   .vip h2{color:#fff;margin:10px 0 10px}
   .vip h2 em{color:#E8C07A}
-  .vip p{margin:0 auto 18px;max-width:520px;color:#EBD9DE}
+  .vip p{margin:0 auto 18px;max-width:540px;color:#EBD9DE}
   .vip a{display:inline-block;padding:14px 26px;border:1.5px solid #E8C07A;color:#FBF3E6;text-decoration:none;font:700 13px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase}
   .vip a:hover{background:#E8C07A;color:var(--burg)}
+  .coach{display:flex;gap:26px;align-items:center;margin-top:40px;background:var(--paper);border:1px solid var(--line);padding:22px}
+  .coach img{width:200px;height:240px;object-fit:cover;object-position:top;border-radius:120px 120px 0 0;flex:none}
+  .coach .tag{font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+  .coach h3{margin:6px 0 8px;font:400 34px/1.05 'Instrument Serif',serif}
+  .coach p{margin:0 0 8px;font-size:15px;color:#3A3340}
+  @media(max-width:600px){.coach{flex-direction:column;text-align:center}.access{padding:20px 18px}}
 </style>
 </head>
 <body>
 <main class="wrap">
 
-  <div class="progress">
-    <div class="bar"><i style="width:100%"></i></div>
-    <p><b>All done ✓</b> · Welcome in</p>
-  </div>
+  <div class="progress"><div class="bar"><i style="width:100%"></i></div><p><b>All done ✓</b> · Thank you for your purchase!</p></div>
 
   <div class="eye">You're in!</div>
   <h1>Welcome, love!! Your Substack is about to <em style="white-space:nowrap">MAKE MONEY.</em></h1>
-  <p class="lead">Your login is on its way to your inbox right now. Everything you bought today lives in one members area. Here's how to get started.</p>
+  <p class="read">Please read below to access your Launch Lab</p>
 
-  <img class="mock" style="max-width:520px" src="/substack-launch-lab/sll-mockup.webp" alt="Substack Launch Lab course, templates and Money Notes Kit on desktop, tablet and phone">
-
-  <div class="steps">
-    <div class="step"><span class="num">1</span><div><h3>Check your email</h3><p>Look for an email from lucinda@hellolucinda.com with your login details. If it isn't there in a few minutes, check your spam or promotions folder.</p></div></div>
-    <div class="step"><span class="num">2</span><div><h3>Log in and open Quick Start</h3><p>Start with <b>Quick Start</b> for your Launch Lab and work through the six parts in order. Added <b>Society Self-Study</b>? It's waiting for you in the same members area, ready for when your setup is done.</p></div></div>
-    <div class="step"><span class="num">3</span><div><h3>Block your Launch Day</h3><p>Put one day on your calendar. Grab a coffee, open Part 1 and the Money Notes Kit, and go step by step. By tonight your Substack is set up to sell.</p></div></div>
+  <div class="access">
+    <h2>IMPORTANT: How to access your Launch Lab</h2>
+    <ol>
+      <li><b>Watch for your welcome email.</b> It usually arrives within a few minutes. Give it up to an hour before reaching out, while your account is created.</li>
+      <li><span class="hl">Your login details go to the exact email you used at checkout.</span> If you don't see it, check your spam, junk or promotions folder.</li>
+      <li><b>How to log in:</b>
+        <ul>
+          <li>Click the button below to go to your members area.</li>
+          <li>Sign in with the email you used at checkout and the password from your welcome email.</li>
+          <li>Start with <b>Quick Start</b>.</li>
+        </ul>
+      </li>
+      <li><b>Can't log in or didn't get the email?</b>
+        <ul>
+          <li>Your checkout email may have a small typo. Try the email you typed at checkout.</li>
+          <li>Your payment may still be processing. Give it a few minutes and try again.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="help"><b>Still stuck?</b> Email <a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a> with your name and the email you used at checkout, and I'll help you fast.</p>
   </div>
 
-  <div class="offer" style="margin-top:28px">
+  <div class="cta">
     <!-- MEMBERS AREA: replace href="#login" with your Kartra members area login link -->
-    <a class="yes" href="#login"><span class="l1">Go to my members area</span><span class="l2">Start with Quick Start</span></a>
-    <p class="small">Questions? Email lucinda@hellolucinda.com and I'll help you.</p>
+    <a class="yes" href="#login"><span class="l1">Access my Launch Lab</span><span class="l2">Go to my members area</span></a>
+  </div>
+
+  <h2>Your next <em>three steps</em></h2>
+  <div class="next" style="margin-top:0">
+    <div class="step"><span class="num">1</span><div><h3>Open Quick Start</h3><p>Inside your members area, start with Quick Start. It walks you through the day.</p></div></div>
+    <div class="step"><span class="num">2</span><div><h3>Block your Launch Day</h3><p>Put one day on your calendar. Grab a coffee, open Part 1 and the Money Notes Kit, and go step by step.</p></div></div>
+    <div class="step"><span class="num">3</span><div><h3>Work the six parts in order</h3><p>Short videos plus fill-in templates. By the end of the day your Substack is set up to sell.</p></div></div>
   </div>
 
   <div class="vip">
@@ -113,6 +163,16 @@
     <h2>Book a <em>Substack Day</em> with me</h2>
     <p>I build your whole Substack in one day: your brand, your pages, your pillars and your funnel, done for you.</p>
     <a href="https://hellolucinda.com/substack-day" target="_blank" rel="noopener">Apply for a Substack Day</a>
+  </div>
+
+  <div class="coach">
+    <img src="/substack-launch-lab/about_lu.webp" alt="Lucinda Rae">
+    <div>
+      <div class="tag">Your guide</div>
+      <h3>Lucinda Rae</h3>
+      <p>Brand strategist and Substack specialist with 24+ years of experience and 300+ brands built for coaches, authors and creatives.</p>
+      <p>I made $7,200 in my first 10 days on Substack, and now I help women turn their message into a publication that pays them.</p>
+    </div>
   </div>
 
 </main>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're IN · Substack Society Self-Study</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600;700;800&family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1F1A24;--cream:#FBF7F0;--paper:#FFFDF9;--gold:#B8863B;--muted:#6E6470;--line:#E8DCC6;--burg:#5A1730}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--ink);font:400 17px/1.6 'Red Hat Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 20px 60px}
+
+  /* progress */
+  .progress{max-width:520px;margin:0 auto 18px;text-align:center}
+  .bar{height:10px;border-radius:99px;background:#EADFCB;overflow:hidden}
+  .bar i{display:block;height:100%;width:90%;border-radius:99px;background:linear-gradient(90deg,#D9480F,#F08C00)}
+  .progress p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+  .progress b{color:var(--ink)}
+
+  .eye{text-align:center;font:800 13px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2410C;margin:0 0 10px}
+  h1{text-align:center;font:800 clamp(28px,4.4vw,42px)/1.15 'Montserrat',sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{color:var(--gold);font:italic 400 1.22em/1 'Instrument Serif',serif;letter-spacing:0}
+  .lead{text-align:center;max-width:600px;margin:0 auto 10px;font-size:17px;color:#3A3340}
+  .mock{display:block;width:100%;max-width:340px;margin:0 auto 6px;height:auto;filter:drop-shadow(0 24px 34px rgba(31,26,36,.16))}
+
+  /* offer block */
+  .offer{text-align:center;margin:8px 0 4px}
+  .total{font:700 clamp(22px,4.6vw,36px)/1.1 'Montserrat',sans-serif;letter-spacing:.01em;color:#8A7F86;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#1F1A24;text-transform:uppercase}
+  .today{font:800 clamp(28px,6vw,50px)/1.05 'Montserrat',sans-serif;color:#C2410C;text-transform:uppercase;margin:6px 0 20px}
+  .yes{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:100%;max-width:520px;padding:20px 24px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(100deg,#D9480F,#E8590C 45%,#F08C00);box-shadow:0 14px 34px rgba(232,89,12,.38);transition:transform .2s,filter .2s;border:0;cursor:pointer}
+  .yes:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .yes .l1{font:800 clamp(20px,3.6vw,26px)/1.15 'Montserrat',sans-serif}
+  .yes .l2{font:600 14px 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.92}
+  .small{font-size:13.5px;color:#3A3340;margin:12px 0 0}
+  .no{display:inline-block;margin-top:18px;font-size:14px;color:#8A7F86}
+  .no:hover{color:var(--ink)}
+
+  /* inside */
+  h2{text-align:center;font:400 38px/1.1 'Instrument Serif',serif;margin:54px 0 18px}
+  h2 em{color:var(--gold)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .g{background:var(--paper);border:1px solid var(--line);padding:16px;display:flex;gap:16px;align-items:center}
+  .g img{width:130px;height:auto;flex:none}
+  .g h3,.bonusrow h3{margin:0 0 4px;font:800 17px/1.25 'Montserrat',sans-serif}
+  .g p,.bonusrow p{margin:0 0 6px;font-size:15px;line-height:1.5;color:#3A3340}
+  .g .val,.bonusrow .val{font:700 12px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .bonusrow{margin-top:14px;background:var(--burg);color:#FBF3E6;padding:20px 24px;display:flex;gap:22px;align-items:center}
+  .bonusrow img{width:190px;height:auto;flex:none}
+  .bonusrow .tag{display:block;font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:#E8C07A;text-transform:uppercase;margin-bottom:6px}
+  .bonusrow h3{color:#fff;font-size:20px}
+  .bonusrow p{color:#EBD9DE}
+  .bonusrow .val{color:#E8C07A}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.g img{width:104px}.bonusrow{flex-direction:column;text-align:center}.bonusrow img{width:220px}}
+  .items{display:grid;gap:12px}
+  .item{background:var(--paper);border:1px solid var(--line);padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:start}
+  .item h3{margin:0;font:400 25px/1.15 'Instrument Serif',serif}
+  .item p{margin:0;grid-column:1/2;font-size:15.5px;color:#3A3340}
+  .item .val{grid-column:2;grid-row:1/3;font:700 13px 'Montserrat',sans-serif;letter-spacing:.06em;color:var(--gold);white-space:nowrap;padding-top:6px}
+  .bonus{background:var(--burg);color:#FBF3E6;border:0;position:relative}
+  .bonus h3{color:#fff}
+  .bonus p{color:#EBD9DE}
+  .bonus .val{color:#E8C07A}
+  .bonus .tag{grid-column:1/3;font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:#E8C07A;text-transform:uppercase}
+  .credit{margin:16px 0 0;text-align:center;font-size:16px}
+  .credit b{color:var(--burg)}
+
+  /* why now */
+  .why{background:var(--paper);border:1px solid var(--line);padding:26px 28px;margin-top:40px}
+  .why h2{margin:0 0 10px;font-size:32px}
+  .why p{margin:0 0 10px}
+  .why b{font-weight:700;color:var(--ink)}
+  .quote{border-left:3px solid #D9B26A;padding:6px 0 6px 20px;margin:34px auto 0;max-width:620px}
+  .quote p{margin:0 0 8px;font:italic 400 22px/1.35 'Instrument Serif',serif}
+  .quote .who{font:700 11px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .quote .stars{color:var(--gold);letter-spacing:2px;margin-right:6px}
+  .final{margin-top:40px}
+  footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 20px 40px}
+  @media(max-width:560px){.mock{max-width:300px}.eye{font-size:11px}.today{margin-bottom:14px}.yes{padding:16px 18px}.wrap{padding:16px 16px 50px}.item{grid-template-columns:1fr}.item .val{grid-column:1;grid-row:auto;padding:0}.lead{font-size:16.5px}}
+
+  .thanks{text-align:center;font:800 14px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:6px 0 4px}
+  .read{text-align:center;font:800 13px 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;margin:0 0 22px}
+  .access{background:var(--paper);border:1px solid var(--line);padding:24px 28px;margin-top:22px}
+  .access h2{text-align:left;margin:0 0 14px;font:800 18px 'Montserrat',sans-serif;letter-spacing:.02em}
+  .access ol{margin:0;padding-left:22px}
+  .access li{margin:0 0 14px;font-size:16px}
+  .access li b{color:var(--ink)}
+  .access ul{margin:6px 0 0;padding-left:20px}
+  .access ul li{margin:0 0 4px;font-size:15px}
+  .hl{color:#C2410C;font-weight:700}
+  .help{margin:6px 0 0;font-size:15.5px}
+  .cta{text-align:center;margin:26px 0 0}
+  .next{display:grid;gap:12px;margin-top:28px}
+  .step{background:var(--paper);border:1px solid var(--line);padding:18px 22px;display:flex;gap:18px;align-items:flex-start}
+  .step .num{font:400 40px/1 'Instrument Serif',serif;color:var(--gold);min-width:28px}
+  .step h3{margin:0 0 4px;font:800 17px/1.25 'Montserrat',sans-serif}
+  .step p{margin:0;font-size:15.5px;color:#3A3340}
+  .vip{margin-top:36px;background:var(--burg);color:#FBF3E6;padding:30px 30px 32px;text-align:center}
+  .vip .tag{font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:#E8C07A;text-transform:uppercase}
+  .vip h2{color:#fff;margin:10px 0 10px}
+  .vip h2 em{color:#E8C07A}
+  .vip p{margin:0 auto 18px;max-width:540px;color:#EBD9DE}
+  .vip a{display:inline-block;padding:14px 26px;border:1.5px solid #E8C07A;color:#FBF3E6;text-decoration:none;font:700 13px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+  .vip a:hover{background:#E8C07A;color:var(--burg)}
+  .coach{display:flex;gap:26px;align-items:center;margin-top:40px;background:var(--paper);border:1px solid var(--line);padding:22px}
+  .coach img{width:200px;height:240px;object-fit:cover;object-position:top;border-radius:120px 120px 0 0;flex:none}
+  .coach .tag{font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+  .coach h3{margin:6px 0 8px;font:400 34px/1.05 'Instrument Serif',serif}
+  .coach p{margin:0 0 8px;font-size:15px;color:#3A3340}
+  @media(max-width:600px){.coach{flex-direction:column;text-align:center}.access{padding:20px 18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="progress"><div class="bar"><i style="width:100%"></i></div><p><b>All done ✓</b> · Thank you for your purchase!</p></div>
+
+  <div class="eye">You're IN!</div>
+  <h1>Welcome to <em style="white-space:nowrap">Substack Society.</em></h1>
+  <p class="read">Please read below to access your Society Self-Study</p>
+
+  <div class="access">
+    <h2>IMPORTANT: How to access your Society Self-Study</h2>
+    <ol>
+      <li><b>Watch for your welcome email.</b> It usually arrives within a few minutes. Give it up to an hour before reaching out, while your account is created.</li>
+      <li><span class="hl">Your login details go to the exact email you used at checkout.</span> If you don't see it, check your spam, junk or promotions folder.</li>
+      <li><b>How to log in:</b>
+        <ul>
+          <li>Click the button below to go to your members area.</li>
+          <li>Sign in with the email you used at checkout and the password from your welcome email.</li>
+          <li>Start with <b>START HERE</b> in Society, and <b>Quick Start</b> for your Launch Lab.</li>
+        </ul>
+      </li>
+      <li><b>Can't log in or didn't get the email?</b>
+        <ul>
+          <li>Your checkout email may have a small typo. Try the email you typed at checkout.</li>
+          <li>Your payment may still be processing. Give it a few minutes and try again.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="help"><b>Still stuck?</b> Email <a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a> with your name and the email you used at checkout, and I'll help you fast.</p>
+  </div>
+
+  <div class="cta">
+    <!-- MEMBERS AREA: replace href="#login" with your Kartra members area login link -->
+    <a class="yes" href="#login"><span class="l1">Access Substack Society</span><span class="l2">Go to my members area</span></a>
+  </div>
+
+  <h2>Your first <em>two steps</em></h2>
+  <div class="next" style="margin-top:0">
+    <div class="step"><span class="num">1</span><div><h3>First, tell me about you</h3><p>Fill in your short intake form: where you're starting, what you're building, what you want Substack to do for your business, and where you feel stuck.</p><p style="margin-top:10px"><!-- INTAKE: replace href="#intake" with your intake form link --><a href="#intake" style="font:700 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C2410C">Fill in my intake form →</a></p></div></div>
+    <div class="step"><span class="num">2</span><div><h3>Then, head inside the Society</h3><p>Log in and open <b>START HERE</b>. You'll find your roadmap, your weekly rhythm and your first steps. Your Launch Lab is in the same members area too.</p></div></div>
+  </div>
+  <p class="credit" style="margin-top:18px">You don't need to have it all figured out. Move at your own pace, love.</p>
+
+  <div class="vip">
+    <div class="tag">Want me with you every week?</div>
+    <h2>Upgrade to the <em>Society Mastermind</em></h2>
+    <p>Weekly live Society Gatherings, coaching on your work and a private community. Upgrade within 30 days and everything you paid for Self-Study counts toward it.</p>
+    <a href="mailto:lucinda@hellolucinda.com?subject=Mastermind%20upgrade">Ask me about upgrading</a>
+  </div>
+
+  <div class="coach">
+    <img src="/substack-launch-lab/about_lu.webp" alt="Lucinda Rae">
+    <div>
+      <div class="tag">Your guide</div>
+      <h3>Lucinda Rae</h3>
+      <p>Brand strategist and Substack specialist with 24+ years of experience and 300+ brands built for coaches, authors and creatives.</p>
+      <p>I made $7,200 in my first 10 days on Substack, and now I help women turn their message into a publication that pays them.</p>
+    </div>
+  </div>
+
+</main>
+<footer>© 2027 Lucinda Rae Studio</footer>
+</body>
+</html>
