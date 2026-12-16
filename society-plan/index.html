@@ -98,63 +98,84 @@
   .sig{font:italic 400 34px/1.1 'Instrument Serif',serif;color:#C2125F;margin-top:6px}
   @media(max-width:600px){.note{flex-direction:column;text-align:center}.note p{font-size:18px}}
   @media (prefers-reduced-motion:reduce){.eye,.badge,.bar i,.bar i:after{animation:none}.bar i{width:95%}}
+
+  /* downsell: distinct personal-letter look */
+  body{background:#FBF7F0}
+  .hero{background:radial-gradient(ellipse 70% 80% at 55% 45%,#8A2347 0%,#5A1730 55%,#2E0A18 100%);color:#FBF3E6;padding:22px 20px 70px}
+  .hero .progress p{color:#EBD9DE}.hero .progress b{color:#fff}.hero .bar{background:rgba(255,255,255,.18)}
+  .hero-in{max-width:980px;margin:18px auto 0;display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center}
+  .hero img.me{height:420px}
+  .hero img.me{width:100%;height:380px;object-fit:cover;object-position:top;border-radius:150px 150px 0 0;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .hero .eye{color:#7FB2FF !important;text-align:left}
+  .hero h1{text-align:left;color:#fff;margin:0 0 16px}
+  .hero h1 em{color:#F2C879}
+  .letter p{margin:0 0 11px;font:400 17.5px/1.6 'Red Hat Display',sans-serif;color:#F3E6EA}
+  .letter b{color:#fff}
+  .letter .sig{font:italic 400 34px/1.1 'Instrument Serif',serif;color:#FF6FB5;margin-top:4px}
+  .minibtn{display:inline-block;margin-top:14px;padding:13px 24px;border-radius:999px;background:linear-gradient(100deg,#D9480F,#F08C00);color:#fff;text-decoration:none;font:800 14px 'Montserrat',sans-serif;letter-spacing:.04em;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .pricecard{max-width:600px;margin:-46px auto 0;background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(31,26,36,.18);padding:28px 26px 24px;text-align:center;position:relative}
+  .pricecard .badge{color:#FF1A8C}
+  .incl{max-width:600px;margin:40px auto 0;background:var(--paper);border:1px solid var(--line);padding:24px 28px}
+  .incl h2{margin:0 0 12px;font-size:30px}
+  .incl ul{list-style:none;margin:0;padding:0}
+  .incl li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .incl li:last-child{border-bottom:0}
+  .incl li:before{content:"✓";color:#0A9BA8;font-weight:800}
+  .incl li span{margin-left:auto;font:700 12px 'Montserrat',sans-serif;letter-spacing:.06em;color:var(--gold);white-space:nowrap;padding-top:3px}
+  .incl li.bon{color:#C2125F;font-weight:700}
+  .incl li.bon:before{color:#C2125F}
+  .closing{max-width:600px;margin:34px auto 0;text-align:center}
+  @media(max-width:760px){.hero-in{grid-template-columns:1fr;gap:22px;text-align:center}.hero img.me{width:150px;height:190px;margin:0 auto}.hero .eye,.hero h1{text-align:center}.letter p{font-size:16.5px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-
-  <div class="progress">
-    <div class="bar"><i style="width:95%"></i></div>
+<section class="hero">
+  <div class="progress" style="max-width:520px;margin:0 auto">
+    <div class="bar"><i></i></div>
     <p><b>Order complete ✓</b> · Your Launch Lab is on its way to your inbox</p>
   </div>
+  <div class="hero-in">
+    <img class="me" src="/substack-launch-lab/lu_arch.webp" alt="Lucinda Rae">
+    <div class="letter">
+      <div class="eye">Wait, love. One more thing.</div>
+      <h1>I believe in you too much to let you leave without <em style="white-space:nowrap">the full build.</em></h1>
+      <p>I've watched so many brilliant women sit on their message for years, waiting until they feel ready. <b>You didn't wait. You said yes today.</b></p>
+      <p>The Launch Lab gets you set up. Self-Study is how you keep going, with <b>my whole system in your hands</b>, step by step, until your Substack pays you every month.</p>
+      <p>So here's Substack Society Self-Study, <b>everything included, for $100 less.</b> One time, only here, on this page.</p>
+      <p>I'd love to see what you build. <b>I really believe you can.</b></p>
+      <div class="sig">Lucinda</div>
+      <a class="minibtn" href="#yes">Yes, I'm in for $397 →</a>
+    </div>
+  </div>
+</section>
 
-  <div class="eye">Wait, love. One more thing.</div>
-  <h1>I believe in you too much to let you leave without <em style="white-space:nowrap">the full build.</em></h1>
-  <p class="lead">So here's Substack Society Self-Study, <b>everything included, for $100 less</b>. This is a <b>one-time offer</b>, only here, on this page.</p>
-
-  <img class="mock" src="/society-upgrade/society-mockup.webp" alt="Substack Society Self-Study on a laptop and phone with the member workbook and planners">
-
-  <div class="offer" id="buy">
+<main class="wrap" style="padding-top:0">
+  <div class="pricecard offer" id="buy">
     <div class="badge">$100 off · one time only</div>
     <div class="total">Regular price: $497</div>
     <div class="today">Yours today: $397</div>
     <!-- KARTRA DOWNSELL: replace href="#yes" with the $397 Self-Study downsell checkout link from Kartra -->
     <a class="yes" href="#yes"><span class="l1">YES! Give me the full build</span><span class="l2">Add to my order</span></a>
     <p class="small">$397 will be added to your order · One click · Instant access</p>
-    <!-- KARTRA DOWNSELL: replace href="#no" with the "No thanks" link from Kartra -->
     <a class="no" href="/lab-thank-you">No thanks, I'll start with my Launch Lab</a>
   </div>
 
-  <div class="note">
-    <img src="/substack-launch-lab/lu_arch.webp" alt="Lucinda Rae">
-    <div>
-      <div class="ntag">A note from me</div>
-      <p>Love, I've watched so many brilliant women sit on their message for years, waiting until they feel ready. You didn't wait. You said yes today.</p>
-      <p>The Launch Lab gets you set up. Self-Study is how you keep going, with my whole system in your hands, step by step, until your Substack pays you every month.</p>
-      <p>I'd love to see what you build. I really believe you can.</p>
-      <div class="sig">Lucinda</div>
-    </div>
+  <div class="incl">
+    <h2>Everything is <em>still included</em></h2>
+    <ul>
+      <li>The 4 P's Method: your path from message to money <span>$997 value</span></li>
+      <li>My Signature Frameworks <span>$497 value</span></li>
+      <li>The Brand + Prompt Vault <span>$297 value</span></li>
+      <li>Lifetime access, at your own pace <span>Included</span></li>
+      <li class="bon">Bonus: Your First Paid Launch Blueprint <span>$197 value</span></li>
+    </ul>
   </div>
-
-  <h2>Everything is <em>still included</em></h2>
-  <div class="grid">
-    <div class="g"><img src="/society-upgrade/four-ps.webp" alt="The 4 P's Method"><div><h3>The 4 P's Method</h3><p>Your step-by-step path from message to money: Purpose, Pages, Platform, Profit.</p><span class="val">$997 value</span></div></div>
-    <div class="g"><img src="/society-upgrade/signature-frameworks.webp" alt="My Signature Frameworks"><div><h3>My Signature Frameworks</h3><p>The exact systems I use to turn readers into subscribers, and subscribers into clients.</p><span class="val">$497 value</span></div></div>
-    <div class="g"><img src="/society-upgrade/prompt-vault.webp" alt="The Brand + Prompt Vault"><div><h3>The Brand + Prompt Vault</h3><p>Templates and prompts that make your Substack look and sound expensive, fast.</p><span class="val">$297 value</span></div></div>
-    <div class="g"><img src="/society-upgrade/lifetime-access.webp" alt="Lifetime Access"><div><h3>Lifetime Access</h3><p>Go at your own pace and come back any time you're ready for your next level.</p><span class="val">Included</span></div></div>
-  </div>
-  <div class="bonusrow"><img src="/society-upgrade/bonus-blueprint.webp" alt="Your First Paid Launch Blueprint"><div><span class="tag">Bonus when you add it today</span><h3>Your First Paid Launch Blueprint</h3><p>My step-by-step plan to turn on paid with confidence and make your first sales on Substack.</p><span class="val">$197 value</span></div></div>
   <p class="credit">Everything you pay counts toward the <b>Society Mastermind</b> if you upgrade within 30 days.</p>
 
-  <div class="offer final">
-    <div class="badge">$100 off · one time only</div>
-    <div class="total">Regular price: $497</div>
-    <div class="today">Yours today: $397</div>
-    <a class="yes" href="#yes"><span class="l1">YES! Give me the full build</span><span class="l2">Add to my order</span></a>
-    <p class="small">One click · Instant access</p>
+  <div class="closing offer final">
+    <a class="yes" href="#yes"><span class="l1">YES! Give me the full build</span><span class="l2">$397 · Add to my order</span></a>
     <a class="no" href="/lab-thank-you">No thanks, I'll start with my Launch Lab</a>
   </div>
-
 </main>
 <footer>© 2027 Lucinda Rae Studio</footer>
 </body>
