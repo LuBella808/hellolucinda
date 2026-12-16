@@ -83,15 +83,17 @@
   footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 20px 40px}
   @media(max-width:560px){.mock{max-width:300px}.eye{font-size:11px}.today{margin-bottom:14px}.yes{padding:16px 18px}.wrap{padding:16px 16px 50px}.item{grid-template-columns:1fr}.item .val{grid-column:1;grid-row:auto;padding:0}.lead{font-size:16.5px}}
   /* teal accents + motion */
-  .eye{display:table;margin:0 auto 12px;background:#DDF7F8;color:#0A7C86;border:1px solid #9FE3E8;border-radius:999px;padding:8px 18px;font-size:12px;box-shadow:0 6px 18px rgba(20,170,182,.18);animation:pop .7s cubic-bezier(.2,1.4,.4,1) .35s both}
+  .eye{display:block;margin:0 0 10px;color:#0A9BA8;font:800 15px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;animation:pop .7s cubic-bezier(.2,1.4,.4,1) .35s both}
   @keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
   .bar i{position:relative;overflow:hidden;width:0;animation:fill 1.4s ease-out .1s forwards}
   .bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.7) 50%,transparent 80%);transform:translateX(-100%);animation:shimmer 2.2s ease-in-out 1.4s infinite}
   @keyframes fill{to{width:90%}}
   @keyframes shimmer{to{transform:translateX(100%)}}
-  .credit{display:table;margin:16px auto 0;background:#DDF7F8;color:#0A5E66;border:1px solid #9FE3E8;border-radius:999px;padding:10px 20px;font-size:15px}
+  .credit{display:block;margin:16px auto 0;text-align:center;font-size:16px;color:#3A3340}
   .credit b{color:#0A7C86}
   @media (prefers-reduced-motion:reduce){.eye,.bar i,.bar i:after{animation:none}.bar i{width:90%}}
+  .raves{display:grid;gap:12px;max-width:620px;margin:22px auto 0}
+  .raves img{width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 10px 26px rgba(31,26,36,.07)}
 </style>
 </head>
 <body>
@@ -138,6 +140,12 @@
   <div class="quote">
     <p>"Rather than spending hours and hours trying to figure everything out on my own, Lucinda made the entire process feel easy. I felt genuinely seen and supported throughout the whole process."</p>
     <div class="who"><span class="stars">★★★★★</span>Janice Gallant · Soulfully Aligned Woman</div>
+  </div>
+
+
+  <div class="raves">
+    <img src="/substack-launch-lab/raves/psalm.webp" alt="Psalm Pollock: New high ticket client within 48 hours!">
+    <img src="/substack-launch-lab/raves/shelley.webp" alt="Shelley Vecchitto: I love my site soul much, even years later!">
   </div>
 
   <div class="offer final">
