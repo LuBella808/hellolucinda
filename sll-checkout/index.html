@@ -23,7 +23,7 @@
   *{box-sizing:border-box}
   html,body{margin:0}
   body{background:var(--cream);color:var(--ink);font:400 16px/1.6 'Red Hat Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  .col{max-width:1000px;margin:0 auto;padding:0 24px 60px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+  .col{max-width:1040px;margin:0 auto;padding:34px 24px 60px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
   .side{position:sticky;top:20px;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 50px rgba(31,26,36,.08);padding:4px 26px 24px}
   .side h2{margin-top:20px}
   .phead{max-width:760px;margin:0 auto;padding:26px 20px 6px}
@@ -38,6 +38,16 @@
   .price .note{font-size:13px;letter-spacing:.06em;color:var(--muted)}
 
   /* form */
+  .lefthead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}
+  .eye{font:700 11px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .lock{font-size:12.5px;color:var(--muted)}
+  .side .mock{width:100%;max-width:100%;margin:8px auto 0}
+  .promise{text-align:center;font:400 26px/1.2 'Instrument Serif',serif;margin:6px 0 10px}
+  .promise em{color:var(--gold);white-space:nowrap}
+  .pricebox{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 0 16px;border-bottom:1px solid var(--line)}
+  .pricebox .was{color:var(--muted);text-decoration:line-through;font-size:15px}
+  .pricebox .now{font:400 40px/1 'Instrument Serif',serif}
+  .pricebox .note{width:100%;text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
   .formcard{background:none;border:0;box-shadow:none;padding:0}
   .kartra-wrap{min-height:480px}
   .kartra-wrap .js_kt_asset_embed{width:100%}
@@ -59,20 +69,14 @@
   .quote .who{font:700 11px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .quote .stars{color:var(--gold);letter-spacing:2px;margin-right:6px}
   footer{text-align:center;font-size:12.5px;color:var(--muted);padding:10px 20px 40px}
-  @media(max-width:880px){.col{grid-template-columns:1fr;gap:10px;padding:0 16px 50px}.side{position:static;background:none;border:0;box-shadow:none;padding:0}}
+  @media(max-width:880px){.col{grid-template-columns:1fr;gap:18px;padding:16px 14px 50px}.side{position:static;background:none;border:0;box-shadow:none;padding:0}}
   @media(max-width:560px){.col{padding:18px 14px 50px}.formcard{padding:14px 10px}.price .now{font-size:38px}}
 </style>
 </head>
 <body>
-<header class="phead">
-  <img class="mock" src="/substack-launch-lab/sll-mockup.webp" alt="Substack Launch Lab course, templates and Money Notes Kit on desktop, tablet and phone">
-  <h1 class="ptitle">Substack <em>Launch Lab</em></h1>
-  <p class="psub">Your one-day Substack setup for 2027</p>
-  <div class="price"><span class="now">$67</span><span class="note">ONE PAYMENT · INSTANT ACCESS</span></div>
-
-</header>
 <main class="col">
   <section>
+  <div class="lefthead"><span class="eye">You're one step away</span><span class="lock">🔒 Secure checkout</span></div>
 
   <div class="formcard">
     <!-- KARTRA CHECKOUT EMBED -->
@@ -86,6 +90,9 @@
   </section>
 
   <aside class="side">
+  <img class="mock" src="/substack-launch-lab/sll-mockup.webp" alt="Substack Launch Lab course, templates and Money Notes Kit on desktop, tablet and phone">
+  <p class="promise">Set up your Substack to <em>make money</em> in one day.</p>
+  <div class="pricebox"><span class="was">$1,673 value</span><span class="now">$67</span><span class="note">one payment · instant access</span></div>
   <h2>What's inside</h2>
   <p class="sub">Short videos plus fill-in templates for every step.</p>
   <ul class="items">
