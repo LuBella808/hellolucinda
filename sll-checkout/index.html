@@ -44,6 +44,8 @@
   h1 em{font-style:italic;background:linear-gradient(100deg,#9A6A22,#D9B26A 45%,#A8772C);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .12em .12em .02em;margin:0 -.08em 0 -.02em}
   .lead{color:var(--muted);max-width:520px;margin:0 0 26px}
   .card{background:rgba(255,253,249,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 60px rgba(31,26,36,.1);padding:30px}
+  .kartra-wrap{min-height:220px}
+  .kartra-wrap .dg_frame{margin:0 auto;width:100%;max-width:520px!important}
   .embed{min-height:560px;position:relative;border:1.5px dashed rgba(184,134,59,.55);background:repeating-linear-gradient(135deg,rgba(217,178,106,.06) 0 14px,transparent 14px 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:10px}
   .embed .tag{font:700 11px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
   .embed h3{font:400 30px/1.15 'Instrument Serif',serif;margin:0}
@@ -106,15 +108,9 @@
            Paste your Kartra checkout embed code below, replacing the
            whole <div class="embed">…</div> placeholder block.
            ============================================================ -->
-      <div class="embed" id="kartra-checkout">
-        <div class="tag">Checkout goes here</div>
-        <h3>Kartra checkout embed</h3>
-        <p>Paste the Kartra embed code in this spot. The order form, order bump and payment fields will show up here.</p>
-        <div class="fake" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <div class="bump">☐ <b>Yes, add the Substack Strategist</b> · order bump</div>
-          <span class="pay">Complete my order · $67</span>
-        </div>
+      <div class="kartra-wrap">
+        <div class="dg_frame js_kartra_trackable_object" data-kt-type="checkout" data-kt-value="20fab09ccb834f5f73319966126174fc" data-kt-owner="okboW6Yr" rel="20fab09ccb834f5f73319966126174fc" style="height:220px; max-width:500px"></div>
+        <script type="text/javascript" src="https://yourcreativelife.kartra.com/resources/js/frame"></script>
       </div>
       <!-- ===================== END KARTRA EMBED ===================== -->
     </div>
