@@ -40,10 +40,20 @@
   .steps i{width:28px;height:1px;background:var(--gold2);display:inline-block}
   .wrap{max-width:1160px;margin:0 auto;padding:28px 28px 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
   .eyebrow{font:700 12px 'Montserrat',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-  h1{font:400 clamp(40px,5vw,62px)/1.06 'Instrument Serif',serif;margin:10px 0 14px;letter-spacing:-.01em}
+  h1{font:400 clamp(34px,4.2vw,52px)/1.06 'Instrument Serif',serif;margin:10px 0 14px;letter-spacing:-.01em}
   h1 em{font-style:italic;background:linear-gradient(100deg,#9A6A22,#D9B26A 45%,#A8772C);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .12em .12em .02em;margin:0 -.08em 0 -.02em}
   .lead{color:var(--muted);max-width:520px;margin:0 0 26px}
   .card{background:rgba(255,253,249,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 60px rgba(31,26,36,.1);padding:30px}
+  .orderline{display:flex;align-items:center;gap:16px;background:rgba(255,253,249,.85);border:1px solid #E8DCC6;padding:12px 18px 12px 12px;margin:0 0 14px}
+  .orderline img{width:104px;height:72px;object-fit:contain;flex:none}
+  .ol-text{flex:1;min-width:0}
+  .ol-name{font:400 26px/1.1 'Instrument Serif',serif}
+  .ol-name em{color:var(--gold)}
+  .ol-sub{font-size:13px;color:var(--muted);margin-top:3px}
+  .ol-price{font:400 36px/1 'Instrument Serif',serif}
+  .formcard{padding:22px 26px}
+  .secureline{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  @media(min-width:881px){.summary{position:sticky;top:20px}}
   .kartra-wrap{min-height:220px}
   .kartra-wrap .dg_frame{margin:0 auto;width:100%;max-width:520px!important}
   .embed{min-height:560px;position:relative;border:1.5px dashed rgba(184,134,59,.55);background:repeating-linear-gradient(135deg,rgba(217,178,106,.06) 0 14px,transparent 14px 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:10px}
@@ -83,7 +93,7 @@
   .trust span:before{content:"✓ ";color:var(--gold)}
   footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 40px}
   footer a{color:var(--muted)}
-  @media(max-width:880px){.wrap{grid-template-columns:1fr;gap:28px;padding:18px 18px 50px}.card{padding:22px}.embed{min-height:460px;padding:30px 18px}.top{padding:18px}.secure{display:none}.steps{gap:6px;font-size:9.5px;letter-spacing:.12em}.steps i{width:14px}}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr;gap:28px;padding:18px 18px 50px}.card{padding:22px}.embed{min-height:460px;padding:30px 18px}.top{padding:18px}.secure{display:none}.steps{gap:6px;font-size:9.5px;letter-spacing:.12em}.steps i{width:14px}.summary .mock{display:none}.orderline img{width:84px;height:60px}.ol-name{font-size:20px}.ol-sub{font-size:12px}.ol-price{font-size:28px}.orderline{gap:12px;padding:10px 14px 10px 10px}.formcard{padding:16px 14px}}
 </style>
 </head>
 <body>
@@ -99,10 +109,18 @@
 
   <section>
     <div class="eyebrow">You're one step away</div>
-    <h1>Let's set up your Substack to <em>make money.</em></h1>
-    <p class="lead">Enter your details below and you'll get instant access to all six parts, the templates and your bonuses. Your Trust to Profit Funnel™ starts today.</p>
+    <h1>Set up your Substack to <em>make money.</em></h1>
 
-    <div class="card">
+    <div class="orderline">
+      <img src="/substack-launch-lab/sll-mockup.webp" alt="Substack Launch Lab">
+      <div class="ol-text">
+        <div class="ol-name">Substack <em>Launch Lab</em></div>
+        <div class="ol-sub">6 parts · videos · templates · 3 bonuses</div>
+      </div>
+      <div class="ol-price">$67</div>
+    </div>
+
+    <div class="card formcard">
       <!-- ============================================================
            KARTRA CHECKOUT EMBED
            Paste your Kartra checkout embed code below, replacing the
@@ -113,13 +131,14 @@
         <script type="text/javascript" src="https://yourcreativelife.kartra.com/resources/js/frame"></script>
       </div>
       <!-- ===================== END KARTRA EMBED ===================== -->
+      <div class="secureline"><span>🔒 Secure checkout</span><span>Instant access</span><span>One payment, yours to keep</span></div>
     </div>
   </section>
 
   <aside class="card summary">
     <img class="mock" src="/substack-launch-lab/sll-mockup.webp" alt="Substack Launch Lab course, templates and Money Notes Kit on desktop, tablet and phone">
     <div class="ptitle">Substack <em>Launch Lab</em></div>
-    <div class="psub">Your Substack Sales, Marketing &amp; Publishing System for 2027</div>
+    <div class="psub">Your one-day Substack setup for 2027</div>
 
     <h2>What's inside</h2>
     <p class="sub">Short videos plus fill-in templates for every step.</p>
