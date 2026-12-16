@@ -114,7 +114,8 @@
   .art{position:relative;justify-self:center;width:340px;height:470px}
   .art .me{position:relative;z-index:2;width:340px;height:470px;object-fit:cover;object-position:top;border-radius:170px 170px 0 0;box-shadow:0 40px 80px rgba(0,0,0,.4)}
   .art .outline{position:absolute;z-index:1;left:-22px;top:-22px;width:340px;height:470px;border:1px solid rgba(242,200,121,.75);border-radius:170px 170px 0 0}
-  .art .sun{position:absolute;z-index:3;right:-18px;top:44px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#FFE6B0,#F08C00 55%,#C2125F);box-shadow:0 0 40px rgba(240,140,0,.55)}
+  .art .glow{position:absolute;z-index:0;left:-90px;top:10px;width:520px;height:520px;border-radius:48% 52% 44% 56% / 55% 45% 55% 45%;background:radial-gradient(circle at 45% 45%,rgba(255,180,80,1),rgba(245,115,20,.8) 38%,rgba(214,40,110,.35) 62%,transparent 74%);filter:blur(30px);animation:breathe 7s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.07) rotate(6deg)}}
   .copy .eye{color:#8CB8FF !important;text-align:left;margin-bottom:14px}
   .copy h1{text-align:left;color:#fff;font-size:clamp(32px,4.2vw,50px);line-height:1.1;margin:0 0 26px}
   .copy h1 em{color:#F2C879}
@@ -126,10 +127,11 @@
   .sigrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px}
   .sig{font:italic 400 36px/1 'Instrument Serif',serif;color:#C2125F}
   .minibtn{display:inline-block;padding:13px 24px;border-radius:999px;background:linear-gradient(100deg,#D9480F,#F08C00);color:#fff;text-decoration:none;font:800 14px 'Montserrat',sans-serif;letter-spacing:.04em;box-shadow:0 10px 26px rgba(232,89,12,.35)}
-  @media(max-width:860px){.hero-in{grid-template-columns:1fr;gap:34px}.art{width:220px;height:300px}.art .me,.art .outline{width:220px;height:300px;border-radius:110px 110px 0 0}.art .outline{left:-14px;top:-14px}.art .sun{width:52px;height:52px;right:-12px;top:26px}.copy .eye,.copy h1{text-align:center}.paper{padding:22px 20px 18px}.sigrow{justify-content:center}}
-  @media (prefers-reduced-motion:reduce){.topline i,.topline i:after{animation:none}}
+  @media(max-width:860px){.hero-in{grid-template-columns:1fr;gap:34px}.art{width:220px;height:300px}.art .me,.art .outline{width:220px;height:300px;border-radius:110px 110px 0 0}.art .outline{left:-14px;top:-14px}.art .glow{width:320px;height:320px;left:-50px;top:10px}.copy .eye,.copy h1{text-align:center}.paper{padding:22px 20px 18px}.sigrow{justify-content:center}}
+  @media (prefers-reduced-motion:reduce){.topline i,.topline i:after,.art .glow{animation:none}}
   .pricecard{max-width:600px;margin:-46px auto 0;background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(31,26,36,.18);padding:28px 26px 24px;text-align:center;position:relative}
   .pricecard .badge{color:#FF1A8C}
+  .today{color:#E0137A !important}
   .incl{max-width:600px;margin:40px auto 0;background:var(--paper);border:1px solid var(--line);padding:24px 28px}
   .incl h2{margin:0 0 12px;font-size:30px}
   .incl ul{list-style:none;margin:0;padding:0}
@@ -149,7 +151,7 @@
   <div class="status"><span class="dot"></span>Order complete · Your Launch Lab is on its way to your inbox</div>
   <div class="hero-in">
     <div class="art">
-      <span class="sun"></span>
+      <span class="glow"></span>
       <span class="outline"></span>
       <img class="me" src="/substack-launch-lab/lu_arch.webp" alt="Lucinda Rae">
     </div>
@@ -158,10 +160,9 @@
       <h1>I believe in you too much to let you leave without <em style="white-space:nowrap">the full build.</em></h1>
       <div class="paper">
         <div class="plabel">A note from Lucinda</div>
-        <p>I've watched so many brilliant women sit on their message for years, waiting until they feel ready. <b>You didn't wait. You said yes today.</b></p>
-        <p>The Launch Lab gets you started in a day. Self-Study is <b>the full build</b>: your brand and design, your positioning, every page of your publication, and your money and growth plan, with <b>my whole system in your hands</b>, step by step.</p>
-        <p>So here's Substack Society Self-Study, <b>everything included, for $100 less.</b> One time, only here, on this page.</p>
-        <p>I'd love to see what you build. <b>I really believe you can.</b></p>
+        <p>I've watched so many brilliant women wait years to share their message. <b>You didn't wait. You said yes today.</b></p>
+        <p>Self-Study is <b>the full build</b>: your brand, your positioning, every page, and your money and growth plan, step by step.</p>
+        <p>So it's yours for <b>$100 less</b>, one time, only on this page. <b>I really believe you can.</b></p>
         <div class="sigrow"><span class="sig">Lucinda</span><a class="minibtn" href="#yes">Yes, I'm in for $397 →</a></div>
       </div>
     </div>
