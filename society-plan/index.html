@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefer to spread it out? · Substack Society Self-Study</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600;700;800&family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1F1A24;--cream:#FBF7F0;--paper:#FFFDF9;--gold:#B8863B;--muted:#6E6470;--line:#E8DCC6;--burg:#5A1730}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--ink);font:400 17px/1.6 'Red Hat Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 20px 60px}
+
+  /* progress */
+  .progress{max-width:520px;margin:0 auto 18px;text-align:center}
+  .bar{height:10px;border-radius:99px;background:#EADFCB;overflow:hidden}
+  .bar i{display:block;height:100%;width:90%;border-radius:99px;background:linear-gradient(90deg,#D9480F,#F08C00)}
+  .progress p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+  .progress b{color:var(--ink)}
+
+  .eye{text-align:center;font:800 13px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2410C;margin:0 0 10px}
+  h1{text-align:center;font:400 clamp(32px,5.4vw,50px)/1.05 'Instrument Serif',serif;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{color:var(--gold)}
+  .lead{text-align:center;max-width:600px;margin:0 auto 10px;font-size:17px;color:#3A3340}
+  .mock{display:block;width:100%;max-width:340px;margin:0 auto 6px;height:auto;filter:drop-shadow(0 24px 34px rgba(31,26,36,.16))}
+
+  /* offer block */
+  .offer{text-align:center;margin:8px 0 4px}
+  .total{font:700 clamp(22px,4.6vw,36px)/1.1 'Montserrat',sans-serif;letter-spacing:.01em;color:#8A7F86;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#1F1A24;text-transform:uppercase}
+  .today{font:800 clamp(28px,6vw,50px)/1.05 'Montserrat',sans-serif;color:#C2410C;text-transform:uppercase;margin:6px 0 20px}
+  .yes{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:100%;max-width:520px;padding:20px 24px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(100deg,#D9480F,#E8590C 45%,#F08C00);box-shadow:0 14px 34px rgba(232,89,12,.38);transition:transform .2s,filter .2s;border:0;cursor:pointer}
+  .yes:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .yes .l1{font:800 clamp(20px,3.6vw,26px)/1.15 'Montserrat',sans-serif}
+  .yes .l2{font:600 14px 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.92}
+  .small{font-size:13.5px;color:#3A3340;margin:12px 0 0}
+  .no{display:inline-block;margin-top:18px;font-size:14px;color:#8A7F86}
+  .no:hover{color:var(--ink)}
+
+  /* inside */
+  h2{text-align:center;font:400 38px/1.1 'Instrument Serif',serif;margin:54px 0 18px}
+  h2 em{color:var(--gold)}
+  .items{display:grid;gap:12px}
+  .item{background:var(--paper);border:1px solid var(--line);padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:start}
+  .item h3{margin:0;font:400 25px/1.15 'Instrument Serif',serif}
+  .item p{margin:0;grid-column:1/2;font-size:15.5px;color:#3A3340}
+  .item .val{grid-column:2;grid-row:1/3;font:700 13px 'Montserrat',sans-serif;letter-spacing:.06em;color:var(--gold);white-space:nowrap;padding-top:6px}
+  .bonus{background:var(--burg);color:#FBF3E6;border:0;position:relative}
+  .bonus h3{color:#fff}
+  .bonus p{color:#EBD9DE}
+  .bonus .val{color:#E8C07A}
+  .bonus .tag{grid-column:1/3;font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:#E8C07A;text-transform:uppercase}
+  .credit{margin:16px 0 0;text-align:center;font-size:16px}
+  .credit b{color:var(--burg)}
+
+  /* why now */
+  .why{background:var(--paper);border:1px solid var(--line);padding:26px 28px;margin-top:40px}
+  .why h2{margin:0 0 10px;font-size:32px}
+  .why p{margin:0 0 10px}
+  .quote{border-left:3px solid #D9B26A;padding:6px 0 6px 20px;margin:34px auto 0;max-width:620px}
+  .quote p{margin:0 0 8px;font:italic 400 22px/1.35 'Instrument Serif',serif}
+  .quote .who{font:700 11px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .quote .stars{color:var(--gold);letter-spacing:2px;margin-right:6px}
+  .final{margin-top:40px}
+  footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 20px 40px}
+  @media(max-width:560px){.mock{max-width:300px}.eye{font-size:11px}.today{margin-bottom:14px}.yes{padding:16px 18px}.wrap{padding:16px 16px 50px}.item{grid-template-columns:1fr}.item .val{grid-column:1;grid-row:auto;padding:0}.lead{font-size:16.5px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="progress">
+    <div class="bar"><i style="width:95%"></i></div>
+    <p><b>Order complete ✓</b> · Your Launch Lab is on its way to your inbox</p>
+  </div>
+
+  <div class="eye">One last chance at this offer</div>
+  <h1>Want Self-Study, but <em>$497 today</em> felt like a lot?</h1>
+  <p class="lead">Totally fair. Here's the same complete system, spread into three easy payments.</p>
+
+  <img class="mock" src="/society-upgrade/society-mockup.webp" alt="Substack Society Self-Study on a laptop and phone with the member workbook and planners">
+
+  <div class="offer" id="buy">
+    <div class="total">Total value: $1,988</div>
+    <div class="today">3 payments of $177</div>
+    <!-- KARTRA DOWNSELL: replace href="#yes" with the payment-plan "Yes" link from Kartra -->
+    <a class="yes" href="#yes"><span class="l1">YES! Spread it out for me</span><span class="l2">Add to my order</span></a>
+    <p class="small">$177 today, then $177 in 30 and 60 days · One click · Instant access</p>
+    <!-- KARTRA DOWNSELL: replace href="#no" with the "No thanks" link from Kartra -->
+    <a class="no" href="#no">No thanks, I'll start with my Launch Lab</a>
+  </div>
+
+  <h2>Everything is <em>still included</em></h2>
+  <div class="items">
+    <div class="item"><h3>The 4 P's Method</h3><span class="val">$997 value</span><p>Purpose, Pages, Platform, Profit, one clear step at a time.</p></div>
+    <div class="item"><h3>My Signature Frameworks</h3><span class="val">$497 value</span><p>The Affluent Creator Code™, Authority Publication™ and Trust to Profit Funnel™.</p></div>
+    <div class="item"><h3>The Brand + Prompt Vault</h3><span class="val">$297 value</span><p>Templates and prompts that make your Substack look and sound expensive, fast.</p></div>
+    <div class="item"><h3>Lifetime Access</h3><span class="val">Included</span><p>Learn at your own pace and come back any time.</p></div>
+    <div class="item bonus"><span class="tag">Bonus when you add it today</span><h3>Your First Paid Launch Blueprint</h3><span class="val">$197 value</span><p>Turn on paid with confidence and make your first sales on Substack.</p></div>
+  </div>
+  <p class="credit">Everything you pay counts toward the <b>Society Mastermind</b> if you upgrade within 30 days.</p>
+
+  <div class="offer final">
+    <div class="today">3 payments of $177</div>
+    <a class="yes" href="#yes"><span class="l1">YES! Spread it out for me</span><span class="l2">Add to my order</span></a>
+    <p class="small">One click · Instant access</p>
+    <a class="no" href="#no">No thanks, I'll start with my Launch Lab</a>
+  </div>
+
+</main>
+<footer>© 2027 Lucinda Rae Studio</footer>
+</body>
+</html>
