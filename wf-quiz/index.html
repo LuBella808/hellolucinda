@@ -77,6 +77,7 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 <style>
 body::before{content:"";position:fixed;right:-14vw;top:-18vh;width:62vw;height:62vh;max-width:820px;max-height:620px;pointer-events:none;z-index:-1;filter:blur(40px);background:radial-gradient(closest-side,rgba(226,194,126,.3),rgba(201,161,90,.12) 55%,rgba(201,161,90,0));border-radius:58% 42% 55% 45%/48% 52% 48% 52%}
 .strip img{transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease,box-shadow .3s ease}
+.strip img[style*="scaleX(-1)"]:hover{transform:translateY(-6px) scale(1.04) scaleX(-1)!important}
 .strip img:hover{transform:translateY(-6px) scale(1.04);filter:brightness(1.12) saturate(1.08);box-shadow:0 14px 34px rgba(226,194,126,.35);position:relative;z-index:2}
 .grid button{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s}
 .grid button img{transition:filter .25s ease,transform .4s ease}
