@@ -130,9 +130,12 @@ footer.lr{background:#05020F}
 .rv-txt h2{font-family:var(--display);font-size:clamp(2.6rem,5vw,4.2rem);margin:10px 0 8px;color:#fff;text-shadow:0 0 30px var(--c)}
 .rv-txt .line{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#FFE7A8}
 .rv-txt p{margin-top:14px;color:rgba(255,246,236,.85)}
-.rv-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.rv-btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
 .rv-btns a,.rv-btns button{font-family:var(--sans);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.88rem;border-radius:999px;padding:16px 26px;cursor:pointer;text-decoration:none}
-.rv-go{background:var(--pink);color:#fff;border:0;box-shadow:0 0 30px rgba(232,25,122,.6)}
+.rv-go{position:relative;overflow:hidden;background:linear-gradient(100deg,#E8197A,#FF4FB8 45%,#B04BFF);color:#fff;border:0;font-size:1rem!important;padding:19px 34px!important;box-shadow:0 0 34px rgba(255,46,166,.7);animation:goglow 1.8s ease-in-out infinite}
+.rv-go::after{content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:goshine 2.2s ease-in-out infinite}
+@keyframes goshine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes goglow{50%{box-shadow:0 0 60px rgba(255,46,166,.95),0 0 110px rgba(176,75,255,.5);transform:scale(1.04)}}
 .rv-ghost{background:transparent;color:#FFF6EC;border:1px solid rgba(255,246,236,.5)}
 @media(max-width:820px){.rv-card{grid-template-columns:1fr;gap:20px;text-align:center}.rv-btns{justify-content:center}}
 
@@ -183,8 +186,8 @@ footer.lr{background:#05020F}
 .stepc p{color:rgba(255,246,236,.8)}
 .offer{max-width:820px;margin:0 auto;text-align:center;padding:50px 34px;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(var(--g),.35),rgba(20,8,50,.6) 70%);border:1px solid rgba(var(--g),.5);box-shadow:0 0 60px rgba(var(--g),.25)}
 .others{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.others a{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 0 0 1px rgba(var(--og),.6),0 0 30px rgba(var(--og),.35);transition:transform .3s}
-.others a:hover{transform:translateY(-4px)}
+.others .ot{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 0 0 1px rgba(var(--og),.6),0 0 30px rgba(var(--og),.35);transition:transform .3s}
+
 .others img{width:100%;height:100%;object-fit:cover}
 .others span{position:absolute;left:0;right:0;bottom:0;padding:30px 10px 12px;background:linear-gradient(transparent,rgba(7,3,26,.9));font-family:var(--display);font-size:1.3rem;color:#fff;text-align:center}
 @media(max-width:700px){.others{grid-template-columns:1fr}}
@@ -216,9 +219,9 @@ footer.lr{background:#05020F}
   <p class="lead" style="margin:16px auto 0">You already shine. In one VIP Substack Day I build your Substack for you, from logo and pages to content pillars and your welcome sequence, so your glow turns into income with ease.</p>
   <div class="btns" style="justify-content:center"><a class="btn" href="/substack-day">See Substack Day</a><a class="btn ghost" href="/wealth-funnel">See the Wealth Funnel</a></div>
  </div></div></section>
- <section class="sp-sec" style="padding-top:20px"><div class="wrap"><div class="center rv"><p class="kicker">Curious about the other stars?</p></div>
-  <div class="others" style="margin-top:26px"><a href="/starpower/shy-star" style="--og:47,107,255"><img src="/starpower/shy-star.webp" alt="Shy Star" loading="lazy"><span>Shy Star</span></a><a href="/starpower/emerging-light" style="--og:255,122,26"><img src="/starpower/emerging-light.webp" alt="Emerging Light" loading="lazy"><span>Emerging Light</span></a><a href="/starpower/soulful-superstar" style="--og:155,92,255"><img src="/starpower/soulful-superstar.webp" alt="Soulful Superstar" loading="lazy"><span>Soulful Superstar</span></a></div>
-  <p class="center" style="margin-top:30px"><a href="/starpower" style="color:#FFD27A">Retake the quiz ✦</a></p></div></section>
+ <section class="sp-sec" style="padding-top:20px"><div class="wrap"><div class="center rv"><p class="kicker">The other stars</p><h2 style="margin-top:8px">Every light shines <em class="serif-i">differently</em></h2></div>
+  <div class="others" style="margin-top:26px"><div class="ot" style="--og:47,107,255"><img src="/starpower/shy-star.webp" alt="Shy Star" loading="lazy"><span>Shy Star</span></div><div class="ot" style="--og:255,122,26"><img src="/starpower/emerging-light.webp" alt="Emerging Light" loading="lazy"><span>Emerging Light</span></div><div class="ot" style="--og:155,92,255"><img src="/starpower/soulful-superstar.webp" alt="Soulful Superstar" loading="lazy"><span>Soulful Superstar</span></div></div>
+  <div class="btns" style="justify-content:center;margin-top:34px"><a class="btn ghost" href="/starpower#quiz">Retake the quiz ✦</a></div></div></section>
 </div>
 <canvas id="trail" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300"></canvas>
 
