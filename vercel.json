@@ -2,10 +2,32 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/books", "destination": "/books/index.html" },
-    { "source": "/speaking", "destination": "/speaking/index.html" },
-    { "source": "/vip", "destination": "/vip/index.html" },
-    { "source": "/known", "destination": "/known/index.html" },
-    { "source": "/fasttrack", "destination": "/fasttrack/index.html" }
+    {
+      "source": "/books",
+      "destination": "/books/index.html"
+    },
+    {
+      "source": "/speaking",
+      "destination": "/speaking/index.html"
+    },
+    {
+      "source": "/vip",
+      "destination": "/vip/index.html"
+    },
+    {
+      "source": "/known",
+      "destination": "/known/index.html"
+    },
+    {
+      "source": "/fasttrack",
+      "destination": "/fasttrack/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/substack-society",
+      "destination": "https://lucindaraestudio.com/substack-society",
+      "permanent": false
+    }
   ]
 }

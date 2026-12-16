@@ -146,6 +146,8 @@
   .yes:after,.minibtn:after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-18deg);animation:btnshine 3.2s ease-in-out 1s infinite;pointer-events:none}
   @keyframes btnshine{0%{transform:translateX(-120%) skewX(-18deg)}45%,100%{transform:translateX(320%) skewX(-18deg)}}
   @media (prefers-reduced-motion:reduce){.yes:after,.minibtn:after{animation:none;display:none}}
+  .mmlink{color:inherit;text-decoration:underline;text-decoration-color:rgba(184,134,59,.6);text-underline-offset:3px}
+  .mmlink:hover{text-decoration-color:currentColor}
 </style>
 </head>
 <body>
@@ -193,7 +195,7 @@
       <li class="bon">Bonus: Your First Paid Launch Blueprint <span>$197 value</span></li>
     </ul>
   </div>
-  <p class="credit">Everything you pay counts toward the <b>Society Mastermind</b> if you upgrade within 30 days.</p>
+  <p class="credit">Everything you pay counts toward the <a href="/substack-society" target="_blank" rel="noopener" class="mmlink"><b>Society Mastermind</b></a> if you upgrade within 30 days.</p>
 
   <div class="closing offer final">
     <a class="yes" href="#yes"><span class="l1">YES! Give me the full build</span><span class="l2">$397 · Add to my order</span></a>
