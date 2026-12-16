@@ -44,6 +44,19 @@
   /* inside */
   h2{text-align:center;font:400 38px/1.1 'Instrument Serif',serif;margin:54px 0 18px}
   h2 em{color:var(--gold)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .g{background:var(--paper);border:1px solid var(--line);padding:16px;display:flex;gap:16px;align-items:center}
+  .g img{width:130px;height:auto;flex:none}
+  .g h3,.bonusrow h3{margin:0 0 4px;font:800 17px/1.25 'Montserrat',sans-serif}
+  .g p,.bonusrow p{margin:0 0 6px;font-size:15px;line-height:1.5;color:#3A3340}
+  .g .val,.bonusrow .val{font:700 12px 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .bonusrow{margin-top:14px;background:var(--burg);color:#FBF3E6;padding:20px 24px;display:flex;gap:22px;align-items:center}
+  .bonusrow img{width:190px;height:auto;flex:none}
+  .bonusrow .tag{display:block;font:800 11px 'Montserrat',sans-serif;letter-spacing:.2em;color:#E8C07A;text-transform:uppercase;margin-bottom:6px}
+  .bonusrow h3{color:#fff;font-size:20px}
+  .bonusrow p{color:#EBD9DE}
+  .bonusrow .val{color:#E8C07A}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.g img{width:104px}.bonusrow{flex-direction:column;text-align:center}.bonusrow img{width:220px}}
   .items{display:grid;gap:12px}
   .item{background:var(--paper);border:1px solid var(--line);padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:start}
   .item h3{margin:0;font:400 25px/1.15 'Instrument Serif',serif}
@@ -95,13 +108,13 @@
   </div>
 
   <h2>Here's everything <em>you get</em></h2>
-  <div class="items">
-    <div class="item"><h3>The 4 P's Method</h3><span class="val">$997 value</span><p>Purpose, Pages, Platform, Profit. Get crystal clear on your message, create pages people love to read, grow a platform you own, and turn it all into profit, one clear step at a time.</p></div>
-    <div class="item"><h3>My Signature Frameworks</h3><span class="val">$497 value</span><p>The Affluent Creator Code™, Authority Publication™ and Trust to Profit Funnel™: the exact systems I use to turn readers into subscribers and subscribers into clients.</p></div>
-    <div class="item"><h3>The Brand + Prompt Vault</h3><span class="val">$297 value</span><p>Gorgeous templates and ready-to-use prompts that make your Substack look and sound expensive, fast.</p></div>
-    <div class="item"><h3>Lifetime Access</h3><span class="val">Included</span><p>Learn at your own pace and come back any time you're ready for your next level.</p></div>
-    <div class="item bonus"><span class="tag">Bonus when you add it today</span><h3>Your First Paid Launch Blueprint</h3><span class="val">$197 value</span><p>Turn on paid with confidence and make your first sales on Substack with my step-by-step plan.</p></div>
+  <div class="grid">
+    <div class="g"><img src="/society-upgrade/four-ps.webp" alt="The 4 P's Method"><div><h3>The 4 P's Method</h3><p>Your step-by-step path from message to money: Purpose, Pages, Platform, Profit.</p><span class="val">$997 value</span></div></div>
+    <div class="g"><img src="/society-upgrade/signature-frameworks.webp" alt="My Signature Frameworks"><div><h3>My Signature Frameworks</h3><p>The exact systems I use to turn readers into subscribers, and subscribers into clients.</p><span class="val">$497 value</span></div></div>
+    <div class="g"><img src="/society-upgrade/prompt-vault.webp" alt="The Brand + Prompt Vault"><div><h3>The Brand + Prompt Vault</h3><p>Templates and prompts that make your Substack look and sound expensive, fast.</p><span class="val">$297 value</span></div></div>
+    <div class="g"><img src="/society-upgrade/lifetime-access.webp" alt="Lifetime Access"><div><h3>Lifetime Access</h3><p>Go at your own pace and come back any time you're ready for your next level.</p><span class="val">Included</span></div></div>
   </div>
+  <div class="bonusrow"><img src="/society-upgrade/bonus-blueprint.webp" alt="Your First Paid Launch Blueprint"><div><span class="tag">Bonus when you add it today</span><h3>Your First Paid Launch Blueprint</h3><p>My step-by-step plan to turn on paid with confidence and make your first sales on Substack.</p><span class="val">$197 value</span></div></div>
   <p class="credit">Plus: your $497 counts toward the <b>Society Mastermind</b> if you upgrade within 30 days.</p>
 
   <div class="why">
