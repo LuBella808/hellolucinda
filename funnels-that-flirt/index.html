@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><base href="/funnels-that-flirt/"><title>Funnels That Flirt · Lucinda Rae</title>
+<meta name="description" content="Lucinda is calling. Play a sales page that feels like a movie, then get one made for your premium offer.">
+<link rel="canonical" href="https://hellolucinda.com/funnels-that-flirt">
+<meta property="og:title" content="Lucinda is calling…">
+<meta property="og:description" content="Pick up, darling. Play a sales page that flirts back.">
+<meta property="og:image" content="https://hellolucinda.com/funnels-that-flirt/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hellolucinda.com/funnels-that-flirt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#160309">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:SN;src:url(seriously-nostalgic-regular.woff)}
+@font-face{font-family:SN;font-style:italic;src:url(seriously-nostalgic-italic.woff)}
+:root{--pink:#ff1f8e;--gold:#f0c86e;--cream:#fff4de;--wine:#3a0618}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#160309;color:var(--cream);color-scheme:dark;font:17px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,a.btn,input{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#stage{position:fixed;inset:0;margin:auto;max-width:520px;overflow:hidden;overflow:clip;background:#160309}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .55s}
+.pic.on{opacity:1;animation:push 30s ease-out both}
+@keyframes push{from{transform:scale(1.015)}to{transform:scale(1.06)}}
+#blue{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,#1239ff4d,#0713a8a6 75%);transition:opacity .9s}.hold #blue{opacity:1}.hold .pic{animation-play-state:paused}
+#move{position:absolute;left:20px;top:70px;z-index:2;font:700 16px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;opacity:0;transition:opacity .4s;text-shadow:0 1px 8px #000}#move::before{content:'';display:inline-block;width:12px;height:15px;margin-right:10px;vertical-align:-2px;border:solid #fff4de;border-width:0 4px}.hold #move{opacity:1}#lcd.on~#move{display:none}
+#mv{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);max-width:none;object-fit:cover;object-position:50% 30%;opacity:0;pointer-events:none}#mv.on{opacity:1;transition:opacity .35s}.ring #mv,.open #mv{display:none}
+#shade{position:absolute;inset:0;background:linear-gradient(#12020acc 0,#12020a00 22%,#12020a00 48%,#12020af2 92%);pointer-events:none}
+#flash{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none}
+#flash.go{animation:tape .75s steps(6)}
+@keyframes tape{0%{visibility:visible;opacity:1;background:repeating-linear-gradient(#fff 0 3px,#06f 3px 9px,#f06 9px 13px,#000 13px 30px)}50%{opacity:.9;background-position:0 70px;transform:translateX(-24px) scaleY(1.4)}100%{opacity:0;visibility:visible;transform:translateX(30px)}}
+#hud{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 14px;z-index:3;font-size:15px}
+#hud button{background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer;text-shadow:0 1px 6px #000}
+#time{margin-right:auto;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000}
+#tile{position:absolute;right:14px;top:66px;width:92px;height:138px;object-fit:cover;object-position:50% 38%;border-radius:14px;border:2px solid #fff4de99;z-index:2;opacity:0;transition:opacity .4s}
+#tile.on{opacity:1}
+#ui{position:absolute;inset:auto 0 0;padding:0 20px max(24px,env(safe-area-inset-bottom));z-index:2;display:grid;gap:12px}
+#who{font-size:15px;color:var(--gold);min-height:22px;text-shadow:0 1px 6px #000}
+#cap{font:italic clamp(27px,7.4vw,37px)/1.12 SN,Georgia,serif;min-height:2.24em;margin:0;text-shadow:0 1px 10px #0009;text-wrap:balance}
+#acts{display:grid;gap:10px;min-height:54px}
+.btn{display:block;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:99px;background:var(--pink);color:#fff;font-weight:650;text-align:center;text-decoration:none;cursor:pointer;animation:up .35s both}
+.btn.alt{background:#2b0714e6;box-shadow:inset 0 0 0 1.5px #fff4de8c}
+.btn:active{transform:scale(.97)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+input{width:100%;min-height:54px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--gold);background:#1c040ee6;font-size:17px}
+input::placeholder{color:#fff4deb3}
+/* ringing phone */
+.ring #shade{background:linear-gradient(#12020a99 0,#12020a00 20%,#12020a00 40%,#12020ad9 66%,#0c0106 82%)}
+#caller{position:absolute;inset:auto 0 186px;text-align:center;z-index:2;display:none;text-shadow:0 2px 14px #000}
+.ring .pic.on{animation:none;object-position:50% 20%}.ring #caller{display:block}.ring #ui>*:not(#acts){display:none}
+#caller b{display:block;font:400 54px/1 SN,Georgia,serif;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;margin-bottom:12px}#num svg{width:21px;fill:currentColor;vertical-align:-4px;margin-right:8px}#sub{opacity:.85}
+#caller span{font-size:18px}
+.ring #hud{display:none}
+.beat .calls .yes svg{animation:wig 2.6s both}@keyframes wig{0%,24%,31%,55%,100%{transform:none}3%,9%,15%,21%,34%,40%,46%,52%{transform:rotate(-15deg)}6%,12%,18%,37%,43%,49%{transform:rotate(15deg)}}
+.pic,#mv{transition:opacity .35s,filter .5s}.connecting .pic,.connecting #mv{filter:blur(16px) saturate(.5) brightness(.7)}.connecting #ui,.connecting #tile{opacity:0!important}#conn{position:absolute;inset:44% 0 auto;text-align:center;font-size:20px;z-index:3;display:none}.connecting #conn{display:block}
+#hear{position:absolute;inset:28px 0 auto;z-index:2;text-align:center;font-size:17px;display:none;text-shadow:0 1px 8px #000,0 0 2px #000;pointer-events:none}.ring.mutedring #hear{display:block;animation:glow 1.3s ease-in-out infinite alternate}@keyframes glow{from{opacity:.65}}
+.calls{display:flex;justify-content:space-between;padding:0 34px 14px}
+.calls button{background:none;border:0;cursor:pointer;display:grid;justify-items:center;gap:8px;font-size:16px;padding:0}
+.calls i{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#b3231f}
+.calls svg{width:36px;fill:#fff}
+.calls .yes i{background:#24b34b;animation:pulse 1.2s infinite}.calls .no svg{rotate:135deg}
+.calls .yes i{position:relative;box-shadow:0 0 24px #35ff7480}
+.calls .yes i::before,.calls .yes i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#2fd8646b;opacity:0;z-index:-1;pointer-events:none}
+.calls .yes i{z-index:0;isolation:auto}
+/* two buzzes, two pulses: timed to ring.mp3 */
+.beat .calls .yes i{animation:throb 2.6s both}.beat .calls .yes i::before{animation:halo 1.25s ease-out both}.beat .calls .yes i::after{animation:halo 1.25s ease-out .8s both}
+@keyframes throb{0%,24%,31%,55%,100%{transform:scale(1);box-shadow:0 0 24px #35ff7480}9%,17%,40%,48%{transform:scale(1.13);box-shadow:0 0 54px #35ff74e6;background:#2fd45f}}
+@keyframes halo{0%{transform:scale(1);opacity:1}100%{transform:scale(2.05);opacity:0}}
+.calls .no svg{rotate:135deg}
+#note:empty{display:none}#note{position:absolute;inset:12px 12px auto;z-index:5;background:#fff4def5;color:#2a0712;border-radius:18px;padding:12px 16px;translate:0 -150%;transition:translate .4s}
+#note.on{translate:0}
+#lcd{position:absolute;top:74px;left:18px;z-index:2;background:#7fa9ff;color:#0b1540;border:6px solid var(--gold);border-radius:16px;padding:6px 24px;font:700 58px/1 ui-monospace,Menlo,Consolas,monospace;display:none}
+#lcd.on{display:block}
+/* cold open: his words bury her */
+#blah{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;display:none}
+.open #blah{display:block}.open #hud,.open #tile{visibility:hidden}
+#blah b{position:absolute;font:italic 40px/1 SN,Georgia,serif;white-space:nowrap;text-shadow:0 3px 0 #3a0618,0 6px 22px #000;animation:slam .22s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slam{from{opacity:0;transform:scale(2.6) rotate(8deg)}}
+#blah.q{background:#160309e0;transition:background .2s}#blah.q b{display:none}
+#blah p{position:absolute;inset:0;margin:0;padding:0 26px;display:none;place-content:center;font:400 clamp(50px,14vw,68px)/.98 SN,Georgia,serif;text-align:center;text-wrap:balance}
+#blah.q p{display:grid;animation:slam .3s both}
+.open .pic.on{animation:creep 6s linear both}
+@keyframes creep{from{transform:scale(1.05)}to{transform:scale(1.75) translateY(3%)}}
+/* receipt and offer */
+#sheet{position:absolute;inset:0;overflow-y:auto;z-index:4;display:none;background:radial-gradient(90% 60% at 50% 32%,#8c1240,#2c0412)}
+#sheet.on{display:block;animation:up .5s both}
+.bill{margin:44px 22px;background:#ffeccb;color:#3a0618;padding:26px 22px 30px;rotate:-1.2deg;box-shadow:0 18px 44px #0008}
+.bill h2,.offer h1{font:400 40px/1.03 SN,Georgia,serif;margin:0 0 14px;text-wrap:balance}
+.bill dl{margin:0;font-size:16px}.bill dl div{display:flex;gap:14px;justify-content:space-between;border-bottom:1px dashed #3a061866;padding:9px 0}
+.bill dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.bill p{font:italic 29px/1.12 SN,Georgia,serif;margin:20px 0 18px}
+.offer{font-size:18px;line-height:1.55}
+.offer header{position:relative;min-height:92vh;display:flex;align-items:flex-end}
+.offer header video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.offer header::after{content:'';position:absolute;inset:0;background:linear-gradient(#16030900 38%,#2c0412e6 74%,#2c0412)}
+.offer header div{position:relative;z-index:1;padding:0 24px 40px}
+.offer h1{font:400 clamp(46px,13vw,62px)/.98 SN,Georgia,serif;margin:0 0 14px;text-wrap:balance}
+.offer section{padding:58px 24px}
+.offer h2{font:400 clamp(35px,9.6vw,44px)/1.04 SN,Georgia,serif;margin:0 0 20px;text-wrap:balance}
+.offer p{margin:0 0 16px}.offer .big{font:italic 29px/1.18 SN,Georgia,serif;margin:26px 0 12px;text-wrap:balance}
+.offer .small{font-size:15px;margin-top:18px}
+.offer .cream{background:#fdeed3;color:#3a0618}
+.offer .told{background:linear-gradient(#0a1c8f,#2c0412)}
+.offer article{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;margin:0 0 22px}
+.offer article:nth-of-type(even){grid-template-columns:1fr 112px}.offer article:nth-of-type(even) img{order:2}
+.offer article img{width:112px;height:150px;object-fit:cover;object-position:50% 22%}
+.offer h3{font:italic 27px/1.05 SN,Georgia,serif;margin:0 0 6px}.offer article p{margin:0;font-size:17px;line-height:1.45}
+.offer ul,.offer ol{margin:0 0 18px;padding:0;list-style:none}.offer li{padding:13px 0;border-bottom:1px solid #f0c86e59}.cream li,.cream dl div{border-color:#3a061833!important}
+.offer ol{counter-reset:n}.offer ol li{counter-increment:n;padding-left:46px;position:relative}.offer ol li::before{content:counter(n);position:absolute;left:0;top:6px;font:italic 38px/1 SN,Georgia,serif;color:var(--gold)}.cream ol li::before{color:#b8125f}
+.offer .tick li{padding-left:32px;position:relative}.offer .tick li::before{content:'♥';position:absolute;left:0;color:var(--pink)}
+.offer dl{margin:0}.offer dl div{padding:15px 0;border-bottom:1px solid}.offer dt{font-weight:650}.offer dd{margin:3px 0 0;font:italic 25px/1.15 SN,Georgia,serif}
+.raves figure{margin:0 0 30px;display:grid;grid-template-columns:76px 1fr;gap:4px 16px;align-items:center}.raves img{width:76px;height:76px;border-radius:50%;object-fit:cover;grid-row:span 2}.raves blockquote{margin:0;font:italic 25px/1.12 SN,Georgia,serif}.raves figcaption{font-size:15px}
+.deal{text-align:center;background:linear-gradient(#2c0412,#7a0f3c)}.price{font:400 78px/1 SN,Georgia,serif;margin:4px 0 14px;color:var(--gold)}
+.offer .btn{margin-top:14px;font-size:18px}
+.offer .logo{display:block;width:100%;max-width:420px;margin:0 auto 10px}.offer h1{margin:0 0 16px}.offer h1 em{color:#ff7fc0}.offer header .big{margin-top:0}.offer header{min-height:820px}.offer header video{height:790px;object-position:50% 0}.offer header .logo{max-width:310px;margin:0 0 14px -8px}.offer header::after{background:linear-gradient(#16030900 36%,#2c0412d9 62%,#2c0412 86%)}.offer a.btn{font-weight:650}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.vs li{font-size:16px;line-height:1.35}.vs>div:first-child{opacity:.72}.vs .hers h3{color:#ff7fc0}.vs .hers li{font-weight:650}
+.feel{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feel .btn{margin:0;width:100%}.feel [aria-pressed=true]{background:var(--pink);color:#fff}
+.apply{min-height:100%;padding:72px 24px 40px;display:flex;flex-direction:column;justify-content:center;animation:up .4s both}.apply h2{font-size:clamp(38px,10.4vw,46px);font-style:italic;outline:0}.apply .step{color:var(--gold);margin-bottom:10px}
+.apply.scene{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-end;min-height:100%;padding:20px 22px max(20px,env(safe-area-inset-bottom));background:#2c0412;text-shadow:0 1px 12px #1a0410}
+.apply .bgv{position:absolute;inset:-6px;margin:0;width:calc(100% + 12px);height:calc(100% + 12px);max-width:none;object-fit:cover;object-position:50% 20%;transform:translateY(var(--y));z-index:-2}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(#4a0a2459 0%,#4a0a2414 20%,#3a07197a 42%,#2c0412eb 62%,#2c0412 88%)}
+.fin{width:100%;height:340px;object-fit:cover;object-position:50% 12%;margin:0 0 22px}
+.apply.scene h2{font-size:clamp(31px,8.8vw,40px);margin-bottom:12px}.apply.scene p{margin:0 0 14px}.apply.scene .step{margin-bottom:6px}.apply.scene textarea{height:104px;resize:none}
+@media(max-height:640px){.apply.scene{padding-top:12px;padding-bottom:14px}.apply.scene h2{font-size:29px;margin-bottom:8px}.apply.scene p{font-size:16px;line-height:1.35;margin-bottom:10px}.apply.scene form,.apply.scene .opts{gap:8px}.apply.scene input:not([type=checkbox]){padding:10px 14px;min-height:46px}.apply.scene .btn{min-height:48px;padding:9px 18px}.apply.scene .tick1{padding:0}}
+.apply.end{height:100%;min-height:0;padding:0 22px max(12px,env(safe-area-inset-bottom));justify-content:flex-end}.apply.end .shot{order:-1;flex:1 1 0;min-height:170px;width:calc(100% + 44px);max-width:none;height:auto;margin:0 -22px 16px;object-fit:cover;object-position:50% 24%}
+.apply.end h2{font-size:clamp(32px,9.4vw,42px);margin-bottom:10px}.apply.end p{margin:0 0 14px}.apply.end p.small{margin:10px 0 0;text-align:center}.apply.end #bk.btn{padding:0;box-shadow:none;margin:4px 0 0;background:none;border:0;min-height:44px;font-weight:400;text-decoration:underline;text-underline-offset:4px}
+.apply.end h2 span{display:block}.toast .shot{animation:tilt 6s 1.2s ease-in-out both}@keyframes tilt{from{object-position:50% 16%}to{object-position:50% 78%}}.toast .c1{animation:up .5s 1.9s both}.toast .c2{animation:up .5s 3s both}.toast>p,.toast>.btn{animation:up .5s 3.5s both}
+.apply.scene .btn{text-shadow:none}.apply.scene .btn.alt{background:#1a0410d9}
+.apply form,.opts{display:grid;gap:12px}.apply .btn{margin:0;width:100%}.apply #bk{margin-top:14px}.apply img{width:100%;height:300px;object-fit:cover;object-position:50% 22%;margin:0 0 22px}
+.apply input,.apply textarea{width:100%;font:inherit;color:#fff;background:#1a0410;border:2px solid var(--gold);border-radius:14px;padding:15px 16px;resize:vertical}.apply .hp{position:absolute;left:-9999px;width:1px}.apply .tick1{display:flex;gap:12px;align-items:center;font-size:16px;padding:6px 2px}.apply .tick1 input{width:24px;height:24px;flex:none;accent-color:var(--pink)}.apply a:not(.btn){color:var(--gold)}.apply ::placeholder{color:#e9c9b8}
+#pitch:not(:empty){margin-top:28px;padding:26px 20px;border:2px solid var(--gold);background:#1a0410;animation:up .5s both}#pitch h3{font-size:42px;color:var(--gold);margin-bottom:12px}#pitch p:last-child{margin-bottom:0}
+.faq summary{cursor:pointer;font:italic 26px/1.15 SN,Georgia,serif;padding:16px 0}.faq details{border-bottom:1px solid #3a061833}.faq summary:focus-visible{outline:3px solid #b8125f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.toast .shot{object-position:50% 40%}}
+</style></head><body>
+<main id="stage" class="ring">
+<img class="pic on" id="a" src="bored.jpg" alt="A glamorous woman at dinner, bored out of her mind"><img class="pic" id="b" alt="">
+<video id="mv" muted playsinline aria-hidden="true"></video><div id="blue"></div><div id="shade"></div><div id="hear">Tap anywhere to hear it ring</div><div id="flash"></div>
+<div id="hud"><span id="time"></span><button id="snd">Sound on</button><button id="skip">Skip to the offer</button></div>
+<div id="blah" aria-hidden="true"><p>Does your sales page sound like this?</p></div><div id="caller"><b>Lucinda</b><span id="num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10a2 2 0 0 1 2 2v2.300l4.200-2.600a.5.5 0 0 1 .8.4v7.800a.5.5 0 0 1-.8.4L16 13.700V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>(305) 555-0186</span><br><span id="sub">Video calling from the next booth…</span></div>
+<video id="tile" src="you1.mp4" poster="you1.jpg" muted playsinline preload="auto" aria-label="You, on your brick phone, in a chartreuse gown"></video>
+<div id="lcd" role="timer"></div><div id="conn" role="status">Connecting…</div><div id="note" role="status"></div><div id="move">YOUR MOVE</div>
+<div id="ui"><div id="who"></div><p id="cap" aria-live="polite"></p><div id="acts"></div></div>
+<div id="sheet"></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),st=$('stage');
+let S={start:0,cakes:0,asked:0,ans:{},excuse:'',no:0,seen:0},cur='ring',run=0,mute=false,idle,clock;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const wait=ms=>{const r=run;return new Promise(k=>setTimeout(()=>r===run&&k(),ms))};
+['bored','him','him2','watch','fake','look','table','lean','sad','walk'].forEach(n=>new Image().src=n+'.jpg');
+
+/* sound, all made in the browser */
+let ac,ringer;
+const au=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}};
+function tone(f,d=.2,v=.08,type='sine',at=0){if(!ac||mute)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+const bell=new Audio('ring.mp3'),vx=new Audio(),mu=new Audio('music.mp3');mu.loop=true;bell.preload='auto';
+const VD={"hi":2.51,"booth":1.91,"look":2.47,"asked":1.95,"polite":2.59,"hard":3.08,"fine":3.31,"pen":3.23,"that":2.23,"talks":3.47,"never":2.79,"leaves":3.01,"there":4.19,"q1":2.31,"chills":2.59,"q2":2.65,"like":1.41,"q3":2.49,"check":3.11,"end":5.29,"chad":3.75,"boat":1.3};['hi','booth','look'].forEach(k=>fetch('v/'+k+'.mp3').catch(()=>{}));
+const ring=()=>{if(cur==='ring'){st.classList.remove('beat');st.offsetWidth;st.classList.add('beat');navigator.vibrate?.([580,220,580])}if(mute)return;bell.currentTime=0;bell.play().then(()=>st.classList.remove('mutedring')).catch(()=>st.classList.toggle('mutedring',cur==='ring'))};
+const hush=()=>{clearInterval(ringer);bell.pause();navigator.vibrate?.(0);st.classList.remove('mutedring')};
+const music=()=>{if(!mute)mu.play().catch(()=>{})};
+/* one voice at a time; resolves when she finishes the line */
+let vend;function speak(k){vend?.();vx.pause();vx.src='v/'+k+'.mp3';return new Promise(res=>{let t;const fin=()=>{clearTimeout(t);vx.onended=null;vend=null;res()};vend=fin;t=setTimeout(fin,VD[k]*1000+1500);vx.onended=fin;vx.play().catch(()=>{})})}
+const beep=()=>{tone(2093,.07,.04,'square');tone(2093,.07,.04,'square',.12)};
+const clink=()=>{tone(2637,.7,.05);tone(3951,.5,.03,'sine',.03)};
+const lush=()=>[[220,277,330,415],[196,247,294,370],[175,220,262,330]].forEach((c,i)=>c.forEach(f=>tone(f,3.4,.022,'triangle',i*2.6)));
+function hiss(){if(!ac||mute)return;const n=ac.sampleRate*.6,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.12;s.buffer=b;s.connect(g).connect(ac.destination);s.start()}
+
+function pic(n,alt=''){const on=st.querySelector('.pic.on'),off=on===$('a')?$('b'):$('a');if(on.src.endsWith('/'+n+'.jpg')){if(!$('mv').classList.contains('on'))move(n);return}off.src=n+'.jpg';off.alt=alt;off.classList.add('on');on.classList.remove('on');move(n)}
+const MV={call:'call',him:'him',him2:'him2',bored:'bored',fake:'fake',look:'look',table:'table',lean:'lean',sad:'sad',walk:'walk'};
+function move(n){const m=$('mv');m.classList.remove('on');m.pause();m.onplaying=null;if(!MV[n]||matchMedia('(prefers-reduced-motion:reduce)').matches)return;m.onplaying=()=>m.classList.add('on');m.loop=n==='call'||n==='table';m.src=MV[n]+'.mp4';m.play().catch(()=>{})}
+const glitch=()=>{const f=$('flash');f.classList.remove('go');f.offsetWidth;f.classList.add('go');hiss()};
+async function say(who,t,hold,v){const r=run;$('who').textContent=who;$('cap').textContent=t;if(v&&!mute){const p=speak(v);if(hold===0)return true;await p;if(r!==run)return new Promise(()=>{});await wait(180)}else await wait(hold??700+t.length*34);return r===run}
+let hq=0;const clear=()=>{hq++;$('acts').replaceChildren();if(st.classList.contains('hold')){st.classList.remove('hold');const m=$('mv');if(m.classList.contains('on')&&!m.ended)m.play().catch(()=>{})}};
+const hold=()=>{const r=run,q=++hq;setTimeout(()=>{if(r!==run||q!==hq)return;st.classList.add('hold');setTimeout(()=>{if(r===run&&st.classList.contains('hold')&&!$('mv').src.endsWith('/table.mp4'))$('mv').pause()},900)},2000)};
+function pick(list){clear();hold();return new Promise(k=>list.forEach(([t,v,alt],i)=>{const b=document.createElement('button');b.className='btn'+(alt?' alt':'');b.textContent=t;b.style.animationDelay=i*.04+'s';b.onclick=()=>{au();tone(520,.12,.05);clear();k(v)};$('acts').append(b)}))}
+function ask(id,ph){clear();hold();return new Promise(k=>{const f=document.createElement('form');f.style.cssText='display:grid;gap:10px';f.innerHTML=`<input id="${id}" maxlength="90" aria-label="${ph}" placeholder="${ph}" autocomplete="off"><button class="btn">Tell her</button>`;$('acts').append(f);
+ idle=setTimeout(()=>$('who').textContent='Take your time. I like a woman who thinks.',7000);
+ f.onsubmit=e=>{e.preventDefault();const v=f.elements[0].value.trim();if(!v){$('who').textContent='Oh, don’t be shy now.';return}clearTimeout(idle);clear();k(v)}})}
+function note(t){$('note').textContent=t;$('note').classList.add('on');tone(1318,.15,.06);tone(1760,.2,.06,'sine',.12);setTimeout(()=>$('note').classList.remove('on'),3600)}
+const mmss=()=>{const s=Math.max(0,Math.round((Date.now()-S.start)/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+const L='Lucinda',H='Your date';
+const scenes={
+ async open(){st.className='open';const box=$('blah');box.classList.remove('q');box.querySelectorAll('b').forEach(x=>x.remove());
+  const W=[['So, about ME',8,12,46],['my method',46,24,40],['MY FRAMEWORK',5,35,52],['module six',50,46,42],['my story',10,55,44],['42 videos',48,64,46],['my morning routine',4,73,42],['BONUSES',44,82,60],['wait, there’s more',6,90,48],['me',26,18,150],['ME',14,44,230]];
+  await wait(700);let gap=430;
+  for(const [t,x,y,z] of W){const b=document.createElement('b');b.textContent=t;b.style.cssText=`left:${x}%;top:${y}%;font-size:min(${z/3.9}vw,${z*1.3}px);rotate:${(x*7+y)%13-6}deg;color:${z>100?'var(--pink)':(x+y)%3?'var(--cream)':'var(--gold)'}`;box.append(b);tone(180+z,.09,.07,'square');navigator.vibrate?.(15);await wait(gap);gap=Math.max(130,gap*.82)}
+  await wait(350);box.classList.add('q');await wait(2100);glitch();await wait(180);go('ring')},
+ ring(){st.className='ring';pic('call','Lucinda in gold, looking over her glasses');move('');$('tile').classList.remove('on');$('time').textContent='';
+  const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg>';
+  const cam='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10a2 2 0 0 1 2 2v2.300l4.200-2.600a.5.5 0 0 1 .8.4v7.800a.5.5 0 0 1-.8.4L16 13.700V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>';
+  $('acts').innerHTML=`<div class="calls"><button class="no" id="no"><i>${ico}</i>Decline</button><button class="yes" id="yes"><i>${cam}</i>Accept</button></div>`;
+  clearInterval(ringer);ringer=setInterval(ring,2600);ring();
+  const rr=run;[[13000,'Still calling. She can wait.'],[26000,'She just ordered you a drink.'],[42000,'He’s on tape five now, darling.']].forEach(([ms,t])=>setTimeout(()=>{if(rr===run&&cur==='ring'&&$('yes'))$('sub').textContent=t},ms));
+  $('yes').onclick=()=>{au();hush();S.start=Date.now();go('hello');music()};
+  $('no').onclick=e=>{e.stopPropagation();au();S.no++;hush();if(S.no>1){go('voicemail');music();return}$('acts').replaceChildren();$('sub').textContent='You declined. Bold.';const r=run;setTimeout(()=>{if(r!==run)return;note('Lucinda: Darling. He’s on tape FOUR. Pick up.');$('sub').textContent='Video calling AGAIN…';scenes.ring()},1900)}},
+ async voicemail(){st.className='';pic('call');await say('Voicemail from Lucinda','“Fine. Stay with him. I hear tape nine is about his boat.”',undefined,'fine');
+  const v=await pick([['Call her back',1],['Just show me the offer',0,1]]);S.start=Date.now();go(v?'hello':'offer')},
+ async hello(){hush();st.className='';$('tile').classList.add('on');$('tile').currentTime=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('tile').play().catch(()=>{});st.classList.add('connecting');{const r=run;setTimeout(()=>{if(r===run)st.classList.remove('connecting')},mute?300:750)}pic('call');
+  if(!await say(L,S.no?'“Playing hard to get. I respect it.”':'“Oh, thank goodness. You picked up.”',undefined,S.no?'hard':'hi'))return;
+  await say(L,'“Don’t turn around. I’m at the next table.”',undefined,'booth');
+  say(L,'“I can see exactly who you’re with. Look at him.”',0,'look');await wait(450);
+  await pick([['Flip the camera',1]]);go('him')},
+ async him(){glitch();$('tile').classList.add('on');pic('him','A salesman in a white suit, talking');
+  await say(H,'“So that’s MY journey. Now, let’s talk about MY framework.”',undefined,'chad');
+  const R={cake:['“You gonna finish that? Anyway. Module seven.”','“That’s your second one. In module eight I cover discipline.”','“Wow. Okay. Another one.”'],nod:['“See, you get it. Most women don’t get it.”','“I love how you listen. So, more about me.”','“Exactly. Exactly. I said that to my mirror today.”'],q:['“Great question. I answer it in the bonus module.”','“Funny you ask. That’s in the $10,000 level.”','“Hold that thought. Forever.”']};
+  for(let i=0;i<3;i++){const v=await pick([['Eat a cupcake','cake'],['Nod politely','nod',1],['Ask him something','q',1]]);if(v==='cake'){S.cakes++;clink()}if(i===1)pic('him2');if(i===2)pic('him');await say(H,R[v][i],i<2?900:undefined)}
+  pic('call');say(L,'“Quick question. Has he asked YOU anything yet?”',0,'asked');await wait(450);
+  const v=await pick([['No. Nothing.',0],['He asked if I’m eating my bread',1,1]]);await say(L,v?'“That’s the most he’s ever asked anyone.”':'“And you’re still sitting there. You’re so polite.”',undefined,v?undefined:'polite');go('watch')},
+ async watch(){pic('watch','A gold digital watch counting down');$('lcd').classList.add('on');let n=9;const r=run;
+  const show=()=>$('lcd').textContent='0:0'+n;show();
+  clock=setInterval(()=>{if(r!==run)return clearInterval(clock);n--;if(n<0){n=9;$('who').textContent=H;$('cap').textContent='“Okay, okay. For YOU, I can extend it.”'}show();beep()},1000);
+  say(H,'“Say yes before the breadsticks come and I’ll knock off five grand.”',0);await wait(500);
+  for(;;){const v=await pick([['Fake an emergency',1],['Say yes',0,1]]);if(v)break;await say(L,'“Put. The pen. Down.”',undefined,'pen');say(H,'“Say yes before the breadsticks come and I’ll knock off five grand.”',0)}
+  clearInterval(clock);go('excuse')},
+ async excuse(){$('lcd').classList.remove('on');pic('bored','You, chin in hand, surrounded by pink cupcakes');$('tile').classList.remove('on');
+  say('Quick!','Who’s calling?',0);await wait(500);
+  const v=await pick([['My dentist','dentist'],['My cat is in labor','cat',1],['My psychic','psychic',1]]);S.excuse={dentist:'The dentist',cat:'Cat in labor',psychic:'The psychic'}[v];
+  pic('fake','You on a giant brick phone, looking shocked');ring();
+  await say('You, an actress',{dentist:'“Oh no. It’s my… dentist. He misses me.”',cat:'“Oh no. My cat is in labor. He’s being so brave.”',psychic:'“Oh no. My psychic says I already left.”'}[v]);
+  await pick([['RUN',1]]);go('truth')},
+ async truth(){glitch();await wait(500);pic('sad','You, chin in your glove, so done');lush();
+  await say('','That man is your sales page.',2800,'that');pic('him2','Your date, still talking');await say('','It talks about you, your method and your modules.',2900,'talks');pic('look','You, looking up at last');await say('','It never asks what SHE wants.',2600,'never');pic('walk','You, walking away down the hall');await say('','So she likes you, and she leaves.',2600,'leaves');
+  await pick([['Go sit with Lucinda',1]]);go('table')},
+ async table(){glitch();pic('table','Lucinda smiling at you across the table');lush();
+  await say(L,'“There she is. I poured you a glass. Now it’s your turn to talk.”',undefined,'there');
+  say(L,'“What do you do that changes women’s lives?”',0,'q1');S.ans.what=await ask('what','I help women…');S.asked++;clink();
+  await say(L,'“See? That gives me chills.”',undefined,'chills');
+  pic('lean');say(L,'“Who’s the woman you keep hoping will find you?”',0,'q2');S.ans.who=await ask('who2','She’s a woman who…');S.asked++;
+  await say(L,'“I like her already.”',undefined,'like');
+  pic('table');say(L,'“So she lands on your page today. What happens?”',0,'q3');
+  S.ans.now=await pick([['She says it’s pretty and leaves','“Pretty and leaves. Story of my twenties.”'],['She vanishes without a word','“She faked a phone call, darling.”',1],['Honestly? No idea','“That’s the bravest answer I’ve heard all night.”',1]]);S.asked++;
+  await say(L,S.ans.now);
+  pic('lean');say(L,'“Now it’s a Tuesday in spring. She played, she booked, she’s on your call. What does she say first?”',0);await wait(600);
+  const D=[['“I feel like I already know you.”','“Because she does. She’s been sitting at your table.”'],['“I don’t need convincing.”','“No pitch. No sweating. You get to just talk to her.”'],['“How soon can we start?”','“And you get to say it slowly. Let me check my calendar.”']];
+  const d=await pick(D.map((x,i)=>[x[0],i,1]));S.ans.dream=D[d][0];S.asked++;clink();await say(L,D[d][1]);
+  pic('call');say(L,'“That’s the call I want for you. So what’s the little voice in your head saying?”',0);await wait(600);
+  const w=await pick([['My work is too serious for this',0,1],['Will it really bring me clients?',1,1],['It sounds expensive',2,1],['I’m not funny or techy',3,1]]);S.ans.doubt=w;S.asked++;
+  await say(L,['“Serious women have the best secrets. Yours could be a love letter instead of a comedy.”','“I won’t promise you a number. He would. I’ll promise you a page she wants to stay on.”','“It’s a real investment. You’ll see the price before we ever get on the phone. No surprises.”','“You bring the magic, darling. I do the jokes and the buttons.”'][w]);
+  await say(L,'“Don’t worry, darling. Dinner’s on me. Here’s your check.”',1800,'check');S.total=mmss();go('check')},
+ check(){clink();move('');if(!mute)setTimeout(()=>cur==='check'&&speak('end'),900);$('sheet').className='on';$('sheet').scrollTop=0;
+  $('sheet').innerHTML=`<div class="bill"><h2>Your check, darling</h2><dl>${[['You stayed',S.total||mmss()],['Cupcakes',S.cakes],['Questions he asked you',0],['Questions I asked you',S.asked||3],['Your excuse',S.excuse||'None. Brave.'],['The first thing she’ll say',S.ans.dream||''],['She’s waiting for you',S.ans.who?'“'+S.ans.who+'”':'']].filter(x=>x[1]!=='').map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><p>That was a sales page. Now imagine your dream client staying this long on yours.</p><button class="btn" id="want">I want one</button></div>`;
+  $('want').onclick=()=>go('offer')},
+ offer(){vx.pause();vend?.();move('');hush();clearInterval(clock);lush();$('lcd').classList.remove('on');$('sheet').className='on';
+  const played=!!S.total;
+  $('sheet').innerHTML=`<div class="offer">
+  <header><video src="table.mp4" poster="table.jpg" muted autoplay playsinline aria-hidden="true"></video><div><h1>Funnels That <em>Flirt</em></h1><p class="big">I turn your sales page into a movie your dream client gets to play.</p><p>She taps, chooses and laughs her way through a story on her phone, and it ends at your premium offer. I write it, design it and build it all for you.</p><button class="btn go">Apply for your movie</button></div></header>
+  <section class="cream"><h2>${played?'Here’s what just happened to you':'Here’s what she feels when she plays'}</h2>${played?`<p>You stayed for ${S.total} on a sales page. Let me show you how I did that.</p>`:''}
+   <article><img src="call.jpg" alt=""><div><h3>${played?'The phone rang':'The phone rings'}</h3><p>${played?'Curiosity did the work. You leaned in before I said one word about my offer.':'Curiosity does the work. She leans in before you say one word about your offer.'}</p></div></article>
+   <article><img src="him.jpg" alt=""><div><h3>${played?'You got to choose':'She gets to choose'}</h3><p>${played?'Each tap made it your story.':'Each tap makes it her story.'} She stays with a story when she’s the one steering it.</p></div></article>
+   <article><img src="fake.jpg" alt=""><div><h3>${played?'You laughed':'She laughs'}</h3><p>Her guard comes down when she’s having fun. That’s when she can really hear you.</p></div></article>
+   <article><img src="lean.jpg" alt=""><div><h3>${played?'I asked about you':'It asks about her'}</h3><p>${played?'Three questions, all about your work and your woman. Yours will ask your dream client about her life.':'A few questions, all about her life and what she wants.'} She feels seen, and you learn what she wants.</p></div></article>
+   <p class="big">That’s a feminine funnel. She feels wanted, and she walks toward you.</p></section>
+  ${S.ans.what||S.ans.who?`<section class="told"><h2>You told me</h2>${S.ans.what?`<p class="big">“${esc(S.ans.what)}”</p>`:''}${S.ans.who?`<p>And the woman you hope will find you: “${esc(S.ans.who)}”</p>`:''}<p>Imagine her answering your call tonight.</p></section>`:''}
+  <section class="deal"><h2>What you really want</h2><p>You want to open your calendar and see her name on it. She has already laughed with you. She knows what you do, what you believe and how it feels to be near you.</p><p class="big">${S.ans.dream?`So the first thing she says is ${esc(S.ans.dream)}`:'So the first thing she says is “I feel like I already know you.”'}</p><p>You get to stop performing and start listening. You talk about her, and you do the part of your work you love most.</p></section>
+  ${S.ans.doubt!==undefined?`<section class="cream"><h2>About that little voice</h2>${['<p>You said your work feels too serious for this. Beautiful. A movie can be tender, mysterious or holy, and it can hold a woman through something hard.</p><p>Look at “One Lamp Left On” below. It’s made for a grief guide, and nobody tells a joke.</p>','<p>You asked if it will really bring you clients. No honest woman can promise you a number, because your offer and your traffic matter too.</p><p>Here’s what I can do. I give her a reason to stay, a way to feel seen and an easy next step. I also only take you on if women already buy your offer, so your movie has something real to work with.</p>','<p>You said it sounds expensive. It’s a real investment, and it’s one project in place of five: the writing, the film, the design, the page and the ad.</p><p>Do the math with your own offer. How many new clients would cover it? If that number makes you nervous, I’ll show you a smaller way to work with me.</p>','<p>You said you’re not funny or techy. You don’t need to be. I write every word, build every button and get it working.</p><p>You tell me your stories. You can lend me your voice from your phone, or stay off camera altogether.</p>'][S.ans.doubt]}</section>`:''}
+  <section><h2>Your work was never the boring part</h2><p>Your dream client has read a hundred sales pages this year. Big promise, sad story, seven modules, a timer. She can feel the pitch coming, so she scrolls with one hand on the door.</p><p>Then she lands on yours. You may be the best thing that could happen to her, and she’s gone before she finds out.</p><p class="big">She was ready for you. The page kept talking about itself.</p>
+   <div class="vs"><div><h3>${played?'His page':'The usual page'}</h3><ul><li>Talks at her</li><li>Rushes her with a timer</li><li>Lists 47 modules</li><li>Looks like the last ten she closed</li><li>Hopes she reads to the end</li></ul></div><div class="hers"><h3>Your movie</h3><ul><li>Asks about her</li><li>Lets her choose</li><li>Makes her feel something</li><li>Looks like no one but you</li><li>Makes her want the ending</li></ul></div></div></section>
+  <section class="cream"><h2>The psychology of flirting</h2><p>Every scene has a job. These are the five I build into your funnel${played?', and you just felt all of them':''}.</p><ol>
+   <li><b>The open loop.</b> A ringing phone, a locked door, a letter with her name on it. Her mind wants to close what you opened, so she keeps going.</li>
+   <li><b>The first small yes.</b> One easy tap in the first few seconds. A woman who has taken one step finds the next one easier.</li>
+   <li><b>The little reward.</b> A laugh, a secret, a cupcake. Something good happens each time she moves forward.</li>
+   <li><b>The mirror.</b> She answers a question about herself, and the story answers back. Now it’s about her life.</li>
+   <li><b>The reveal.</b> Your offer arrives as the ending she has been waiting for.</li></ol><p>And she’s always free to skip ahead or hang up. A good flirt never blocks the door.</p></section>
+  <section><h2>What your dream client does</h2><ol>
+   <li><b>She sees your ad.</b> It’s a little movie, and it ends on a cliffhanger.</li>
+   <li><b>She steps into your world.</b> The first screen picks up right where the ad stopped.</li>
+   <li><b>She plays for a few minutes.</b> She makes choices, meets your characters and sees her own problem from the outside.</li>
+   <li><b>She tells you about herself.</b> Her answers show you what she needs, in her own words.</li>
+   <li><b>She reads your offer.</b> By now she knows how you think and how you make her feel.</li>
+   <li><b>She applies or books.</b> You start the call as someone she already likes.</li></ol></section>
+  <section class="deal pick"><h2>What could your movie be?</h2><p>Mine is a terrible date in 1986. Yours can be anything. Tap how you’d like your dream client to feel, and I’ll pitch you one.</p><div class="feel"><button class="btn alt" data-f="0">Powerful</button><button class="btn alt" data-f="1">Held</button><button class="btn alt" data-f="2">Curious</button><button class="btn alt" data-f="3">Adored</button></div><div id="pitch" aria-live="polite"></div></section>
+  <section><h2>What I make for you</h2><ul>
+   <li><b>Your story and script.</b> The world, the characters, the choices and every word.</li>
+   <li><b>Your cinematic look.</b> Film-style images and moving scenes in your colors and era.</li>
+   <li><b>Your sound.</b> Music, sound effects and your real voice, if you’d like to star in it.</li>
+   <li><b>Your playable page.</b> Built for phones first, with a way to skip straight to the offer.</li>
+   <li><b>Your sales page.</b> The full offer, written and designed, waiting at the end of the story.</li>
+   <li><b>Your next step.</b> Application, booking and follow-up emails.</li>
+   <li><b>Your ad.</b> A short video cut from your movie to bring her in.</li></ul><p>You could hire a writer, a designer, a filmmaker, an editor and a web developer, and spend your spring explaining your work to all five. Or you can tell one woman once.</p><button class="btn go">Tell me about your offer</button></section>
+  <section class="cream"><h2>How we make it</h2><ol>
+   <li><b>We talk.</b> You tell me about your offer, your clients and what makes you laugh or cry.</li>
+   <li><b>I pitch your movie.</b> You get the concept, the look and the ending before I build a thing.</li>
+   <li><b>I write and film it.</b> You record a few lines on your phone if you want your voice in it.</li>
+   <li><b>You play it first.</b> We polish it together, and then your woman gets to press play.</li></ol></section>
+  <section><h2>This is for you if</h2><ul class="tick">
+   <li>You’re a coach, healer, mentor or creative with a premium offer</li><li>Clients already love it, and your page doesn’t do it justice</li><li>People say “I love your work” and then never book</li><li>You’re tired of convincing people in your DMs</li><li>You want to be remembered</li></ul>
+   <p>Still shaping your offer or finding your first clients? Come back when it’s selling. Your movie will be so much better for it.</p></section>
+  <section class="cream raves"><h2>What women say about working with me</h2>
+   <figure><img src="tanya-paluso.webp" alt="Tanya Paluso"><blockquote>“I am simply in love with EVERYTHING she has created for me.”</blockquote><figcaption>Tanya Paluso, founder of Sistership Circle</figcaption></figure>
+   <figure><img src="lynette-mccormack.webp" alt="Lynette McCormack"><blockquote>“She heard and saw me in my wholeness.”</blockquote><figcaption>Lynette McCormack, creativity coach</figcaption></figure>
+   <figure><img src="sheena-song.webp" alt="Sheena Song"><blockquote>“She truly listened to me.”</blockquote><figcaption>Sheena Song, life coach and sound healer</figcaption></figure>
+   <figure><img src="christina-morassi.webp" alt="Christina Morassi"><blockquote>“Always willing to push the edges of standards in my industry.”</blockquote><figcaption>Christina Morassi, founder of the Feminine Operating System™</figcaption></figure>
+   <figure><img src="dr-mary-pritchard.webp" alt="Dr. Mary Pritchard"><blockquote>“I never dreamed my website could be this good.”</blockquote><figcaption>Dr. Mary Pritchard, PhD</figcaption></figure>
+   <figure><img src="becc-nelson.webp" alt="Becc Nelson"><blockquote>“My website went from chaos and generic to scaled back and focused offerings.”</blockquote><figcaption>Becc Nelson, metaphysical mentor</figcaption></figure>
+   <p class="small">These women hired me for branding and websites. Interactive movies are my newest work, and founding clients go first.</p></section>
+  <section><h2>I’m Lucinda</h2><p>I’ve spent more than 24 years making women’s work look and feel as good as it is. I’ve built over 300 brands, and I’m a bestselling author, an award-winning artist and a photographer.</p><p>I made this whole thing, from the candlelight to the man with the tapes. I’d love to make yours.</p></section>
+  <section class="deal"><h2>Your own funnel that flirts</h2><p class="big">I’m making the first 3 at a founding price.</p><p>It starts with a short application. If your offer is ready for the big screen, my calendar opens and we talk.</p><button class="btn go">Apply for your movie</button><p class="small">Six quick questions. If something else would serve you better, I’ll tell you.</p></section>
+  <section class="cream faq"><h2>You might be wondering</h2>
+   <details><summary>So is it a video or a web page?</summary><p>It’s a web page she plays, like the one ${played?'you just played':'you can play here'}. She watches short scenes, taps her choices, and lands on your full sales page. It opens from a link, with nothing to download.</p></details>
+   <details><summary>Will this work for my kind of business?</summary><p>If a woman needs to feel something before she says yes to you, it’s a beautiful fit. Coaching, healing, retreats, art, mentoring and speaking all give us plenty to play with.</p></details>
+   <details><summary>My clients are serious women. Will they play?</summary><p>${played?'You did. ':''}We match the tone to her, and an elegant mystery can be just as playable as a comedy.</p></details>
+   <details><summary>Do I need to be techy?</summary><p>I build it and get it working. You share the link.</p></details>
+   <details><summary>Do I have to be funny?</summary><p>Your movie can be tender, mysterious, sexy or holy. We choose the feeling your client needs.</p></details>
+   <details><summary>Do I have to be on camera?</summary><p>You can star in it, lend only your voice, or have a character lead the way.</p></details>
+   <details><summary>What if she’s in a hurry?</summary><p>She can skip to the offer at any moment. The full sales page is always there for her.</p></details>
+   <details><summary>Do you use AI?</summary><p>Yes, for images and moving scenes. The story, the words, the taste and the direction are mine and yours.</p></details>
+   <details><summary>What does it cost?</summary><p>It’s a custom, premium project. You’ll see the founding price in the application before you book, so nobody gets surprised on the phone.</p></details>
+   <details><summary>Will it make me sales?</summary><p>I can’t promise a number, and I’d be careful with anyone who does. Your offer, your audience and your traffic all matter. My job is to make a page she wants to stay on.</p></details></section>
+  <section class="deal"><h2>Your dream client is waiting for something this good</h2><button class="btn go">Apply for your movie</button><button class="btn alt" id="again">Play it again</button></section></div>`;$('sheet').scrollTop=0;
+  const P=[['The House Always Wins','A velvet casino at midnight. She plays every table, and the last card tells her she owns the house.','Lovely for a money mentor.'],['One Lamp Left On','A storm, a lighthouse, and a keeper who already knows her name. Each step up the stairs lets her set something down.','Lovely for a grief guide or healer.'],['The Midnight Train','A ticket arrives with her name on it. Every carriage holds a clue about the woman she’s becoming.','Lovely for a coach or intuitive.'],['Suite 1010','A grand hotel, a drawer of old love letters, and a key for every truth she stopped telling herself.','Lovely for a love or relationship coach.']];
+  document.querySelectorAll('.feel button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.feel button').forEach(x=>x.setAttribute('aria-pressed',x===b));const q=P[b.dataset.f];$('pitch').innerHTML=`<p>Tonight’s feature</p><h3>${q[0]}</h3><p>${q[1]}</p><p class="small">${q[2]} Yours would come from your own story.</p>`});
+  document.querySelectorAll('.go').forEach(b=>b.onclick=()=>go('apply'));
+  $('again').onclick=()=>{S={start:0,cakes:0,asked:0,ans:{},excuse:'',no:0};$('sheet').className='';$('sub').textContent='Calling you again. She likes you.';go('ring')}},
+ /* the application: one question at a time, then the right door opens. APPLY is where answers get sent once the page is live. */
+ async apply(){const LIVE=/(^|\.)hellolucinda\.com$/.test(location.hostname),APPLY='https://formsubmit.co/ajax/lucinda@hellolucinda.com',A={},F=$('sheet');F.className='on';
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,vid=(f,c,y,once)=>`<video class="${c}" src="${f}.mp4" poster="${f}.jpg" muted playsinline ${once?'':'loop'} aria-hidden="true" style="--y:${y}%"></video>`;
+  const card=(h,b,n)=>{F.innerHTML=`<div class="offer apply${n?' scene':' end'}">${n===5?vid('table','bgv',-5)+'':n?`<img class="bgv" src="${['lean','fake','him','watch','table','call'][n-1]}.jpg" alt="" style="--y:${[0,-8,-8,0,-5,-14][n-1]}%">`+'':''}${n?'<i class="veil"></i>'+`<p class="step">${n} of 6</p>`:''}<h2 tabindex="-1">${h}</h2>${b}</div>`;F.scrollTop=0;F.querySelectorAll('video').forEach(v=>{v.muted=true;if(!still)v.play().catch(()=>{})});F.querySelector('h2').focus({preventScroll:true})};
+  const one=(k,n,h,sub,o)=>new Promise(res=>{card(h,`${sub?`<p>${sub}</p>`:''}<div class="opts">${o.map(([t],i)=>`<button class="btn alt" data-i="${i}">${t}</button>`).join('')}</div>`,n);F.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{au();clink();A[k]=o[b.dataset.i][0];res(o[b.dataset.i][1])})});
+  const typed=(n,h,sub,fields,go)=>new Promise(res=>{card(h,`<p>${sub}</p><form>${fields}<button class="btn">${go}</button></form>`,n);F.querySelector('form').onsubmit=e=>{e.preventDefault();new FormData(e.target).forEach((v,k)=>A[k]=v.trim());clink();res()}});
+  await typed(1,'“So, darling. Tell me about your offer.”','What is it, and who is it for? A sentence or two is plenty.',`<textarea name="offer" rows="4" maxlength="500" required aria-label="Your offer and who it is for">${S.ans.what?esc(S.ans.what)+(S.ans.who?'. For a woman who '+esc(S.ans.who):''):''}</textarea>`,'Tell her');
+  await one('price',2,'“And what do you charge for it?”','',[['Under $2,000',0],['$2,000 to $5,000',1],['$5,000 to $10,000',1],['Over $10,000',1]]);
+  const sells=await one('selling',3,'“Are women buying it yet?”','',[['Yes, women buy it already',1],['A few have, here and there',1],['It’s brand new',0]]);
+  await one('start',4,'“When do you want your premiere?”','',[['As soon as you can',1],['In the next 3 months',1],['Later this year',1]]);
+  const cover={'$2,000 to $5,000':'At your price, two to four new clients would cover it.','$5,000 to $10,000':'At your price, one or two new clients would cover it.','Over $10,000':'At your price, one new client would cover it.'}[A.price]||'';
+  const money=await one('investment',5,'“Now the part other people make you wait for.”',`It’s $7,500 at the founding price, for your whole movie, page and ad. ${cover} Does that work for you?`,[['Yes, let’s talk',1],['Yes, if we’re a match',1],['I need something smaller',0]]);
+  await typed(6,'“And who do I say is calling?”','I’ll use this to reply about your application. <a href="https://hellolucinda.com/privacy-policy" target="_blank" rel="noopener">Privacy</a>','<input name="name" required autocomplete="name" placeholder="Your name" aria-label="Your name"><input name="email" type="email" required autocomplete="email" placeholder="Your best email" aria-label="Your email"><input name="site" autocomplete="url" placeholder="Your website or Instagram" aria-label="Your website or Instagram"><input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="tick1"><input type="checkbox" name="letters" value="yes"> Send me Lucinda’s flirty little emails too</label>','Send it to Lucinda');
+  const end=!sells?'New offer, sent to the free masterclass':!money?'Wants something smaller, sent to the Wealth Funnel':'READY, sent to your calendar';let ok=true;
+  if(LIVE){const bt=F.querySelector('form .btn');bt.disabled=true;bt.textContent='Sending…';try{const x=await fetch(APPLY,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Funnels That Flirt application: '+A.name,_template:'table',_captcha:'false',_honey:A.company||'','Result':end,'Name':A.name,'email':A.email,'Website or Instagram':A.site||'','Her offer':A.offer,'What she charges':A.price,'Selling yet':A.selling,'When she wants it':A.start,'$7,500':A.investment,'What she dreams of hearing':S.ans.dream||'Skipped the movie','Her little voice says':['My work is too serious for this','Will it really bring me clients?','It sounds expensive','I’m not funny or techy'][S.ans.doubt]||'Skipped the movie','Wants your letters':A.letters?'Yes':'No'})});ok=x.ok&&String((await x.json()).success)!=='false'}catch{ok=false}}
+  const n=esc(A.name.split(' ')[0]),L=(u,t)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  if(!sells)card(`Not yet, ${n}. Soon.`,`<img class="shot" src="lean.jpg" alt=""><p>A movie works best once women are saying yes to your offer. Start with my free masterclass, then come back and I’ll pour you a glass.</p>${L('https://hellolucinda.com/yes','Watch the free masterclass')}`);
+  else if(!money)card(`${n}, I have just the thing`,`<img class="shot" style="object-position:50% 52%" src="smile.jpg" alt=""><p>You have an offer women already want. My Wealth Funnel gives it a gorgeous page, an application, a booking flow and emails, all made for you at a smaller price.</p>${L('https://hellolucinda.com/wealth-funnel','See the Wealth Funnel')}`);
+  else{card(`<span class="c1">Cheers, ${n}!</span><span class="c2">I saved you a seat.</span>`,`${vid('seat','shot',0,1)}<p>Pick a time and we’ll dream up your movie together.</p>${L('https://calendly.com/lucindarae/connect','Choose your time')}`);F.firstChild.classList.add('toast');const r0=run;setTimeout(()=>{if(r0===run)clink()},1900)}
+  F.firstChild.insertAdjacentHTML('beforeend',(ok?'':'<p class="small">Your answers didn’t send. Please email <a href="mailto:lucinda@hellolucinda.com">lucinda@hellolucinda.com</a> so I don’t miss you.</p>')+(LIVE?'':'<p class="small">Preview only: nothing was sent.</p>')+'<button class="btn alt" id="bk">Back to the page</button>');$('bk').onclick=()=>go('offer')}
+};
+function go(n){run++;cur=n;clearTimeout(idle);clear();$('who').textContent='';$('cap').textContent='';scenes[n]()}
+setInterval(()=>{if(S.start&&!$('sheet').classList.contains('on')&&cur!=='ring'&&cur!=='open')$('time').textContent=mmss()},500);
+$('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'Sound off':'Sound on';if(ac)mute?ac.suspend():ac.resume();if(mute){bell.pause();vx.pause();vend?.();mu.pause()}else if(cur==='ring')ring();else music()};
+$('skip').onclick=()=>{au();music();S.start||=Date.now();go('offer')};
+document.addEventListener('visibilitychange',()=>document.title=document.hidden?'Was it something I said?':'The Funnel That Flirts Back');
+st.addEventListener('click',e=>{if(cur==='open'){au();go('ring')}else if(cur==='ring'&&st.classList.contains('mutedring')&&!e.target.closest('button')){au();ring()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bell.pause();vx.pause();mu.pause()}else if(S.start)music()});
+const hot=window.claude?.hot;hot?.snapshot(()=>({S,cur}));
+const boot=d=>{if(d?.cur&&d.S){S=d.S;if(d.cur!=='ring'&&d.cur!=='open')st.className='';go(d.cur)}else scenes.ring()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
