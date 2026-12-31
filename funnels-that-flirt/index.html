@@ -270,6 +270,11 @@ input::placeholder{color:#fff4deb3}
 .how{pointer-events:none}.how.pl.on{pointer-events:auto}.pl button{border:0;cursor:pointer;padding:0;color:#fff}.pl.on button{animation:slam .4s both,beatp 1.5s .5s ease-in-out infinite}@keyframes beatp{50%{box-shadow:0 0 0 20px #ff1f8e40,0 0 100px #ff1f8e;transform:scale(1.06)}}.pl button.hit{animation:hitp .5s ease-in both!important}@keyframes hitp{to{transform:scale(9);opacity:0}}
 .wink{right:auto;white-space:nowrap;font-size:min(13px,3.35vw)!important}
 .hd img{flex:none}@media(max-width:350px){.hd{font-size:13px}}
+.rv h3 small{display:block;font-size:.5em;line-height:1.2;margin-top:6px;opacity:.85}
+.band.me .fl i:nth-child(6){display:none}
+.offer .band.me .ink{font-size:1.62em;padding:.3em .34em .62em .14em;margin:-.3em 0 -.42em -.1em;background:linear-gradient(105deg,#0000 42%,#fffdf0 49%,#fffdf0 51%,#0000 58%) 130% 0/260% 100% no-repeat,linear-gradient(100deg,#b57a22,#f9e19a 16%,#d39a35 32%,#fff1bd 47%,#c98f2e 62%,#f7dc8a 80%,#b57a22);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 4.200s 1.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.offer .band.me .ink{animation:none}}
+.band{overflow:clip}
 #amb{display:none}
 @media(min-width:900px){
 #amb{display:block;position:fixed;inset:-80px;background:#160309 50% 30%/cover;filter:blur(46px) brightness(.5) saturate(1.25);transition:background-image 1s}
@@ -320,7 +325,7 @@ let ac,ringer,live=null;
 const au=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}};
 function tone(f,d=.2,v=.08,type='sine',at=0){if(!ac||mute)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
 const bell=new Audio('ring.mp3'),vx=new Audio(),mu=new Audio('music.mp3');mu.loop=true;bell.preload='auto';
-const T1=2.67,T2=4.95;const VD={"hi":2.51,"booth":1.91,"look":2.47,"asked":1.95,"polite":2.59,"hard":3.08,"fine":3.31,"pen":3.23,"that":2.23,"talks":3.47,"never":2.79,"leaves":3.01,"there":4.19,"q1":2.31,"chills":2.59,"q2":2.65,"like":1.41,"q3":2.49,"check":3.11,"end":5.29,"chad":3.75,"boat":1.3,"t1": 10.84, "t2": 12.64, "t3": 1.57, "m1": 15.15, "m2": 14.86, "m3": 11.1, "m4": 3.34, "tue": 7.94, "voice": 4.05, "cheers": 2.72, "a1": 2.59, "a2": 1.65, "a3": 2.72, "d1": 2.98, "d2": 2.9, "d3": 3.4, "w1": 5.22, "w2": 5.25, "w3": 5.88, "w4": 3.29, "c1": 6.64, "c2": 9.27, "c3": 5.54, "c4": 3.19, "c5": 4.6, "p1": 2.46, "p2": 1.62, "p3": 1.59, "p4": 2.32, "p5": 3.42, "p6": 1.78};['hi','booth','look'].forEach(k=>fetch('v/'+k+'.mp3').catch(()=>{}));
+const T1=2.67,T2=4.95;const VD={"hi":2.51,"booth":1.91,"look":2.47,"asked":1.95,"polite":2.59,"hard":3.08,"fine":3.31,"pen":3.23,"that":2.23,"talks":3.47,"never":2.79,"leaves":3.01,"there":4.19,"q1":2.31,"chills":2.59,"q2":2.65,"like":1.41,"q3":2.49,"check":3.11,"end":5.29,"chad":3.75,"boat":1.3,"t1": 10.84, "t2": 12.64, "t3": 1.57, "m1": 15.15, "m2": 14.86, "m3": 11.1, "m4": 3.34, "tue": 7.94, "voice": 4.05, "cheers": 2.72, "a1": 2.59, "a2": 1.65, "a3": 2.72, "d1": 2.98, "d2": 2.9, "d3": 3.4, "w1": 5.22, "w2": 5.25, "w3": 5.88, "w4": 3.29, "c1": 6.64, "c2": 9.27, "c3": 5.54, "c4": 3.19, "c5": 4.6, "p1": 2.46, "p2": 1.62, "p3": 1.59, "p4": 2.32, "p5": 3.42, "p6": 1.78};['v/hi','v/booth','v/look','v/chad','date'].forEach(k=>fetch(k+'.mp3').catch(()=>{}));
 const ring=()=>{if(cur==='ring'){st.classList.remove('beat');st.offsetWidth;st.classList.add('beat');navigator.vibrate?.([580,220,580])}if(mute)return;bell.currentTime=0;bell.play().then(()=>st.classList.remove('mutedring')).catch(()=>st.classList.toggle('mutedring',cur==='ring'))};
 const hush=()=>{clearInterval(ringer);bell.pause();navigator.vibrate?.(0);st.classList.remove('mutedring')};
 /* after the flash, the 80s track hands over to the disco one and stays with her to the end */
@@ -382,11 +387,11 @@ const scenes={
   await say(L,'“Don’t turn around. I’m at the next table.”',undefined,'booth');
   say(L,'“I can see exactly who you’re with. Look at him.”',0,'look');await wait(450);}
   await pick([['Flip the camera',1]]);go('him')},
- async him(){$('talk').pause();$('talk').classList.remove('on');glitch();$('tile').classList.add('on');pic('him','A salesman in a white suit, talking');
+ async him(){$('talk').pause();$('talk').classList.remove('on');glitch();track('date.mp3',0);music();$('tile').classList.add('on');pic('him','A salesman in a white suit, talking');
   await say(H,'“So that’s MY journey. Now, let’s talk about MY framework.”',undefined,'chad');
   const R={cake:['“You gonna finish that? Anyway. Module seven.”','“That’s your second one. In module eight I cover discipline.”','“Wow. Okay. Another one.”'],nod:['“See, you get it. Most women don’t get it.”','“I love how you listen. So, more about me.”','“Exactly. Exactly. I said that to my mirror today.”'],q:['“Great question. I answer it in the bonus module.”','“Funny you ask. That’s in the $10,000 level.”','“Hold that thought. Forever.”']};
   for(let i=0;i<3;i++){const v=await pick([['Eat a cupcake','cake'],['Nod politely','nod',1],['Ask him something','q',1]]);if(v==='cake'){S.cakes++;clink()}if(i===1)pic('him2');if(i===2)pic('him');await say(H,R[v][i],i<2?900:undefined)}
-  pic('call');say(L,'“Quick question. Has he asked YOU anything yet?”',0,'asked');await wait(450);
+  track('music.mp3',mu.currentTime);music();pic('call');say(L,'“Quick question. Has he asked YOU anything yet?”',0,'asked');await wait(450);
   const v=await pick([['No. Nothing.',0],['He asked if I’m eating my bread',1,1]]);await say(L,v?'“That’s the most he’s ever asked anyone.”':'“And you’re still sitting there. You’re so polite.”',undefined,v?undefined:'polite');go('watch')},
  async watch(){pic('watch','A gold digital watch counting down');$('lcd').classList.add('on');let n=9;const r=run;
   const show=()=>$('lcd').textContent='0:0'+n;show();
@@ -434,9 +439,9 @@ const scenes={
   if(S.ans.who)await text(`You told me about her. <em>“${esc(S.ans.who)}”</em>`,1300);
   await text(`Now look at the clock, darling. You’ve been here ${S.total||mmss()}. On a sales page.`,1500);
   await vnote('t2',[[0,'Here’s what I do. I write your movie.'],[3.3,'Your world, your voice, your kind of magic.'],[6.4,'She plays it, she feels known and seen, and then she books a call with you.'],[11.9,'Want to see?']]);if(!alive())return;
-  $('dt').textContent='Show me.';box.className='go';box.querySelector('button').focus({preventScroll:true});
+  $('dt').textContent='Show me 👀';box.className='go';box.querySelector('button').focus({preventScroll:true});
   await new Promise(k=>box.onsubmit=e=>{e.preventDefault();if(box.className==='go')k()});if(!alive())return;
-  au();box.className='';$('dt').textContent='';add(`Show me.<time>${now()}<i>✓✓</i></time>`,'me');clink();
+  au();box.className='';$('dt').textContent='';add(`Show me 👀<time>${now()}<i>✓✓</i></time>`,'me');clink();
   await text('Okay, but you can’t tell anyone.',1200);await dots(700);
   const c=document.createElement('button');c.className='bub reelcard';c.innerHTML=`<span><img src="call.jpg" alt="Lucinda in 1986"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><span class="lk"><strong>The woman behind the glasses</strong>lucindaraestudio · Reel</span><span class="ln">Tap, then swipe up to see it</span><time>${now()}</time>`;c.onclick=()=>{au();go('reels')};G.append(c);end();setTimeout(end,350)},
  reels(){$('chat').classList.remove('on');$('sheet').className='';const R=$('reels'),F=$('feed');R.className='on';F.className='';const star='<svg viewBox="0 0 24 24"><path d="m12 2 3 6.600 7.200.8-5.400 4.800 1.600 7.100L12 17.700l-6.400 3.600 1.600-7.100L1.800 9.400 9 8.600z"/></svg>';
@@ -469,7 +474,7 @@ const scenes={
   const drawer=v=>{$('drawer').classList.toggle('on',v);$('drawer').setAttribute('aria-hidden',!v);vend?.();vx.pause();if(v){tk++;$('shut').focus({preventScroll:true})}else{T.querySelectorAll('.vn').forEach(x=>x.remove());if(at===1&&!rv.ended){const id=tk;film(A[1],rv.currentTime).then(()=>id===tk&&$('down').classList.add('hot'))}else if(at<3)$('down').classList.add('hot');else if(!A[3].querySelector('.worlds,.poster'))worlds(A[3])}};
   $('wonder').onclick=()=>{au();const c=A[at];drawer(true);rv.pause()};$('shut').onclick=()=>drawer(false);drawer(false);$('down').classList.remove('hot');
   open(0)},
- offer(){music();vx.pause();$('talk').pause();$('talk').classList.remove('on');vend?.();move('');hush();clearInterval(clock);lush();$('lcd').classList.remove('on');$('sheet').className='on';
+ offer(){if(mu.src.endsWith('date.mp3'))track('music.mp3',mu.currentTime);music();vx.pause();$('talk').pause();$('talk').classList.remove('on');vend?.();move('');hush();clearInterval(clock);lush();$('lcd').classList.remove('on');$('sheet').className='on';
   const played=!!S.total;
   $('sheet').innerHTML=`<div class="offer">
   <header><video src="table.mp4" poster="table.jpg" muted autoplay playsinline aria-hidden="true"></video><div><h1>Funnels That <em>Flirt</em></h1><p class="big">I turn your sales page into a movie your dream client gets to play.</p><p>She taps, chooses and laughs her way through a story on her phone, and it ends at your premium offer. I write it, design it and build it all for you.</p><button class="btn go">Apply for your movie</button></div></header>
@@ -477,7 +482,7 @@ const scenes={
   <section class="cream"><h2>${played?'Here’s what just happened to you':'Here’s what she feels when she plays'}</h2>${played?`<p>You stayed for ${S.total} on a sales page. Let me show you how I did that.</p>`:''}
    <article class="rv"><video class="" data-v src="call.mp4" poster="call.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>${played?'The phone rang':'The phone rings'}</h3><p>${played?'Curiosity did the work. You leaned in before I said one word about my offer.':'Curiosity does the work. She leans in before you say one word about your offer.'}</p></div></article>
    <article class="rv"><video class="" data-v src="him.mp4" poster="him.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>${played?'You got to choose':'She gets to choose'}</h3><p>${played?'Each tap made it your story.':'Each tap makes it her story.'} She stays with a story when she’s the one steering it.</p></div></article>
-   <article class="rv"><video class="" data-v src="fake.mp4" poster="fake.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>${played?'You laughed':'She laughs'}</h3><p>Her guard comes down when she’s having fun. That’s when she can really hear you.</p></div></article>
+   <article class="rv"><video class="" data-v src="fake.mp4" poster="fake.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>${played?'You laughed <small>(okay, we hope so)</small>':'She laughs'}</h3><p>Her guard comes down when she’s having fun. That’s when she can really hear you.</p></div></article>
    <article class="rv"><video class="" data-v src="lean.mp4" poster="lean.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>${played?'I asked about you':'It asks about her'}</h3><p>${played?'Three questions, all about your work and your woman. Yours will ask your dream client about her life.':'A few questions, all about her life and what she wants.'} She feels seen, and you learn what she wants.</p></div></article>
    <p class="big">That’s a feminine funnel. She feels wanted, and she walks toward you.</p></section>
   ${S.ans.world!==undefined?`<section class="mine">${art(WORLD[S.ans.world][2],'data-v')}<div><h2>${WORLD[S.ans.world][1]}</h2><p>That’s the working title of your movie. ${S.ans.world<8?`You picked ${WORLD[S.ans.world][0].toLowerCase()}, and I already have ideas.`:'You said it’s something only you could dream up. My favorite kind.'}</p></div></section>`:''}
