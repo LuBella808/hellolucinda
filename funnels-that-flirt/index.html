@@ -324,7 +324,7 @@ const $=i=>document.getElementById(i),st=$('stage');
 let S={start:0,cakes:0,asked:0,ans:{},excuse:'',no:0,seen:0},cur='ring',run=0,mute=false,idle,clock;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const wait=ms=>{const r=run;return new Promise(k=>setTimeout(()=>r===run&&k(),ms))};
-['bored0','him0','him20','watch','fake','gaze','real','table0','lean0','call0','sad','walk'].forEach(n=>new Image().src=n+'.jpg');
+['bored0','him0','him20','watch','fake','gaze','real','table0','lean0','call0','sad','walk','glass'].forEach(n=>new Image().src=n+'.jpg');
 
 /* sound, all made in the browser */
 let ac,ringer,live=null;
@@ -346,7 +346,7 @@ function hiss(){if(!ac||mute)return;const n=ac.sampleRate*.6,b=ac.createBuffer(1
 
 const STILL={lean:'lean0',table:'table0',bored:'bored0',him:'him0',him2:'him20',call:'call0'},still=n=>STILL[n]&&!(n==='call'&&cur!=='table'&&cur!=='him')&&!matchMedia('(prefers-reduced-motion:reduce)').matches?STILL[n]:n;
 function pic(n,alt=''){const p=still(n);$('amb').style.backgroundImage=`url(${n}.jpg)`;const on=st.querySelector('.pic.on'),off=on===$('a')?$('b'):$('a');if(on.src.endsWith('/'+p+'.jpg')){if(!$('mv').classList.contains('on'))move(n);return}off.src=p+'.jpg';off.alt=alt;off.classList.add('on');on.classList.remove('on');move(n)}
-const MV={call:'call',him:'him',him2:'him2',bored:'bored',fake:'fake',look:'look',gaze:'gaze',real:'real',table:'table',lean:'lean',sad:'sad',walk:'walk'};
+const MV={call:'call',him:'him',him2:'him2',bored:'bored',fake:'fake',look:'look',gaze:'gaze',real:'real',table:'table',lean:'lean',sad:'sad',walk:'walk',glass:'glass'};
 function move(n){const m=$('mv');m.classList.remove('on');m.pause();m.onplaying=null;if(!MV[n]||matchMedia('(prefers-reduced-motion:reduce)').matches)return;m.onplaying=()=>m.classList.add('on');m.loop=n==='call'||n==='table';m.src=MV[n]+'.mp4';m.play().catch(()=>{})}
 const glitch=()=>{const f=$('flash');f.classList.remove('go');f.offsetWidth;f.classList.add('go');hiss()};
 async function say(who,t,hold,v){const r=run;$('who').textContent=who;$('cap').textContent=t;if(v&&!mute){const p=speak(v);if(hold===0)return true;await p;if(r!==run)return new Promise(()=>{});await wait(180)}else await wait(hold??700+t.length*34);return r===run}
@@ -397,7 +397,7 @@ const scenes={
  async him(){$('talk').pause();$('talk').classList.remove('on');glitch();track('date.mp3',0);music();$('tile').classList.add('on');pic('him','A salesman in a white suit, talking');
   await say(H,'“So that’s MY journey. Now, let’s talk about MY framework.”',undefined,'chad');
   {const v=await pick([['Eat a cupcake','cake'],['Nod politely','nod',1],['Ask him something','q',1]]);if(v==='cake'){S.cakes++;clink()}await say(H,{cake:'“You gonna finish that? Anyway. Module seven.”',nod:'“See, you get it. Most women don’t get it.”',q:'“Great question. I answer it in the bonus module.”'}[v],1300)}
-  {pic('him2');const v=await pick([[S.cakes?'Eat another cupcake':'Eat a cupcake','cake'],['Fix your lipstick','lips',1],['Fake a sneeze','sneeze',1]]);if(v==='cake'){S.cakes++;clink()}await say(H,{cake:S.cakes>1?'“That’s your second one. In module eight I cover discipline.”':'“You gonna finish that? Anyway. Module seven.”',lips:'“Getting pretty for me? Sweet. So, more about me.”',sneeze:'“Bless me. Now, where was I? Right. Me.”'}[v],1500)}
+  {pic('him2');const c=S.cakes?'Eat another cupcake':'Eat a cupcake',v=await pick([[c,'cake'],[c+' and fix your lipstick','lips',1]]);S.cakes++;clink();await say(H,v==='lips'?'“Getting pretty for me? Sweet. So, more about me.”':S.cakes>1?'“That’s your second one. In module eight I cover discipline.”':'“You gonna finish that? Anyway. Module seven.”',1500)}
   track('music.mp3',mu.currentTime);music();pic('call');say(L,'“Quick question. Has he asked YOU anything yet?”',0,'asked');await wait(450);
   const v=await pick([['No. Nothing.',0],['He asked if I’m eating my bread',1,1]]);await say(L,v?'“That’s the most he’s ever asked anyone.”':'“And you’re still sitting there. You’re so polite.”',undefined,v?undefined:'polite');go('watch')},
  async watch(){pic('watch','A gold digital watch counting down');$('lcd').classList.add('on');let n=9;const r=run;
@@ -412,7 +412,7 @@ const scenes={
   pic('fake','You on a giant brick phone, looking shocked');ring();
   await say('You, an actress',{dentist:'“Oh no. It’s my… dentist. He misses me.”',cat:'“Oh no. My cat is in labor. He’s being so brave.”',psychic:'“Oh no. My psychic says I already left.”'}[v]);
   await pick([['RUN',1]]);go('truth')},
- async truth(){['sad','him2','gaze','real','walk','table','lean','call'].forEach(n=>fetch(n+'.mp4').catch(()=>{}));glitch();await wait(500);pic('sad','You, chin in your glove, so done');lush();
+ async truth(){['sad','him2','gaze','real','walk','table','lean','call','glass'].forEach(n=>fetch(n+'.mp4').catch(()=>{}));glitch();await wait(500);pic('sad','You, chin in your glove, so done');lush();
   await say('','That man is your sales page.',2800,'that');pic('him2','Your date, still talking');await say('','It talks about you, your method and your modules.',2900,'talks');pic('gaze','You, looking up at last');await say('','It never asks what SHE wants.',2600,'never');pic('real','You, making up your mind');{const q=say('','So she likes you, and she leaves.',2600,'leaves');await wait(1750);pic('walk','You, walking away down the hall');await q;await wait(700)}
   await pick([['Go sit with Lucinda',1]]);go('table')},
  async table(){glitch();pic('table','Lucinda smiling at you across the table');lush();
@@ -423,7 +423,7 @@ const scenes={
   await say(L,'“I like her already.”',undefined,'like');
   pic('call');say(L,'“Now it’s a random weekday in spring. She’s played, she’s booked, she’s on your call. What does she say first?”',0,'tue');await wait(600);
   const D=[['“I feel like I already know you.”','“Because she does. She’s been sitting at your table.”'],['“I don’t need convincing.”','“No pitch. No sweating. You just get to talk to her.”'],['“How soon can we start?”','“And you get to say it slowly. Let me check my calendar.”']];
-  const d=await pick(D.map((x,i)=>[x[0],i,1]));S.ans.dream=D[d][0];S.asked++;clink();await say(L,D[d][1],undefined,'d'+(d+1));
+  const d=await pick(D.map((x,i)=>[x[0],i,1]));S.ans.dream=D[d][0];S.asked++;clink();pic('glass','Lucinda raising her glass to you, laughing');await say(L,D[d][1],undefined,'d'+(d+1));
   await say(L,'“Don’t worry, darling. Dinner’s on me. Here’s your check.”',1800,'check');S.total=mmss();go('check')},
  check(){clink();move('');if(!mute)setTimeout(()=>cur==='check'&&speak('end'),900);$('sheet').className='on';$('sheet').scrollTop=0;
   $('sheet').innerHTML=`<div class="bill"><h2>Your check, darling</h2><dl>${[['You stayed',S.total||mmss()],['Cupcakes',S.cakes],['Questions he asked you',0],['Questions I asked you',S.asked||3],['Your excuse',S.excuse||'None. Brave.'],['The first thing she’ll say',S.ans.dream||''],['She’s waiting for you',S.ans.who?'“'+S.ans.who+'”':'']].filter(x=>x[1]!=='').map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><p>That was a sales page. Now imagine your dream client staying this long on yours.</p><button id="want">Sign it with a kiss</button></div>`;
@@ -444,7 +444,6 @@ const scenes={
   {const O=['My work is too serious for this','Will it really bring me clients?','It sounds expensive','I’m not funny or techy'],d=document.createElement('div');d.className='quick';d.innerHTML=O.map(t=>`<button type="button">${t}</button>`).join('');G.append(d);end();setTimeout(end,350);
    const w=await new Promise(k=>d.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{au();k(i)}));if(!alive())return;d.remove();S.ans.doubt=w;add(`${O[w]}<time>${now()}<i>✓✓</i></time>`,'me');clink();await wait(500);
    await vnote('w'+(w+1),[[[0,'Serious women have the best secrets.'],[2.8,'Yours could be a love letter instead of a comedy.']],[[0,'I won’t promise you a number. He would.'],[2.7,'I’ll promise you a page she wants to stay on.']],[[0,'It’s a real investment.'],[1.75,'You’ll see the price before we get on the phone, so there’s no surprises.']],[[0,'You bring the magic, darling.'],[1.75,'I do the jokes and the buttons.']]][w]);if(!alive())return}
-  await text(`Now look at the clock, darling. You’ve been here ${S.total||mmss()}. On a sales page.`,1500);
   await vnote('t2',[[0,'Here’s what I do. I write your movie.'],[3.3,'Your world, your voice, your kind of magic.'],[6.4,'She plays it, she feels known and seen, and then she books a call with you.'],[11.9,'Want to see?']]);if(!alive())return;
   $('dt').textContent='Show me 👀';box.className='go';box.querySelector('button').focus({preventScroll:true});
   await new Promise(k=>sendIt=k);if(!alive())return;
